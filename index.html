@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>소방설비기사(기계) 필기 공부방</title>
+<title>소방설비기사 쌍기사 통합 공부방</title>
 <style>
   :root {
     --bg: #F3F6FB;
@@ -14,6 +14,8 @@
     --blue: #3B82F6;
     --blue-dark: #1D4ED8;
     --blue-soft: #EFF6FF;
+    --amber: #D97706;
+    --amber-soft: #FFFBEB;
   }
   * { box-sizing: border-box; }
   html, body {
@@ -25,87 +27,187 @@
     -webkit-font-smoothing: antialiased;
   }
   main {
-    max-width: 560px;
+    max-width: 720px;
     margin: 0 auto;
-    padding: 40px 20px calc(40px + env(safe-area-inset-bottom));
+    padding: 28px 18px calc(44px + env(safe-area-inset-bottom));
   }
   header {
-    margin-bottom: 24px;
+    margin-bottom: 18px;
   }
   h1 {
-    margin: 0 0 8px;
-    font-size: 26px;
-    line-height: 1.3;
+    margin: 0 0 6px;
+    font-size: 25px;
+    line-height: 1.28;
     letter-spacing: -0.02em;
   }
   p.lead {
-    margin: 0;
-    font-size: 15px;
+    margin: 0 0 14px;
+    font-size: 14.5px;
     line-height: 1.5;
     color: var(--sub);
   }
-  .cards {
+  .summary {
     display: grid;
-    gap: 14px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .stat b {
+    display: block;
+    font-size: 17px;
+    color: var(--blue-dark);
+    letter-spacing: -0.02em;
+  }
+  .stat span {
+    display: block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: var(--sub);
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: #E8EEF7;
+    padding: 4px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    position: sticky;
+    top: 10px;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+  }
+  .tab {
+    border: 0;
+    background: transparent;
+    color: var(--sub);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .tab.active {
+    background: var(--card);
+    color: var(--blue-dark);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  }
+  section.group {
+    margin-bottom: 24px;
+  }
+  section.group[hidden] { display: none; }
+  .group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 2px 10px;
+  }
+  .group-head h2 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: -0.015em;
+  }
+  .group-head .pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sub);
+    background: #E8EEF7;
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .subhead {
+    margin: 14px 2px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--sub);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 600px) {
+    .grid { grid-template-columns: 1fr 1fr; }
   }
   a.card {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     text-decoration: none;
     color: inherit;
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 20px;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
     transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
   }
   a.card:hover, a.card:active {
     transform: translateY(-1px);
     border-color: var(--blue);
-    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.12);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.12);
   }
-  .row {
+  .top {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
+    margin-bottom: 8px;
   }
-  .emoji {
-    font-size: 28px;
-    line-height: 1;
-    margin-bottom: 10px;
+  .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
-  h2 {
-    margin: 0 0 6px;
-    font-size: 19px;
+  .emoji { font-size: 21px; line-height: 1; }
+  h3 {
+    margin: 0;
+    font-size: 16px;
     letter-spacing: -0.01em;
+  }
+  .arrow {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--blue);
+    flex-shrink: 0;
   }
   .desc {
     margin: 0 0 12px;
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    line-height: 1.48;
     color: var(--sub);
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
   }
   .meta {
     display: inline-block;
-    font-size: 12.5px;
+    font-size: 11.5px;
     font-weight: 600;
     color: var(--blue-dark);
     background: var(--blue-soft);
-    padding: 5px 10px;
+    padding: 4px 8px;
     border-radius: 999px;
   }
-  .arrow {
-    font-size: 20px;
-    color: var(--blue);
-    font-weight: 700;
-    flex-shrink: 0;
-    margin-top: 2px;
+  .meta.elec {
+    color: #92400E;
+    background: var(--amber-soft);
   }
   footer {
-    margin-top: 28px;
-    font-size: 12.5px;
-    line-height: 1.5;
+    margin-top: 26px;
+    font-size: 12px;
+    line-height: 1.55;
     color: var(--sub);
     text-align: center;
   }
@@ -114,40 +216,156 @@
 <body>
 <main>
   <header>
-    <h1>소방설비기사(기계) 필기</h1>
-    <p class="lead">기출문제 풀이와 4과목 핵심개념 정리를 한곳에 모았어요.</p>
+    <h1>소방설비기사 쌍기사 공부방</h1>
+    <p class="lead">기계·전기 필기와 실기, 기출 풀이와 핵심개념 정리를 링크 하나로 묶었어요.</p>
   </header>
 
-  <div class="cards">
-    <a class="card" href="./quiz/">
-      <div class="row">
-        <div>
-          <div class="emoji">🚒</div>
-          <h2>필기 기출 퀴즈</h2>
-          <p class="desc">2020~2026년 공식 기출 8회 + CBT 복원 11회를 회차·과목별로 풀고 오답노트로 바로 복습해요.</p>
-          <span class="meta">1,505문항 · 오답 자동 저장</span>
-        </div>
-        <span class="arrow">→</span>
-      </div>
-    </a>
-
-    <a class="card" href="./concepts/">
-      <div class="row">
-        <div>
-          <div class="emoji">📘</div>
-          <h2>필기 핵심개념 정리</h2>
-          <p class="desc">소방원론·유체역학·관계법규·기계시설 4과목 핵심을 검색하고 외웠음 체크하며 정리해요.</p>
-          <span class="meta">43섹션 · 429개 암기항목</span>
-        </div>
-        <span class="arrow">→</span>
-      </div>
-    </a>
+  <div class="summary">
+    <div class="stat"><b>3,163문항</b><span>기출·복원·대표유형</span></div>
+    <div class="stat"><b>1,458항목</b><span>핵심개념 체크리스트</span></div>
+    <div class="stat"><b>8페이지</b><span>기계·전기 필기·실기</span></div>
   </div>
 
+  <div class="tabs" role="tablist" aria-label="분야 선택">
+    <button class="tab active" data-filter="all" type="button">전체 (8)</button>
+    <button class="tab" data-filter="mech" type="button">🚒 기계 (4)</button>
+    <button class="tab" data-filter="elec" type="button">⚡ 전기 (4)</button>
+  </div>
+
+  <section class="group" data-group="mech">
+    <div class="group-head">
+      <h2>🚒 소방설비기사 (기계)</h2>
+      <span class="pill">필기 · 실기</span>
+    </div>
+
+    <div class="subhead">필기</div>
+    <div class="grid">
+      <a class="card" href="./quiz/">
+        <div>
+          <div class="top">
+            <div class="title-wrap"><span class="emoji">📝</span><h3>기계 필기 기출 퀴즈</h3></div>
+            <span class="arrow">→</span>
+          </div>
+          <p class="desc">2020~2026년 공식 8회 + 복원 11회 + 링크 4회. 회차·과목별 풀이와 자동 오답노트.</p>
+        </div>
+        <div class="badges"><span class="meta">1,505문항</span><span class="meta">23회차</span></div>
+      </a>
+
+      <a class="card" href="./concepts/">
+        <div>
+          <div class="top">
+            <div class="title-wrap"><span class="emoji">📘</span><h3>기계 필기 핵심개념</h3></div>
+            <span class="arrow">→</span>
+          </div>
+          <p class="desc">소방원론·유체역학·관계법규·기계시설 4과목 검색, 비교표, 공식, 암기 체크.</p>
+        </div>
+        <div class="badges"><span class="meta">43섹션</span><span class="meta">429항목</span></div>
+      </a>
+    </div>
+
+    <div class="subhead">실기 (필답형)</div>
+    <div class="grid">
+      <a class="card" href="./mech-prac/quiz/">
+        <div>
+          <div class="top">
+            <div class="title-wrap"><span class="emoji">🧮</span><h3>기계 실기 기출·풀이</h3></div>
+            <span class="arrow">→</span>
+          </div>
+          <p class="desc">2020~2024년 복원 55 + 대표유형 5 + 링크 6곳. 계산 단계별 풀이·답안 메모·자가채점.</p>
+        </div>
+        <div class="badges"><span class="meta">60문제</span><span class="meta">계산 27</span></div>
+      </a>
+
+      <a class="card" href="./mech-prac/concepts/">
+        <div>
+          <div class="top">
+            <div class="title-wrap"><span class="emoji">📙</span><h3>기계 실기 핵심개념</h3></div>
+            <span class="arrow">→</span>
+          </div>
+          <p class="desc">수리계산·NFTC 시공기준·제연·도면/부속기기·서술 모범답안·2026 개정 포인트.</p>
+        </div>
+        <div class="badges"><span class="meta">32섹션</span><span class="meta">285항목</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="group" data-group="elec">
+    <div class="group-head">
+      <h2>⚡ 소방설비기사 (전기)</h2>
+      <span class="pill">필기 · 실기</span>
+    </div>
+
+    <div class="subhead">필기</div>
+    <div class="grid">
+      <a class="card" href="./elec-quiz/">
+        <div>
+          <div class="top">
+            <div class="title-wrap"><span class="emoji">📝</span><h3>전기 필기 기출 퀴즈</h3></div>
+            <span class="arrow">→</span>
+          </div>
+          <p class="desc">2020~2026년 공식 8회 + 복원 12회 + 링크 3회. 회차·과목별 풀이와 자동 오답노트.</p>
+        </div>
+        <div class="badges"><span class="meta elec">1,466문항</span><span class="meta elec">23회차</span></div>
+      </a>
+
+      <a class="card" href="./elec-concepts/">
+        <div>
+          <div class="top">
+            <div class="title-wrap"><span class="emoji">📘</span><h3>전기 필기 핵심개념</h3></div>
+            <span class="arrow">→</span>
+          </div>
+          <p class="desc">소방원론·전기일반·관계법규·전기시설 4과목. 최신 NFTC 203·505·별표4 반영.</p>
+        </div>
+        <div class="badges"><span class="meta elec">50섹션</span><span class="meta elec">502항목</span></div>
+      </a>
+    </div>
+
+    <div class="subhead">실기 (필답형)</div>
+    <div class="grid">
+      <a class="card" href="./elec-prac/quiz/">
+        <div>
+          <div class="top">
+            <div class="title-wrap"><span class="emoji">🔌</span><h3>전기 실기 기출·풀이</h3></div>
+            <span class="arrow">→</span>
+          </div>
+          <p class="desc">2024~2026년 복원 114 + 대표유형 18 + 기출콕 20회차 링크. SVG 도면 20종·단계 풀이.</p>
+        </div>
+        <div class="badges"><span class="meta elec">132문제</span><span class="meta elec">SVG 20종</span></div>
+      </a>
+
+      <a class="card" href="./elec-prac/concepts/">
+        <div>
+          <div class="top">
+            <div class="title-wrap"><span class="emoji">📙</span><h3>전기 실기 핵심개념</h3></div>
+            <span class="arrow">→</span>
+          </div>
+          <p class="desc">전선 가닥수·계산 공식·시퀀스·NFTC 기준·단답 모범답안·2026 개정 정리.</p>
+        </div>
+        <div class="badges"><span class="meta elec">43섹션</span><span class="meta elec">242항목</span></div>
+      </a>
+    </div>
+  </section>
+
   <footer>
-    오답노트와 암기 체크는 접속한 기기의 브라우저에 자동 저장됩니다.<br>
-    법규·화재안전기준은 최신 국가법령정보센터(law.go.kr) 기준으로 최종 확인하세요.
+    오답노트·자가채점·외웠음 체크는 각 기기 브라우저에 자동 저장됩니다.<br>
+    법규·화재안전기준(NFTC/NFPC)은 시험 전 국가법령정보센터(law.go.kr)에서 최종 확인하세요.
   </footer>
 </main>
+
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.tab');
+  var groups = document.querySelectorAll('section.group');
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = btn.dataset.filter;
+      tabs.forEach(function(t){ t.classList.toggle('active', t === btn); });
+      groups.forEach(function(g){
+        g.hidden = !(f === 'all' || g.dataset.group === f);
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>

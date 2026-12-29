@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F6FB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>소방설비기사(기계) 실기 기출·유형 연습</title>
+<style>
+:root{
+  --bg:#F3F6FB; --card:#FFFFFF; --blue:#3B82F6; --blue-d:#2563EB; --blue-l:#DBEAFE;
+  --ink:#0F172A; --ink2:#334155; --muted:#64748B; --line:#E2E8F0; --line2:#EDF2F9;
+  --amber:#F59E0B; --red:#EF4444; --green:#16A34A;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 6px 18px rgba(30,64,175,.06);
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:15px;line-height:1.62;letter-spacing:-.01em;-webkit-text-size-adjust:100%;
+}
+button{font:inherit;color:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:0 12px 60px}
+
+/* ===== Header ===== */
+.top{position:sticky;top:0;z-index:50;background:rgba(243,246,251,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,232,240,.9)}
+.top-in{max-width:820px;margin:0 auto;padding:8px 12px 7px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,#60A5FA,#2563EB);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 12px rgba(37,99,235,.35);flex:0 0 auto}
+.brand h1{font-size:17px;line-height:1.25;margin:0;font-weight:800;letter-spacing:-.03em}
+.brand h1 span{color:var(--blue-d)}
+.brand .sub{margin:1px 0 0;font-size:11.5px;color:var(--muted);line-height:1.3}
+.searchrow{display:flex;gap:8px;margin-top:7px}
+.searchbox{flex:1;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:0 10px;height:42px;box-shadow:0 1px 2px rgba(15,23,42,.03);transition:border-color .15s, box-shadow .15s}
+.searchbox:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.searchbox .ic{font-size:15px;opacity:.65}
+.searchbox input{flex:1;border:0;outline:0;background:transparent;font-size:15px;color:var(--ink);min-width:0;height:100%}
+.searchbox input::placeholder{color:#94A3B8;font-size:13px}
+.searchbox .x{border:0;background:#EEF2F7;color:#64748B;width:24px;height:24px;border-radius:50%;font-size:12px;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
+.searchbox .x.on{display:flex}
+.chips{display:flex;gap:5px;margin-top:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--ink2);font-size:12.5px;font-weight:700;padding:7px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s;line-height:1.2;letter-spacing:-.02em}
+.chip small{font-weight:600;color:var(--muted);font-size:10.5px;margin-left:3px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 10px rgba(59,130,246,.3)}
+.chip.on small{color:#DBEAFE}
+.chip.st.on{background:#0F172A;border-color:#0F172A;box-shadow:none}
+.frow{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.frow::-webkit-scrollbar{display:none}
+.frow select{flex:0 0 118px;min-width:118px;height:34px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink2);font-size:12.5px;font-weight:700;padding:0 8px;outline:0}
+.frow .ctl{border:1.5px solid var(--line);background:#fff;color:var(--ink2);font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:10px;cursor:pointer;transition:all .15s;white-space:nowrap}
+.frow .ctl:hover{border-color:#CBD5E1}
+.frow .ctl.on{background:var(--blue-l);border-color:#93C5FD;color:var(--blue-d)}
+.frow .ctl.danger{color:#B91C1C}
+.topbar{display:flex;align-items:center;gap:8px;margin-top:6px}
+.topbar .prog{flex:1}
+.topbar .pct{font-size:12px;font-weight:800;color:var(--blue-d);min-width:34px;text-align:right}
+.topbar .cnt{font-size:11px;color:var(--muted);white-space:nowrap}
+.prog{height:7px;border-radius:99px;background:#E3EAF4;overflow:hidden}
+.prog-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#60A5FA,#2563EB);transition:width .35s ease}
+
+/* ===== Intro ===== */
+.intro{background:linear-gradient(135deg,#FFFFFF 0%,#EEF5FF 100%);border:1px solid #DCE7F7;border-radius:var(--r);padding:14px 16px;margin:14px 0 10px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.intro::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.14),transparent 70%);pointer-events:none}
+.intro-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sb{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--blue);color:#fff;letter-spacing:.01em}
+.intro h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.03em}
+.intro p.desc{margin:6px 0 0;font-size:13px;color:var(--ink2);position:relative;z-index:1}
+.intro .how{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;position:relative;z-index:1}
+.intro .how span{font-size:11.5px;font-weight:700;color:var(--blue-d);background:#fff;border:1px solid #BFDBFE;border-radius:999px;padding:3px 9px}
+.intro .stat{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.intro .stat i{font-style:normal;font-size:11.5px;font-weight:700;color:var(--ink2);background:#F1F5F9;border-radius:8px;padding:3px 8px}
+.intro .stat i b{color:var(--blue-d);font-weight:800}
+
+/* ===== Controls / info ===== */
+.controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px}
+.searchinfo{font-size:12px;color:var(--muted);margin:4px 2px 0;min-height:17px}
+.searchinfo b{color:var(--blue-d)}
+
+/* ===== Question card ===== */
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);margin:10px 0;padding:13px 13px 12px;position:relative;transition:border-color .15s, box-shadow .15s}
+.qcard[hidden]{display:none}
+.qcard.g-ok{border-color:#BBF7D0}
+.qcard.g-half{border-color:#FDE68A}
+.qcard.g-no{border-color:#FECACA}
+.qhead{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:7px}
+.badge{font-size:11px;font-weight:800;padding:2px 7px;border-radius:7px;line-height:1.5;letter-spacing:-.01em;white-space:nowrap}
+.badge.yr{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
+.badge.src-복원{background:#EEF2F7;color:#334155;border:1px solid #CBD5E1}
+.badge.src-대표유형{background:#F5F3FF;color:#6D28D9;border:1px solid #DDD6FE}
+.badge.ty-계산{background:#DCFCE7;color:#15803D;border:1px solid #BBF7D0}
+.badge.ty-서술{background:#FFEDD5;color:#C2410C;border:1px solid #FED7AA}
+.badge.ty-단답{background:#E0F2FE;color:#0369A1;border:1px solid #BAE6FD}
+.badge.ty-도면·설계{background:#FCE7F3;color:#BE185D;border:1px solid #FBCFE8}
+.badge.warn{background:#FEF3C7;color:#B45309;border:1px solid #FDE68A}
+.pill{margin-left:auto;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;line-height:1.5;display:none}
+.pill.on{display:inline-block}
+.pill.ok{background:#DCFCE7;color:#15803D}
+.pill.half{background:#FEF3C7;color:#B45309}
+.pill.no{background:#FEE2E2;color:#B91C1C}
+.qnum{font-size:11px;font-weight:800;color:#94A3B8;margin-right:2px;font-variant-numeric:tabular-nums}
+.qbody{font-size:14.5px;line-height:1.65;color:var(--ink);overflow-wrap:anywhere;word-break:keep-all}
+.qbody p{margin:0 0 6px}
+.qbody p:last-child{margin-bottom:0}
+.qbody table.qtbl{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-collapse:collapse;font-size:12.5px;line-height:1.45;margin:6px 0;border:1px solid var(--line);border-radius:10px}
+.qbody table.qtbl th,.qbody table.qtbl td{padding:6px 8px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top}
+.qbody table.qtbl th{background:#F1F5F9;color:#334155;font-weight:800;white-space:nowrap}
+.qbody table.qtbl tr:last-child td{border-bottom:0}
+.qbody .qnote{font-size:12px;color:var(--muted);margin-top:4px}
+
+.memo-wrap{margin-top:9px}
+.memo{width:100%;min-height:44px;resize:vertical;border:1.5px dashed #CBD5E1;border-radius:10px;padding:7px 9px;font:inherit;font-size:13px;line-height:1.5;color:var(--ink);background:#FBFDFF;outline:0}
+.memo::placeholder{color:#94A3B8}
+.memo:focus{border-style:solid;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+
+.actions{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--line);background:#fff;color:var(--ink2);font-size:13px;font-weight:800;padding:8px 12px;border-radius:11px;cursor:pointer;transition:all .15s;line-height:1.3}
+.btn:hover{border-color:#CBD5E1}
+.btn.primary{flex:1;background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 10px rgba(59,130,246,.25)}
+.btn.primary.open{background:#0F172A;border-color:#0F172A;box-shadow:none}
+.btn.ghost{color:var(--blue-d);border-color:#BFDBFE;background:#EFF6FF}
+
+.answer{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;animation:fade .18s ease}
+.answer[hidden]{display:none}
+@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.abox{background:linear-gradient(135deg,#EFF6FF,#F8FAFF);border:1px solid #BFDBFE;border-left:4px solid var(--blue);border-radius:12px;padding:10px 12px}
+.abox-t{font-size:12px;font-weight:800;color:var(--blue-d);margin-bottom:4px}
+.ans-row{display:flex;gap:8px;align-items:flex-start;padding:4px 0;border-bottom:1px dashed #DBEAFE}
+.ans-row:last-child{border-bottom:0}
+.ans-k{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--blue-d);min-width:44px;font-variant-numeric:tabular-nums}
+.ans-v{flex:1;font-size:14px;line-height:1.58;color:#0F172A;font-weight:600;overflow-wrap:anywhere}
+.steps{margin-top:9px;display:flex;flex-direction:column;gap:6px}
+.step{background:#F8FAFD;border:1px solid var(--line2);border-radius:11px;padding:8px 10px}
+.step-h{font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:3px}
+.step-f,.step-s,.step-r{font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.step-f{color:#1E3A8A;font-weight:600}
+.step-f::before{content:"공식 ";font-size:10.5px;font-weight:800;color:#fff;background:#60A5FA;border-radius:5px;padding:1px 5px;margin-right:5px;vertical-align:1px}
+.step-s{color:var(--ink2);padding-left:2px}
+.step-s::before{content:"대입 ";font-size:10.5px;font-weight:800;color:#1D4ED8;background:#DBEAFE;border-radius:5px;padding:1px 5px;margin-right:5px}
+.step-r{color:#0F172A;font-weight:800;padding-left:2px}
+.step-r::before{content:"답 ";font-size:10.5px;font-weight:800;color:#15803D;background:#DCFCE7;border-radius:5px;padding:1px 5px;margin-right:5px}
+.tipbox{margin-top:9px;background:#F0FDF4;border:1px solid #BBF7D0;border-left:4px solid #22C55E;border-radius:12px;padding:8px 11px;font-size:13px;color:#14532D;line-height:1.58}
+.tipbox b{color:#166534}
+.oldwarn{margin-top:9px;background:#FFFBEB;border:1px solid #FDE68A;border-left:4px solid var(--amber);border-radius:12px;padding:8px 11px;font-size:12.8px;color:#78350F;line-height:1.58}
+.oldwarn b{color:#B45309}
+.grade{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.grade .gl{font-size:12px;font-weight:800;color:var(--muted)}
+.gbtn{border:1.5px solid var(--line);background:#fff;font-size:12.5px;font-weight:800;padding:6px 11px;border-radius:10px;cursor:pointer;transition:all .15s;flex:1;min-width:76px}
+.gbtn[data-g="ok"]{color:#15803D}
+.gbtn[data-g="half"]{color:#B45309}
+.gbtn[data-g="no"]{color:#B91C1C}
+.gbtn.on[data-g="ok"]{background:#16A34A;border-color:#16A34A;color:#fff}
+.gbtn.on[data-g="half"]{background:#F59E0B;border-color:#F59E0B;color:#fff}
+.gbtn.on[data-g="no"]{background:#EF4444;border-color:#EF4444;color:#fff}
+.srcnote{margin-top:9px;font-size:11.5px;color:#94A3B8;line-height:1.5;overflow-wrap:anywhere}
+
+.empty{display:none;text-align:center;padding:38px 14px;color:var(--muted);font-size:14px}
+.empty.on{display:block}
+.empty .big{font-size:30px;display:block;margin-bottom:6px}
+
+footer{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.disc{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:12px 14px;font-size:12.5px;color:var(--ink2);line-height:1.6}
+.disc b{color:var(--blue-d)}
+.links{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.links h3{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--ink)}
+.linkgrid{display:grid;gap:7px}
+a.lbtn{display:flex;align-items:center;justify-content:space-between;gap:8px;text-decoration:none;color:var(--ink2);background:#F8FAFD;border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:12.5px;font-weight:700;line-height:1.45}
+a.lbtn:hover{border-color:var(--blue);background:#EFF6FF}
+a.lbtn small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+a.lbtn .arr{color:var(--blue);font-weight:900;flex:0 0 auto}
+.src{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px;font-size:12px;color:var(--muted)}
+.src summary{padding:11px 0;cursor:pointer;font-weight:800;color:var(--ink2);font-size:12.5px}
+.src ul{margin:0 0 10px;padding-left:17px;line-height:1.65}
+.src li{margin:3px 0}
+.src code{font-size:11px;background:#F1F5F9;padding:1px 4px;border-radius:4px;color:#475569}
+
+@media (max-width:420px){
+  body{font-size:14.5px}
+  .brand h1{font-size:15.5px}
+  .brand .sub{font-size:10.5px}
+  .chip{font-size:11.5px;padding:6px 8px}
+  .qbody{font-size:14px}
+  .qcard{padding:12px 11px 11px}
+  .ans-v{font-size:13.5px}
+  .step-f,.step-s,.step-r{font-size:12.5px}
+  .frow select{flex-basis:102px;min-width:102px;font-size:11.5px;padding:0 4px}
+  .frow .ctl{font-size:11.5px;padding:5px 7px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="logo">🚒</div>
+      <div>
+        <h1>소방설비기사(기계) <span>실기 연습</span></h1>
+        <p class="sub">필답형 16문항·3시간 · 2020~2026 복원 + 대표유형 · 2026 현행 기준</p>
+      </div>
+    </div>
+    <div class="searchrow">
+      <div class="searchbox">
+        <span class="ic">🔎</span>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="검색: 벤츄리, NPSH, 차압, IG-100, 압력챔버…" aria-label="문제 검색">
+        <button class="x" id="clearQ" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+    </div>
+    <nav class="chips" id="typeChips" aria-label="문제 유형 필터">
+      <button class="chip on" data-type="전체" type="button" aria-pressed="true">전체 유형 <small id="cAll"></small></button>
+      <button class="chip" data-type="계산" type="button" aria-pressed="false">계산 <small id="c계산"></small></button>
+      <button class="chip" data-type="서술" type="button" aria-pressed="false">서술 <small id="c서술"></small></button>
+      <button class="chip" data-type="단답" type="button" aria-pressed="false">단답 <small id="c단답"></small></button>
+      <button class="chip" data-type="도면·설계" type="button" aria-pressed="false">도면·설계 <small id="c도면"></small></button>
+    </nav>
+    <nav class="chips" id="statusChips" aria-label="학습 상태 필터">
+      <button class="chip st on" data-st="all" type="button" aria-pressed="true">전체</button>
+      <button class="chip st" data-st="review" type="button" aria-pressed="false">복습(헷갈림·틀림)</button>
+      <button class="chip st" data-st="no" type="button" aria-pressed="false">틀림만</button>
+      <button class="chip st" data-st="todo" type="button" aria-pressed="false">안 푼 것</button>
+      <button class="chip st" data-st="ok" type="button" aria-pressed="false">맞음</button>
+    </nav>
+    <div class="frow">
+      <select id="yearSel" aria-label="연도 필터">
+        <option value="all">전체 연도</option>
+        <option value="2024">2024년 복원</option>
+        <option value="2023">2023년 복원</option>
+        <option value="2022">2022년 복원</option>
+        <option value="2021">2021년 복원</option>
+        <option value="2020">2020년 복원</option>
+        <option value="rep">대표유형(2025~2026 경향)</option>
+      </select>
+      <button class="ctl" id="expandAll" type="button">정답 펼치기</button>
+      <button class="ctl" id="collapseAll" type="button">정답 접기</button>
+      <button class="ctl" id="resetFilters" type="button">필터 초기화</button>
+    </div>
+    <div class="topbar">
+      <div class="prog"><div class="prog-fill" id="overallBar"></div></div>
+      <span class="pct" id="overallPct">0%</span>
+      <span class="cnt" id="overallCnt">0/0 학습</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <div class="intro-top"><span class="sb">시험 정보</span><h2>필답형 1과목 · 16문항(변동가능) · 3시간 · 100점 만점 60점 합격</h2></div>
+    <p class="desc">소방기계시설 설계 및 시공 실무 한 과목을 손으로 쓰는 시험입니다. 문제를 읽고 <b>내 답안 메모</b>에 먼저 답을 적어 본 뒤 <b>정답·풀이 보기</b>로 채점하세요. 채점 결과는 이 기기에 자동 저장되고, <b>복습(헷갈림·틀림)</b> 필터로 틀린 문제만 모아 볼 수 있어요.</p>
+    <div class="how"><span>① 답안 메모에 풀기</span><span>② 정답·풀이 보기</span><span>③ 맞음·헷갈림·틀림 채점</span><span>④ 복습 필터로 반복</span></div>
+    <div class="stat" id="heroStat"></div>
+    <div class="stat" id="gradeStat"></div>
+  </section>
+
+  <div class="searchinfo" id="searchinfo"></div>
+
+  <div id="list"></div>
+  <div class="empty" id="empty"><span class="big">🔍</span>조건에 맞는 문제가 없어요.<br>검색어나 필터를 바꿔 보세요.</div>
+
+  <footer>
+    <div class="disc">
+      📝 <b>문제 출처 안내</b> — 실기 시험은 문제·정답을 공식 공개하지 않아, 응시자 복원 문제를 바탕으로 재구성한 자료입니다.
+      <b>[복원]</b>은 공개된 복원문제(다산에듀 소방기계실기 기출문제, 0ham.tistory.com 공개 게시 2020~2024년분)에서 옮긴 문제이고, <b>[대표유형]</b>은 2026.1.1~2027.12.31 Q-Net 출제기준과 2025~2026년 출제 경향을 바탕으로 직접 만든 연습문제입니다.
+      정답·풀이의 기준은 <b>2026년 현행 법령·화재안전기술기준(NFTC/NFPC, law.go.kr 확인)</b>이며, 구 기준과 다른 문제에는 <b>구 기준 주의</b> 배지를 붙였습니다. 복원 문제는 실제 시험과 문구·수치가 다를 수 있습니다.
+    </div>
+    <a class="lbtn" href="../concepts/" style="background:linear-gradient(135deg,#EFF6FF,#FFFFFF);border-color:#BFDBFE;margin-bottom:2px"><span>📘 실기 핵심개념 정리 페이지로 이동<small>수리계산·설비기준·제연·도면·단답서술·2026 개정 (체크박스 암기)</small></span><span class="arr">›</span></a>
+    <div class="links">
+      <h3>🔗 무료 공개 기출·자료 링크 (새 창)</h3>
+      <div class="linkgrid">
+        <a class="lbtn" href="https://gichulkok.com/sobang-seolbi-gisa-gigye-silgi" target="_blank" rel="noopener"><span>기출콕 — 소방설비기사(기계) 실기 2026년 2회 복원 수록<small>회원가입 없이 문제·해설 열람 가능 (자동 수집 금지 사이트라 링크만 연결)</small></span><span class="arr">›</span></a>
+        <a class="lbtn" href="https://www.passvery.com/recall/%EC%86%8C%EB%B0%A9%EC%84%A4%EB%B9%84%EA%B8%B0%EC%82%AC(%EA%B8%B0%EA%B3%84%EB%B6%84%EC%95%BC)/2026-2%ED%9A%8C-%EC%8B%A4%EA%B8%B0" target="_blank" rel="noopener"><span>패스베리 — 2026년 2회 실기 응시자 복원문제<small>응시자 복원 게시판 (링크만 연결)</small></span><span class="arr">›</span></a>
+        <a class="lbtn" href="https://www.e-dasan.net/boardView?id=ref&amp;idx=772" target="_blank" rel="noopener"><span>다산에듀 자료실 — 2024년 실기 기출문제 PDF<small>2025년분은 자료실 idx=805 (다운로드 로그인 필요)</small></span><span class="arr">›</span></a>
+        <a class="lbtn" href="https://fire.inup.co.kr/board/index.jsp?code=written" target="_blank" rel="noopener"><span>한솔아카데미 — 2024~2025년 기출유형문제<small>게시판 열람 로그인 필요</small></span><span class="arr">›</span></a>
+        <a class="lbtn" href="https://0ham.tistory.com/entry/%EC%86%8C%EB%B0%A9%EC%84%A4%EB%B9%84%EA%B8%B0%EC%82%AC-%EA%B8%B0%EA%B3%84-%EC%8B%A4%EA%B8%B0-%EA%B8%B0%EC%B6%9C%EB%AC%B8%EC%A0%9C-%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C" target="_blank" rel="noopener"><span>0ham 블로그 — 소방설비기사(기계) 실기 기출 PDF (2020~2024)<small>이 앱의 [복원] 문제 원문이 올라 있는 공개 게시글</small></span><span class="arr">›</span></a>
+        <a class="lbtn" href="https://www.q-net.or.kr/cst006.do?brdId=Q006&amp;code=1202&amp;gSite=Q&amp;id=cst00601s01&amp;page=1&amp;schText=%EC%86%8C%EB%B0%A9%EC%84%A4%EB%B9%84%EA%B8%B0%EC%82%AC&amp;schType=T" target="_blank" rel="noopener"><span>Q-Net 출제기준 — 소방설비기사(기계분야) 2026.1.1~2027.12.31<small>한국산업인력공단 공식 자료</small></span><span class="arr">›</span></a>
+      </div>
+    </div>
+    <details class="src">
+      <summary>📚 기준·검증 메모 (눌러서 펼치기)</summary>
+      <ul>
+        <li>Q-Net 출제기준(실기) : 소방기계시설 설계 및 시공 실무, 필답형, 3시간, 주요항목 3개(소방기계시설 설계·시공·유지관리), 적용기간 2026.01.01~2027.12.31 <code>q-net.or.kr</code></li>
+        <li>옥내소화전설비 NFTC 102 [시행 2026.7.1.] : 수원 2.6㎥×2개, 방수압 0.17MPa·방수량 130L/min, 펌프 토출량 130L/min×2개, 고가수조 H=h₁+h₂+17m, 체절 140%·150% 운전 65%, 압력챔버 100L <code>law.go.kr</code></li>
+        <li>옥외소화전설비 NFTC 109 [시행 2026.3.1.] : 수원 7㎥×2개, 방수압 0.25MPa·방수량 350L/min, 호스접결구 0.5~1m, 수평거리 40m <code>law.go.kr</code></li>
+        <li>스프링클러설비 NFTC 103 [시행 2026.7.1.] : 수원 = 기준개수×1.6㎥, 송수량 = 기준개수×80L/min, 방수압 0.1~1.2MPa, 드렌처 수원 1.6㎥×헤드수 <code>law.go.kr</code></li>
+        <li>이산화탄소소화설비 NFTC 106 [시행 2024.8.1.] : 표면화재 저장량 표(1.00/0.90/0.80/0.75 kg/㎥), 심부화재 1.3·1.6·2.0·2.7 kg/㎥, 표면화재 1분·심부화재 7분·국소 30초 방출 <code>law.go.kr</code></li>
+        <li>할로겐화합물 및 불활성기체소화설비 NFTC 107A [시행 2023.8.9.] : 할로겐화합물 제외 목록에 할론 1301·2402·1211 포함, 방출시간 10초/2분/1분, 최소설계농도 95% 이상, IG-100 K₁=0.7997·K₂=0.00293 <code>law.go.kr</code></li>
+        <li>제연설비 NFTC 501 [시행 2024.10.1.] : 400㎡ 미만 1㎥/(㎡·min)·최소 5,000㎥/h, 400㎡ 이상 40m 원 40,000㎥/h, 통로 45,000㎥/h, 흡입측 풍속 15m/s·배출측 20m/s·유입풍도 20m/s <code>law.go.kr</code></li>
+        <li>특별피난계단 제연 NFTC 501A [시행 2026.7.1.] : 차압 40Pa(스프링클러 12.5Pa), 개방력 110N, 방연풍속 0.5/0.7m/s, 보충량(부속실 20개 이하 1개 층·초과 2개 층) <code>law.go.kr</code></li>
+        <li>복원문제 출처 : 다산에듀 소방기계실기 기출문제(2020~2024년, 0ham.tistory.com 공개 게시) — 2020년 1·2·3·4회, 2021년 1·2·4회, 2022년 2·4회, 2023년 1·2·4회, 2024년 1회에서 55문제를 골라 수록</li>
+        <li>2025년 1~3회·2026년 1~2회는 무료 공개 복원 원문이 로그인·앱 전용이거나 자동수집 금지여서 <b>직접 옮기지 않고</b> 링크 버튼과 [대표유형] 5문제로 대체했습니다. 2026년 1회 출제 경향(하젠-윌리엄스, 옥외소화전·스프링클러 계산, 할로겐/불활성 설계 등)을 대표유형에 반영했습니다.</li>
+        <li>2024년 1회 5문제는 PDF가 이미지 형식이라 표·문항을 옮겨 적었고, 공개된 정답이 없어 NFTC 기준으로 자체 풀이한 답안입니다.</li>
+      </ul>
+    </details>
+  </footer>
+</main>
+
+<script id="quizData" type="application/json">[{"id":"2020-1-01","yr":2020,"label":"2020년 1회","type":"단답","src":"복원","kw":"포소화약제 혼합방식 프로포셔너","q":"<p>포소화설비의 포소화약제 혼합방식의 종류를 4가지만 쓰시오.<\/p>","a":[["","① 펌프 프로포셔너방식 ② 라인 프로포셔너방식 ③ 프레셔 프로포셔너방식 ④ 프레셔사이드 프로포셔너방식 ⑤ 압축공기포 믹싱챔버방식 (5개 중 4개)"]],"st":[],"tip":"5가지 중 4가지만 쓰면 만점. '펌프·라인·프레셔·프레셔사이드·압축공기포'로 묶어서 외운다.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2020-1-05","yr":2020,"label":"2020년 1회","type":"서술","src":"복원","kw":"드라이펜던트 건식 스프링클러 동파","q":"<p>건식 스프링클러설비 등에 사용하는 <b>드라이펜던트형 헤드(Dry Pendent Type Sprinkler Head)<\/b>를 설치하는 목적에 대하여 쓰시오.<\/p>","a":[["","동파방지 (건식배관 내부에 물이 차지 않도록 헤드의 일부를 건식으로 하여 동파를 막는다)"]],"st":[],"tip":"건식 스프링클러헤드(드라이펜던트)는 감열부가 닫혀 평상시 배관에 물이 없고, 화재 시에만 물이 유입 → 겨울철 <b>동파 방지<\/b>가 핵심 목적.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2020-1-07","yr":2020,"label":"2020년 1회","type":"계산","src":"복원","kw":"분말소화설비 전역방출 가압식 질소 이산화탄소 저장량","q":"<p>전기실에 제3종 분말약제를 사용한 분말소화설비를 전역방출방식의 가압식으로 설치하고자 한다. 다음 조건을 참조하여 각 물음에 답하시오.<\/p>\n    <p>[조건]<br>① 전기실 크기 : 가로 20 m, 세로 20 m, 높이 3 m (개구부 없음)<br>② 헤드 1개의 방사량 : 2.7 kg/s<br>③ 약제저장량은 10초 이내에 방사한다.<\/p>\n    <p>(1) 소화설비에 필요한 약제저장량은 몇 kg인가?<br>(2) 가압용 가스로 질소를 사용할 때 필요한 양[L]은 얼마 이상인가?<br>(3) 가압용 가스로 이산화탄소를 사용할 때 필요한 양[g]은 얼마 이상인가? (배관청소용은 제외)<br>(4) 필요한 분사헤드의 수는 몇 개인가?<\/p>","a":[["(1)","432 kg"],["(2)","17,280 L"],["(3)","8,640 g"],["(4)","16개"]],"st":[["(1) 약제저장량","V = 가로×세로×높이, 저장량 = V × 0.36 kg/m³ (제3종·전역방출)","V = 20×20×3 = 1,200 m³ → 1,200×0.36","432 kg"],["(2) 가압용 질소","질소 필요량 = 약제량 × 40 L/kg","432 kg × 40 L/kg","17,280 L"],["(3) 가압용 이산화탄소","CO₂ 필요량 = 약제량 × 20 g/kg","432 kg × 20 g/kg","8,640 g"],["(4) 분사헤드 수","N = 약제량 ÷ (헤드 1개 방사량 × 방사시간)","432 ÷ (2.7 kg/s × 10 s) = 432 ÷ 27","16개"]],"tip":"분말 전역방출 소요량은 문제에 주어진 약제 종류·단위량을 먼저 확인(이 문제는 제3종 0.36 kg/㎥). 가압가스량(질소 40 L/kg, CO₂ 20 g/kg), 헤드 수 = 약제량 ÷ (1개 방사량×방사시간 30초).","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2020-2-01","yr":2020,"label":"2020년 2회","type":"도면·설계","src":"복원","kw":"소방시설 도시기호 분말 탄산가스 할로겐헤드 선택밸브 스트레이너 맹플랜지","q":"<p>아래의 소방시설 도시기호에 대한 명칭을 쓰시오.<\/p>\n    <table class=\"qtbl\"><tr><th>기호<\/th><th>명칭<\/th><\/tr>\n    <tr><td>① 원 안에 십자(+)가 그려진 헤드 기호<\/td><td>(　)<\/td><\/tr>\n    <tr><td>② 두 개의 방호구역으로 갈라지는 삼각 밸브 기호<\/td><td>(　)<\/td><\/tr>\n    <tr><td>③ 배관 중간에 기울어진 Y자 모양의 여과기 기호<\/td><td>(　)<\/td><\/tr>\n    <tr><td>④ 배관 끝이 막힌 판(블라인드) 기호<\/td><td>(　)<\/td><\/tr><\/table>\n    <p class=\"qnote\">※ 원문은 도면 기호 4개를 제시하고 명칭을 묻는 문제입니다. 시험지의 기호를 글로 설명해 두었으니, 실제 기호와 짝지어 외워 두세요.<\/p>","a":[["(1)","분말헤드, 탄산가스헤드(CO₂헤드), 할로겐헤드"],["(2)","선택밸브"],["(3)","Y형 스트레이너"],["(4)","맹플랜지"]],"st":[],"tip":"도시기호는 매년 1문제 이상 나오는 단골. 선택밸브·스트레이너·맹플랜지·자동배수밸브·압력채임밸브는 계통도 문제와 함께 외운다.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2020-2-06","yr":2020,"label":"2020년 2회","type":"서술","src":"복원","kw":"포소화설비 배액밸브 목적 설치위치","q":"<p>포소화설비 중 <b>배액밸브<\/b>를 설치하는 목적과 설치위치에 대하여 쓰시오.<\/p>","a":[["설치목적","포약제 방출 후 배관 안의 액을 배출하기 위하여"],["설치위치","배관의 가장 낮은 부분"]],"st":[],"tip":"배액밸브는 포 방출 후 배관 내 잔류 포수용액을 빼내 동결·부식·잔류를 막는다. 위치는 '배관의 가장 낮은 곳'.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2020-2-11","yr":2020,"label":"2020년 2회","type":"계산","src":"복원","kw":"제연설비 경유거실 배출량 흡입측 덕트 폭 풍속 15m/s","q":"<p>바닥면적이 350 m²이고 다른 거실의 피난을 위한 <b>경유거실<\/b>에 제연설비를 설치하고자 한다. 배출기의 흡입측 풍도의 풍속을 15 m/s 이하가 되도록 하고자 할 때 흡입측 덕트의 최소 폭[㎜]을 구하시오. (단, 덕트의 높이 제한은 600 ㎜이며 강판 두께·플랜지·보온 두께는 고려하지 않는다.)<\/p>","a":[["","972.22 ㎜"]],"st":[["① 소요 배출량","경유거실은 1 m³/(m²·min)의 1.5배 → Q = A × 1 × 1.5","","350 m² × 1.5 = 525 m³/min = 8.75 m³/s"],["② 덕트 단면적","A = Q ÷ v (v = 15 m/s 이하)","","8.75 ÷ 15 = 0.5833 m²"],["③ 최소 폭","W = A ÷ 높이(0.6 m)","0.5833 ÷ 0.6 × 1000","972.22 ㎜"]],"tip":"<b>경유거실<\/b>은 일반 거실 배출량의 1.5배(1 m³/㎡·min × 1.5). 풍속 15 m/s 이하 → 단면적 = 풍량 ÷ 풍속.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2020-3-02","yr":2020,"label":"2020년 3회","type":"단답","src":"복원","kw":"할론소화설비 전역방출 분사헤드 설치기준","q":"<p>전역방출방식의 할론소화설비의 분사헤드 설치기준을 3가지만 쓰시오.<\/p>","a":[["","① 방사된 소화약제가 방호구역의 전역에 균일하고 신속하게 확산할 수 있도록 할 것<br>② 할론 2402를 방출하는 분사헤드는 해당 소화약제가 무상(무상구름)으로 분무되는 것으로 할 것<br>③ 분사헤드의 방사압력은 할론 2402는 0.1 MPa 이상, 할론 1211은 0.2 MPa 이상, 할론 1301은 0.9 MPa 이상으로 할 것<br>④ 기준저장량의 소화약제를 10초 이내에 방사할 수 있는 것으로 할 것"]],"st":[],"tip":"헤드 기준은 '균일확산 + (2402 무상) + 방사압력(2402 0.1 / 1211 0.2 / 1301 0.9 MPa) + 10초 이내'.","old":"2026년 현행 기준에서는 <b>할론 1301 등 할론계 약제가 「할로겐화합물 및 불활성기체 소화설비」의 약제 종류에서 제외<\/b>되었습니다(NFTC 107A 1.7.1.1). 신규 설비는 HFC·불활성기체 등 대체 약제를 적용하고, 기존 할론 설비는 종전 기준을 따릅니다. 시험에서는 출제 당시 기준(구 기준) 문제로 구분해 외워 두세요.","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2020-3-10","yr":2020,"label":"2020년 3회","type":"단답","src":"복원","kw":"피난기구 의료시설 구조대 피난교 피난용트랩 다수인피난장비 승강식피난기","q":"<p>4층 이상 10층 이하의 의료시설에 설치하여야 할 피난기구를 3가지만 쓰시오.<\/p>","a":[["","구조대, 피난교, 피난용트랩, 다수인피난장비, 승강식피난기 (5가지 중 3가지)"]],"st":[],"tip":"의료시설(4~10층)은 '구·피·트·다·승'. 피난기구의 종류는 <b>NFTC 301<\/b> 별표의 설치대상별 피난기구 표를 함께 본다.","old":"피난기구 기준은 2023~2026년 사이 <b>NFSC 301 → NFTC 301(화재안전기술기준)<\/b>로 체계가 바뀌었습니다. 출제 당시 기준 그대로 복원된 문제입니다.","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2020-3-11","yr":2020,"label":"2020년 3회","type":"서술","src":"복원","kw":"연돌효과 스택효과 제연설비 영향","q":"<p>초고층 건물에서 심하게 발생하는 <b>연돌효과(Stack Effect)<\/b>를 간략하게 설명하고, 제연설비에 미치는 영향을 쓰시오.<\/p>\n    <p>(1) 연돌효과(Stack Effect)<br>(2) 제연설비에 미치는 영향<\/p>","a":[["(1) 정의","건축물 내부와 외부의 온도차이로 발생한 공기밀도의 차이로 인해 저층부의 공기가 고층부로 상승하는 현상"],["(2) 영향","유독성 연기와 화염이 계단·엘리베이터 샤프트·공조덕트 등 각종 수직개구부를 통해 급속하게 전 층으로 확대된다."]],"st":[],"tip":"연돌효과 → 중성대 위치 이동, 수직샤프트를 통한 연기 확산, 제연설비의 차압 형성에 영향(겨울철 현관문 개폐 곤란 등).","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2020-3-13","yr":2020,"label":"2020년 3회","type":"서술","src":"복원","kw":"펌프 성능시험 체절운전 정격토출량 150% 성능시험표","q":"<p>다음은 펌프의 성능시험에 관한 내용이다. 각 물음에 답하시오.<\/p>\n    <p>(1) 체절운전에 대하여 기술하시오.<br>(2) 정격토출량의 100% 운전에 대하여 기술하시오.<br>(3) 정격토출량의 150% 운전에 대하여 기술하시오.<br>(4) 펌프의 성능곡선을 그리시오.<br>(5) 정격토출압력 0.7 MPa, 정격토출량 520 L/min일 때 성능시험표의 체절운전 압력·150% 운전 유량·150% 운전 압력을 각각 구하시오.<\/p>","a":[["(1) 체절운전","펌프 토출측 개폐밸브를 닫은 상태에서 성능시험배관의 유량조절밸브도 폐쇄하고 운전하여 토출압력을 확인하는 운전"],["(2) 100% 운전","토출측 개폐밸브를 닫은 상태에서 성능시험배관의 유량조절밸브를 개방하여 정격토출량의 100%로 운전 시 토출압력을 확인하는 운전"],["(3) 150% 운전","토출측 개폐밸브를 닫은 상태에서 성능시험배관의 유량조절밸브를 개방하여 정격토출량의 150%로 운전 시 토출압력을 확인하는 운전"],["(5) 성능시험표","① 체절압력 0.98 MPa ② 150% 유량 780 L/min ③ 150% 압력 0.46 MPa"]],"st":[["① 체절압력","체절운전 압력 ≤ 정격토출압력의 140%","0.7 MPa × 1.40","0.98 MPa"],["② 150% 유량","150% 토출량 = 정격토출량 × 1.5","520 L/min × 1.5","780 L/min"],["③ 150% 압력","150% 운전 압력 ≥ 정격토출압력의 65%","0.7 MPa × 0.65","0.46 MPa"]],"tip":"펌프 성능: <b>체절 140% 이하 / 정격토출량 150%에서 65% 이상<\/b>. 성능시험배관은 유량조절밸브 → 유량계 순서(개폐밸브 아님)에 주의.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2020-4-04","yr":2020,"label":"2020년 4회","type":"계산","src":"복원","kw":"임펠러 회전수 상사법칙 양정 20m 부족","q":"<p>준공 후 소화펌프의 시험결과 유량 240 m³/h, 양정 80 m, 회전수 1565 rpm으로 측정되었다. 규정방수압력을 유지하기 위하여 펌프의 토출양정이 20 m 부족하다. 소화펌프의 토출양정을 20 m 올리기 위해 필요한 임펠러의 회전수[rpm]를 구하시오.<\/p>","a":[["","1,749.72 rpm"]],"st":[["목표 양정","H₂ = 현재 양정 + 부족 양정","","80 m + 20 m = 100 m"],["상사법칙","H₂/H₁ = (N₂/N₁)² → N₂ = N₁ × √(H₂/H₁)","1,565 × √(100/80) = 1,565 × 1.11803","1,749.72 rpm"]],"tip":"양정 ∝ 회전수² (H∝N²). 유량은 Q∝N. '20 m 부족'은 더해야 한다(80→100).","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2020-4-07","yr":2020,"label":"2020년 4회","type":"단답","src":"복원","kw":"이산화탄소 CO2 전역방출 표면화재 저장량 최저한도 표","q":"<p>다음 표는 이산화탄소소화설비의 전역방출방식에서 가연성액체 또는 가연성가스 등 <b>표면화재<\/b> 방호대상물의 경우 방호구역에 대한 소화약제의 양이다. 빈칸 ( ) 안에 알맞은 답을 쓰시오.<\/p>\n    <table class=\"qtbl\"><tr><th>방호구역 체적<\/th><th>체적 1 m³당 소화약제의 양<\/th><th>저장량의 최저한도<\/th><\/tr>\n    <tr><td>45 m³ 미만<\/td><td>( ① ) kg<\/td><td rowspan=\"2\">( ③ ) kg<\/td><\/tr>\n    <tr><td>45 m³ 이상 150 m³ 미만<\/td><td>0.90 kg<\/td><\/tr>\n    <tr><td>150 m³ 이상 1,450 m³ 미만<\/td><td>( ② ) kg<\/td><td>135 kg<\/td><\/tr>\n    <tr><td>1,450 m³ 이상<\/td><td>0.75 kg<\/td><td>( ④ ) kg<\/td><\/tr><\/table>","a":[["①","1.00"],["②","0.80"],["③","45"],["④","1,125"]],"st":[],"tip":"표면화재 CO₂ 저장량: 45㎥ 미만 1.00 kg/㎥·최저 45 kg / 45~150 0.90 / 150~1,450 0.80·최저 135 kg / 1,450 이상 0.75·최저 1,125 kg. 최저한도는 '구간별 1개 값'이 아니라 <b>구간마다<\/b> 붙는다.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2020-4-15","yr":2020,"label":"2020년 4회","type":"계산","src":"복원","kw":"제연 FAN 전동기 동력 방연풍속 제연구역 선정","q":"<p>특별피난계단의 계단실 및 부속실 제연설비에 대한 다음 각 물음에 답하시오.<\/p>\n    <p>(1) 화재실의 바닥면적이 350 m², FAN의 효율 65%, 전압이 75 ㎜Aq일 때 제연 FAN을 구동하기 위한 전동기의 최소 소요동력[kW]을 구하시오. (단, 전동기의 여유율은 10%로 한다.)<br>(2) 제연구역의 선정기준을 4가지만 쓰시오.<br>(3) 방연풍속 기준의 빈칸을 쓰시오. ① 계단실 및 부속실 동시 제연 ( ① )m/s 이상 / ② 부속실 또는 승강장이 면하는 옥내가 거실인 경우 ( ② )m/s 이상 / ③ 옥내가 방화구조(내화시간 30분 이상)인 복도인 경우 ( ③ )m/s 이상<\/p>","a":[["(1)","7.26 kW"],["(2)","① 계단실 및 부속실 동시 제연 ② 부속실만 단독 제연 ③ 계단실만 단독 제연 ④ 비상용승강기 승강장만 단독 제연"],["(3)","① 0.5 ② 0.7 ③ 0.5"]],"st":[["(1) 바닥면적 400 m² 미만 배출량","Q = A × 1 m³/(m²·min)","","350 m² × 1 = 350 m³/min"],["전동기 동력","P = (Q/60) × Pt × K ÷ (102 × η) [kW]","(350/60) × 75 × 1.1 ÷ (102 × 0.65) = 481.25 ÷ 66.3","7.26 kW"],["(3) 방연풍속","계단실 단독·동시 0.5 m/s, 부속실 단독 0.7 m/s","방화구조 30분 이상 복도에 면한 부속실은 0.5 m/s","0.5 / 0.7 / 0.5 m/s"]],"tip":"전동기 동력 P = (풍량[m³/s]×압력[㎜Aq]×여유율) ÷ (102×효율). <b>1 ㎜Aq = 9.8 Pa<\/b>이지만 압력이 ㎜Aq면 102로 나누는 공식을 쓴다.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2021-1-01","yr":2021,"label":"2021년 1회","type":"서술","src":"복원","kw":"체크밸브 스윙형 리프트형 특징","q":"<p>체크밸브의 종류 중 <b>스윙형<\/b>과 <b>리프트형<\/b>의 특징을 2가지씩 기술하시오.<\/p>\n    <p>(1) 스윙형 체크밸브<br>(2) 리프트형 체크밸브<\/p>","a":[["(1) 스윙형","① 유체에 대한 마찰저항이 리프트형보다 작다. ② 수평배관과 수직배관에 주로 사용한다."],["(2) 리프트형","① 유체에 대한 마찰저항이 크다. ② 수평배관에 주로 사용한다."]],"st":[],"tip":"스윙형은 경첩형(힌지) 판이 열리고, 리프트형은 밸브체가 위아래로 이동. 스윙형이 마찰저항 작고 수직배관에도 쓸 수 있다.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2021-1-03","yr":2021,"label":"2021년 1회","type":"단답","src":"복원","kw":"옥내소화전 합성수지배관 설치 가능 경우","q":"<p>소방배관에는 배관용 탄소강관, 이음매 없는 구리 및 구리합금관, 배관용 스테인리스강관을 사용하는데 <b>옥내소화전설비에서 소방용 합성수지배관으로 설치할 수 있는 경우<\/b> 3가지를 쓰시오.<\/p>","a":[["","① 배관을 지하에 매설하는 경우<br>② 다른 부분과 내화구조로 구획된 덕트 또는 피트의 내부에 설치하는 경우<br>③ 천장(상층이 있는 경우에는 상층바닥의 하단을 포함한다)과 반자를 불연재료 또는 준불연재료로 설치하고 그 내부에 습식으로 배관을 설치하는 경우"]],"st":[],"tip":"'지하 매설 / 내화구조 덕트·피트 / 불연·준불연 천장·반자 내부 습식' 3가지.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2021-1-11","yr":2021,"label":"2021년 1회","type":"계산","src":"복원","kw":"NPSH 공동현상 설치높이 흡입 마찰손실 2m","q":"<p>흡입측 배관의 마찰손실수두가 2 m일 때 공동현상이 일어나지 않을 수원의 수면으로부터 소화펌프까지의 설치높이는 몇 m 미만으로 해야 하는지 구하시오. (단, 펌프의 필요흡입수두(NPSHre)는 7.5 m, 흡입관의 속도수두는 무시하고 대기압은 표준대기압, 물의 온도는 20℃이고 이때의 포화수증기압은 2,340 Pa, 물의 비중량은 9,800 N/m³이다.)<\/p>","a":[["","0.59 m 미만"]],"st":[["가용 유효흡입수두","NPSHav = Ha − Hh − Hf − Hv","","Ha = 10.33 m(표준대기압 수두), Hv = 2,340 ÷ 9,800 ≒ 0.24 m"],["공동현상 방지 조건","NPSHav > NPSHre","","10.33 − Hh − 2 − 0.24 > 7.5 → Hh < 0.59 m"],["답","","","0.59 m 미만"]],"tip":"NPSHav = 대기압수두 − 흡입높이 − 흡입 마찰손실 − 포화수증기압수두. 공동현상 안 일어나려면 NPSHav > NPSHre.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2021-1-15","yr":2021,"label":"2021년 1회","type":"서술","src":"복원","kw":"RTI 반응시간지수 스프링클러 헤드","q":"<p>스프링클러설비의 반응시간지수(Response Time Index)에 대하여 식을 포함해서 설명하시오.<\/p>\n    <p>(1) 설명<br>(2) 식<\/p>","a":[["(1) 설명","스프링클러헤드의 감열부가 열에 반응하는 속도를 나타내는 지수로, 헤드의 감열부 열용량과 열전도 특성을 반영한 값. RTI가 작을수록 열에 민감하게 반응(조기 반응형)."],["(2) 식","RTI = τ · √u  (τ : 시간상수[s], u : 기류속도[m/s])"]],"st":[],"tip":"RTI = τ√u [단위 (m·s)^0.5]. <b>RTI가 작은 헤드가 빠르게 반응<\/b>. 헤드의 '감열부' 특성을 나타낸다.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2021-1-16","yr":2021,"label":"2021년 1회","type":"계산","src":"복원","kw":"분말소화설비 전역방출 분사헤드 수 제3종 0.36","q":"<p>분말소화설비의 전역방출방식에 있어서 방호구역의 체적이 400 m³일 때 설치되는 최소 분사헤드의 수는 몇 개인지 구하시오. (단, 분말은 제3종이며, 분사헤드 1개당 방사량은 10 kg/min이다.)<\/p>","a":[["","29개"]],"st":[["소요 약제량","W = V × 0.36 kg/m³ (제3종)","","400 × 0.36 = 144 kg"],["방사시간","전역방출 방사시간 = 0.5분(30초)","","1개당 0.5분 동안 방출하는 양 = 10 × 0.5 = 5 kg"],["헤드 수","N = W ÷ (1개 방사량 × 방사시간)","144 ÷ 5 = 28.8 → 절상","29개"]],"tip":"분말 전역방출 방사시간은 <b>30초(0.5분)<\/b>. 헤드 수는 절상(올림).","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2021-2-03","yr":2021,"label":"2021년 2회","type":"단답","src":"복원","kw":"지하구 정의 폭 높이 길이 연소방지설비 교차배관 구경","q":"<p>다음은 지하구의 화재안전기준 중 일부이다. 다음 물음에 답하시오.<\/p>\n    <p>(1) 지하구의 정의 중 다음 괄호 안에 들어갈 값을 쓰시오.<br>전력·통신용 전선이나 가스·냉난방용 배관 등을 집합수용하기 위하여 설치한 지하 인공구조물로서 사람이 점검·보수를 위해 출입이 가능한 것 중, 전력구·통신구 방식 외의 것으로서 <b>폭이 ( ① )m 이상, 높이가 ( ② )m 이상, 길이가 ( ③ )m 이상<\/b>인 것<br>(2) 연소방지설비의 교차배관의 최소 구경[㎜] 기준을 쓰시오.<\/p>","a":[["(1)","① 1.8 ② 2.0 ③ 50"],["(2)","40 ㎜"]],"st":[],"tip":"지하구 = 폭 1.8 m·높이 2.0 m·길이 50 m 이상. 연소방지설비 교차배관 구경 40 mm 이상.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2021-2-08","yr":2021,"label":"2021년 2회","type":"계산","src":"복원","kw":"유효흡입양정 NPSH 공동현상 수원보다 3m 높은 위치","q":"<p>펌프가 수원보다 3 m 높은 위치에서 0.3 m³/min의 물을 이송하고 있다. 대기압은 표준대기압이고, 중력가속도는 9.8 m/s²이고, 흡입측 배관의 마찰손실은 3.5 kPa이며, 포화수증기압은 2.33 kPa(물의 온도 20℃)이다. 다음 물음에 답하시오.<\/p>\n    <p>(1) 유효흡입양정[m]을 구하시오.<br>(2) 필요흡입양정이 5 m일 때, 공동현상이 발생하는지 여부를 판별하시오.<\/p>","a":[["(1)","6.74 m"],["(2)","NPSHav(6.74 m) > NPSHre(5 m)이므로 공동현상은 발생하지 않는다."]],"st":[["대기압 수두","Ha = 101,325 ÷ (1,000×9.8)","","≈ 10.34 m"],["손실 수두 환산","Hf = 3.5 kPa ÷ 9.8 kN/m³","","= 0.36 m (3.5 kPa = 0.357 m)"],["증기압 수두","Hv = 2.33 kPa ÷ 9.8 kN/m³","","= 0.24 m"],["NPSHav","Ha − Hh − Hf − Hv","10.34 − 3 − 0.36 − 0.24","6.74 m"]],"tip":"kPa→m 수두: kPa ÷ 9.8. NPSHav가 NPSHre보다 크면 공동현상 없음.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2021-2-09","yr":2021,"label":"2021년 2회","type":"계산","src":"복원","kw":"돌연확대 손실 수두 보르다 카르노","q":"<p>안지름이 각각 300 ㎜와 450 ㎜의 원관이 직접 연결되어 있다. 안지름이 작은 관에서 큰 관 방향으로 매초 230 L의 물이 흐르고 있을 때 돌연확대부분에서의 손실[m]을 구하시오. (단, 중력가속도는 9.8 m/s²이다.)<\/p>","a":[["","0.17 m"]],"st":[["작은 관 유속","V₁ = Q ÷ A₁ = Q ÷ (πd₁²/4)","","0.23 ÷ (π×0.3²/4) = 3.25 m/s"],["큰 관 유속","V₂ = Q ÷ (πd₂²/4)","","0.23 ÷ (π×0.45²/4) = 1.45 m/s"],["돌연확대 손실","h = (V₁ − V₂)² ÷ 2g","(3.25 − 1.45)² ÷ (2×9.8) = 3.24 ÷ 19.6","0.17 m"]],"tip":"돌연확대(보르다-카르노) 손실 h = (V₁−V₂)²/2g. 확대 전 속도에서 확대 후 속도를 빼서 제곱.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2021-2-13","yr":2021,"label":"2021년 2회","type":"계산","src":"복원","kw":"옥내소화전 전용수원 펌프토출량 양정 전동기 용량 15% 가산","q":"<p>다음과 같이 옥내소화전을 설치하고자 한다. 다음 물음에 답하시오.<\/p>\n    <p>[조건]<br>① 지표면으로부터 최상층 방수구까지의 거리는 28 m, 소방펌프는 지표면으로부터 3.5 m 아래에 설치되어 있으며 흡입고는 1.5 m이다.<br>② 직관의 마찰손실은 6 m, 호스의 마찰손실은 6.5 m, 관부속품의 마찰손실은 8 m이다.<br>③ 소화전 설치개수 : 1층 2개소, 2~4층 각 4개소, 5~6층 각 3개소, 옥상층에는 시험용 소화전 1개소<br>④ 수원의 양은 옥상수조의 양을 포함하여 산정한다.<br>⑤ 수원의 양 및 가압펌프의 토출량은 15% 가산한다(중복 가산하지 않는다).<\/p>\n    <p>(1) 전용수원의 용량[m³]<br>(2) 펌프 토출량[L/min]<br>(3) 펌프의 양정[m]<br>(4) 전동기 용량[kW] (효율 65%, 전달계수 1.1)<\/p>","a":[["(1)","7.97 m³"],["(2)","299 L/min"],["(3)","70.5 m"],["(4)","5.81 kW"]],"st":[["(1) 수원","저수량 = 2.6 m³ × 2개 × 1.15 + 옥상수조(1/3)","(2.6×2×1.15) + (2.6×2×1.15×1/3) = 5.98 + 1.99","7.97 m³"],["(2) 토출량","130 L/min × 2개 × 1.15","130 × 2 × 1.15","299 L/min"],["(3) 양정","H = 흡입손실 + (낙차+마찰) + 방수압 환산 + 호스손실","6.5 + (6+8) + (1.5+3.5+28) + 17 = 6.5+14+33+17","70.5 m"],["(4) 전동기 용량","P = 0.163 × Q[m³/min] × H × K ÷ η","0.163 × 0.299 × 70.5 × 1.1 ÷ 0.65","5.81 kW"]],"tip":"옥내소화전 방수압 0.17 MPa = 수두 <b>17 m<\/b>. 전동기 용량 공식 P[kW] = 0.163·Q[m³/min]·H·K/η.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2021-2-14","yr":2021,"label":"2021년 2회","type":"계산","src":"복원","kw":"급기가압 유효등가누설면적 풍량 0.827 차압 50Pa","q":"<p>그림에서 A실을 급기 가압하여 옥외와의 압력차가 50 Pa이 유지되도록 하려고 한다. 다음 물음에 답하시오.<\/p>\n    <p>[조건] 급기량 Q = 0.827 × A × √(P₁−P₂), A1~A4는 닫힌 출입문으로 공기누설 틈새면적은 모두 0.01 m² (A1은 외기와 직접 면하고, A2·A3·A4는 직렬로 연결된 2개의 문을 거쳐 외기와 통함)<\/p>\n    <p>(1) 실의 전체 누설틈새면적[m²] (소수점 아래 5째자리)<br>(2) 유입해야 할 풍량[m³/min]<\/p>","a":[["(1)","0.00862 m²"],["(2)","3.02 m³/min"]],"st":[["직렬 등가면적(A3, A4)","Aeq = 1 ÷ √(1/A3² + 1/A4²)","","1 ÷ √(1/0.01² + 1/0.01²) = 0.00707 m²"],["A1과 직렬 조합","A2~4 = A2 + (A3·A4 직렬)","","0.01 + 0.00707 = 0.01707 m²"],["전체 등가면적","Aeq = 1 ÷ √(1/A1² + 1/A2~4²)","1 ÷ √(1/0.01² + 1/0.01707²)","0.00862 m²"],["(2) 풍량","Q = 0.827 × A × √P × 60","0.827 × 0.00862 × √50 × 60","3.02 m³/min"]],"tip":"<b>병렬은 더하기, 직렬은 1/√(1/A₁²+1/A₂²)<\/b>. Q = 0.827·A·√P [m³/s].","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2021-4-03","yr":2021,"label":"2021년 4회","type":"단답","src":"복원","kw":"물올림장치 전용 탱크 100L 15mm 급수배관","q":"<p>다음은 물올림장치의 설치기준에 대한 사항이다. ( ) 안을 채우시오.<\/p>\n    <p>(1) 물올림장치는 전용의 ( ① )를 설치할 것<br>(2) ( ② )의 유효수량은 ( ③ ) 이상으로 하되, 구경 ( ④ ) 이상의 ( ⑤ )에 따라 해당 탱크에 물이 계속 보급되도록 할 것<\/p>","a":[["①","탱크(수조)"],["②","탱크(수조)"],["③","100 L"],["④","15 ㎜"],["⑤","급수배관"]],"st":[],"tip":"물올림장치: 전용 수조, 유효수량 100 L 이상, 15 mm 이상 급수배관. 물올림수조·보급수관을 묻는 변형도 함께 외운다.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2021-4-07","yr":2021,"label":"2021년 4회","type":"서술","src":"복원","kw":"솔레노이드댐퍼 모터댐퍼 퓨즈댐퍼 작동원리 제연","q":"<p>제연설비에서 많이 사용하는 <b>솔레노이드댐퍼, 모터댐퍼 및 퓨즈댐퍼<\/b>의 작동원리를 비교하여 설명하시오.<\/p>\n    <p>(1) 솔레노이드댐퍼<br>(2) 모터댐퍼<br>(3) 퓨즈댐퍼<\/p>","a":[["(1) 솔레노이드댐퍼","솔레노이드(전자석)의 흡인력으로 핀을 이동시켜 댐퍼 날개를 개방·폐쇄하는 방식"],["(2) 모터댐퍼","전동기(모터)의 회전력으로 핀(축)을 이동·회전시켜 댐퍼를 개방·폐쇄하는 방식"],["(3) 퓨즈댐퍼","덕트·실내 온도가 일정 온도 이상이 되면 퓨즈가 용융되어 댐퍼에 설치된 폐쇄용 스프링에 의해 자동적으로 폐쇄되는 댐퍼"]],"st":[],"tip":"솔레노이드=전자석, 모터=전동기, 퓨즈=열에 의한 용융 → 스프링으로 닫힘(방화댐퍼).","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2021-4-09","yr":2021,"label":"2021년 4회","type":"단답","src":"복원","kw":"Soaking time 할론 소화설비 침투시간","q":"<p>할론소화설비에서 사용하는 <b>Soaking time<\/b>을 간단히 설명하시오.<\/p>","a":[["","할론소화약제는 초기화재의 표면화재에는 5~10%의 저농도로 사용하는데, 심부화재에 적용할 경우 소화 가능한 고농도를 유지하는 데 걸리는 시간"]],"st":[],"tip":"Soaking time = 소화농도 유지시간(침투시간). 심부화재 소화를 위해 일정 농도를 유지하는 시간.","old":"할론소화설비는 2026년 현재 <b>할로겐화합물 및 불활성기체 소화설비(NFTC 107A)<\/b> 체계(할론 1301 제외)로 개정되었습니다. 이 문제는 구 할론 기준의 복원문제입니다.","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2021-4-11","yr":2021,"label":"2021년 4회","type":"계산","src":"복원","kw":"펌프 상사법칙 임펠러 직경 회전수 유량 양정","q":"<p>소화펌프가 임펠러 직경 150 ㎜, 회전수 1,770 rpm, 유량 4,000 L/min, 양정 50 m로 가압송수하고 있다. 이 펌프와 상사법칙을 만족하는 펌프가 임펠러 직경 200 ㎜, 회전수 1,170 rpm으로 운전하면 유량[L/min]과 양정[m]을 각각 구하시오.<\/p>\n    <p>(1) 유량[L/min] (2) 양정[m]<\/p>","a":[["(1)","6,267.42 L/min"],["(2)","38.84 m"]],"st":[["(1) 유량","Q₂ = Q₁ × (N₂/N₁) × (D₂/D₁)³","4,000 × (1,170/1,770) × (200/150)³ = 4,000 × 0.6610 × 2.3704","6,267.42 L/min"],["(2) 양정","H₂ = H₁ × (N₂/N₁)² × (D₂/D₁)²","50 × (1,170/1,770)² × (200/150)² = 50 × 0.4369 × 1.7778","38.84 m"]],"tip":"상사법칙: <b>Q∝N·D³, H∝N²·D², P∝N³·D⁵<\/b> (같은 펌프 형상에서 D·N 변경).","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2021-4-14","yr":2021,"label":"2021년 4회","type":"계산","src":"복원","kw":"이산화탄소 CO2 전역방출 전기실 심부화재 1.3 저장용기 충전비 68L","q":"<p>체적이 150 m³인 밀폐된 전기실에 이산화탄소소화설비를 전역방출방식으로 적용하고자 한다. 저장용기의 내용적은 68 L이고 충전비는 1.8 L/kg으로 할 경우 다음 각 물음에 답하시오.<\/p>\n    <p>(1) 이산화탄소 소화약제의 양[kg]<br>(2) 저장용기의 개수[개]<br>(3) 고압식인지 저압식인지<br>(4) 저장용기의 내압시험압력 합격기준[MPa]<\/p>","a":[["(1)","195 kg"],["(2)","6병"],["(3)","고압식"],["(4)","25 MPa 이상"]],"st":[["(1) 약제량","W = V × 1.3 kg/m³ (전기설비·케이블실 심부화재)","150 × 1.3","195 kg"],["(2) 용기 수","1병당 충전량 = 내용적 ÷ 충전비","68 L ÷ 1.8 L/kg = 37.78 kg → N = 195 ÷ 37.78 = 5.16 → 절상","6병"]],"tip":"전기설비·케이블실(심부화재)은 1.3 kg/m³·설계농도 50%. 충전비 L/kg → 1병당 약제량 = 내용적 ÷ 충전비.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2022-2-10","yr":2022,"label":"2022년 2회","type":"단답","src":"복원","kw":"압력챔버 기능 기동용 수압개폐장치 수격작용","q":"<p>기동용 수압개폐장치인 <b>압력챔버<\/b>의 기능을 3가지만 적으시오.<\/p>","a":[["","① 가압송수장치(펌프)의 자동기동 또는 정지<br>② 수격작용 방지<br>③ 배관 내 압력저하 감지(압력 검출)"]],"st":[],"tip":"압력챔버(기동용 수압개폐장치): 펌프 자동기동·정지, 수격작용 방지, 압력 저하 감지. 용적 100 L 이상.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2022-4-04","yr":2022,"label":"2022년 4회","type":"서술","src":"복원","kw":"수성막포 장점 단점 포소화약제","q":"<p>포소화약제 중 <b>수성막포<\/b>의 장점과 단점을 각각 2가지씩 쓰시오.<\/p>\n    <p>(1) 장점 ① ②<br>(2) 단점 ① ②<\/p>","a":[["(1) 장점","① 안정성이 좋아 장기보관이 가능하다. ② 내약품성이 좋아 다른 약제와 겸용할 수 있다. ③ 석유류 표면에 신속히 피막을 형성하여 유류의 증발을 억제하므로 석유류 화재에 적합하다. ④ 내유성이 우수하고 유동성이 높다."],["(2) 단점","① 내열성이 약해 탱크 벽면에 잔화가 남는 윤화현상이 발생한다. ② 가격이 비싸고 고발포로 사용할 수 없다. ③ 휘발성이 큰 석유류의 화재에는 적합하지 않다."]],"st":[],"tip":"수성막포 = AFFF(수성막포). 장점은 '장기보관·내약품성·유류 표면 피막·내유성', 단점은 '내열성 약함(윤화)·가격·고발포 불가'.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2022-4-09","yr":2022,"label":"2022년 4회","type":"단답","src":"복원","kw":"제연설비 배출구 공기유입구 제외 주차장 발코니 휴양콘도미니엄 50㎡","q":"<p>다음은 제연설비 중 배출구와 공기유입구의 설치 및 배출량 산정에서 이를 제외할 수 있는 경우이다. ( ) 안에 알맞은 답을 적으시오.<\/p>\n    <p>제연설비를 설치해야 할 특정소방대상물 중 화장실·목욕실·( ① )·( ② )를 설치한 숙박시설(가족호텔 및 ( ③ )에 한한다)의 객실과 사람이 상주하지 않는 기계실·전기실·공조실·( ④ )m² 미만의 창고 등으로 사용되는 부분에 대해서는 배출구와 공기유입구의 설치 및 배출량 산정에서 이를 제외할 수 있다.<\/p>","a":[["①","주차장"],["②","발코니"],["③","휴양콘도미니엄"],["④","50"]],"st":[],"tip":"NFTC 501 2.11.1 제외 장소: 화장실·목욕실·주차장·발코니(숙박시설 객실), 사람이 상주하지 않는 기계실·전기실·공조실·50㎡ 미만 창고.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-1-01","yr":2023,"label":"2023년 1회","type":"계산","src":"복원","kw":"송풍기 상사법칙 유량 회전수 직경 동력 정압","q":"<p>송풍기와 관련된 내용으로 조건을 참고하여 다음 각 물음에 답하시오.<\/p>\n    <p>[조건]<br>① 펌프의 크기(직경) : 1 m<br>② 정압(Static Pressure) : 50 ㎜Aq<br>③ 전압(Total Pressure) : 80 ㎜Aq<br>④ 회전수 : 1,750 rpm<br>⑤ 효율 : 75%<br>⑥ 유량 : 750 m³/min<br>⑦ 소요동력 : 100 kW<\/p>\n    <p>(1) 회전수를 2,000 rpm으로 변경 시 유량[m³/min]은? (직경 1 m 유지)<br>(2) 직경을 1.2 m로 변경 시 동력[kW]은? (회전수 1,750 rpm 유지)<br>(3) 직경을 1.2 m로 변경 시 정압[㎜Aq]은? (회전수 1,750 rpm 유지)<\/p>","a":[["(1)","857.14 m³/min"],["(2)","248.83 kW"],["(3)","72 ㎜Aq"]],"st":[["(1) 유량","직경 고정: Q ∝ N → Q₂ = Q₁ × (N₂/N₁)","750 × (2,000/1,750)","857.14 m³/min"],["(2) 동력","회전수 고정: P ∝ D⁵ → P₂ = P₁ × (D₂/D₁)⁵","100 × 1.2⁵ = 100 × 2.48832","248.83 kW"],["(3) 정압","회전수 고정: h ∝ D² → h₂ = h₁ × (D₂/D₁)²","50 × 1.2² = 50 × 1.44","72 ㎜Aq"]],"tip":"상사법칙: Q∝ND³, h∝N²D², P∝N³D⁵. '직경 변경'이면 D를, '회전수 변경'이면 N을 비례식에 넣는다.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-1-02","yr":2023,"label":"2023년 1회","type":"계산","src":"복원","kw":"이산화탄소 CO2 전역방출 발전기실 고압식 용기 수 선택밸브 유량 음향경보","q":"<p>사무실 건물의 지하층에 있는 발전기실에 화재안전기준과 다음 조건에 따라 전역방출방식 이산화탄소소화설비를 설치하려고 한다. 다음 각 물음에 답하시오.<\/p>\n    <p>[조건]<br>① 소화설비는 고압식으로 한다.<br>② 발전기실의 크기 : 가로 10 m, 세로 7 m, 높이 5 m<br>발전기실의 개구부 크기 : 1.8 m × 3 m × 2개소 (자동폐쇄장치 있음)<br>③ 가스용기 1본당 충전량 : 45 kg<br>④ 표면화재를 기준으로 한다.<br>⑤ 설계농도에 따른 보정계수는 고려하지 않는다.<\/p>\n    <p>(1) 가스용기는 몇 본이 필요한가?<br>(2) 선택밸브 직후의 유량[kg/s]을 구하시오.<br>(3) 음향경보장치는 약제방사 개시 후 몇 분 동안 경보를 계속할 수 있어야 하는지 쓰시오.<br>(4) 가스용기의 개방밸브는 작동방식에 따라 3가지로 분류된다. 그 명칭을 쓰시오.<\/p>","a":[["(1)","7본"],["(2)","5.25 kg/s"],["(3)","1분 이상"],["(4)","전기식, 가스압력식, 기계식"]],"st":[["(1) 용기 수","V = 10×7×5 = 350 m³ → 150~1,450 m³ 구간 0.80 kg/m³","W = 350 × 0.80 = 280 kg → N = 280 ÷ 45 = 6.22 → 절상","7본"],["(2) 유량","표면화재 방출시간 1분(60 s)","(7본 × 45 kg) ÷ 60 s = 315 ÷ 60","5.25 kg/s"],["(3) 경보","음향경보장치 경보 지속시간","약제 방사 개시 후 1분 이상","1분 이상"]],"tip":"개구부에 자동폐쇄장치가 있으면 개구부 가산(5 kg/㎡) 없음. 표면화재는 <b>1분 이내 방출<\/b> → 유량 = 총약제량 ÷ 60 s.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-1-04","yr":2023,"label":"2023년 1회","type":"도면·설계","src":"복원","kw":"연결송수관설비 자동배수밸브 도시기호 설치목적 습식 건식","q":"<p>지상 15층 건물에 연결송수관설비를 설치하려고 한다. 다음 각 물음에 답하시오.<\/p>\n    <p>(1) 해당 연결송수관설비는 습식, 건식 중 어떤 것에 해당하는가?<br>(2) 도면 A부분(배관 최하단에 붙은 밸브 기호)의 명칭과 도시기호를 쓰시오. ① 명칭 ② 도시기호<br>(3) A의 설치목적을 쓰시오.<\/p>","a":[["(1)","습식"],["(2) ① 명칭","자동배수밸브"],["(2) ② 도시기호","원(밸브) 위에 작은 삼각형/드레인 표시가 붙은 자동배수밸브 기호(배관 최하단에 '자동배수밸브'로 표기)"],["(3)","배관 내에 고인 물을 자동으로 배수시켜 배관의 동파 및 부식 방지"]],"st":[],"tip":"고층(지상 15층) 연결송수관은 배관에 항상 물이 차 있는 <b>습식<\/b>. 배관 최하단 자동배수밸브는 잔류수를 자동 배출해 동파·부식 방지.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-1-07","yr":2023,"label":"2023년 1회","type":"서술","src":"복원","kw":"맥동현상 surging 서징 정의 방지법","q":"<p>관 내에서 발생하는 맥동현상(surging)의 정의와 방지법 2가지를 쓰시오.<\/p>\n    <p>(1) 맥동현상<br>(2) 방지법 ① ②<\/p>","a":[["(1) 맥동현상","유량이 단속적으로 변하여 펌프 입·출구에 설치된 진공계·압력계가 흔들리고 진동과 소음이 일어나며 펌프의 토출유량이 변하는 현상"],["(2) 방지법","① 배관 중에 불필요한 수조를 없앤다. ② 배관 내의 기체(공기)를 제거한다. ③ 유량조절밸브를 배관 중 수조의 전방에 설치한다. ④ 운전점을 고려하여 적합한 펌프를 선정한다. ⑤ 풍량 또는 토출량을 줄인다."]],"st":[],"tip":"서징(맥동)은 '유량 변동 + 진동·소음'. 방지법은 수조 제거·공기 제거·밸브 위치·펌프 선정·유량 감소 중 2가지.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-1-09","yr":2023,"label":"2023년 1회","type":"계산","src":"복원","kw":"IG-100 불활성기체 저장량 선형상수 비체적 2.303 로그","q":"<p>가로 20 m, 세로 8 m, 높이 3 m인 발전기실에 불활성기체 소화약제 중 IG-100을 사용할 경우 조건을 참고하여 다음 각 물음에 답하시오.<\/p>\n    <p>[조건]<br>① IG-100의 소화농도는 35.85%이다.<br>② 소화약제량 산정 시 선형상수를 이용하도록 하며 방사시 기준온도는 10℃이다. (IG-100 : K₁ = 0.7997, K₂ = 0.00293)<br>③ 화재는 전기화재로 가정한다.<br>④ IG-100의 충전밀도는 1.5 kg/m³이며 충전량은 100 kg이다.<\/p>\n    <p>(1) IG-100의 저장량[m³]<br>(2) 저장용기 1병당 충전량[m³]<br>(3) IG-100 저장용기 수(최소)<br>(4) 약제량 방사 시 유량[m³/s]<\/p>","a":[["(1)","279.58 m³"],["(2)","66.67 m³"],["(3)","5병"],["(4)","2.18 m³/s"]],"st":[["설계농도","C = 소화농도 × 안전계수 (A·C급 1.2)","","35.85 × 1.2 = 43.02%"],["비체적·선형상수","Vs(20℃) = K₁ + K₂×20 / S(10℃) = K₁ + K₂×10","","Vs = 0.7997+0.0586 = 0.8583 m³/kg, S = 0.7997+0.0293 = 0.8290"],["(1) 저장량 X","X = 2.303 × (Vs/S) × log₁₀[100/(100−C)] × V","2.303 × (0.8583/0.8290) × log₁₀(100/56.98) × 480","279.58 m³"],["(2) 1병당","충전량 ÷ 충전밀도","100 kg ÷ 1.5 kg/m³","66.67 m³"],["(3) 용기 수","N = 저장량 ÷ 1병당 충전량","279.58 ÷ 66.67 = 4.19 → 절상","5병"],["(4) 방사 유량","C = 35.85×1.2×0.95, A·C급 2분(120 s) 방출","261.17 m³ ÷ 120 s = 2.176","2.18 m³/s"]],"tip":"불활성기체: X = 2.303(Vs/S)·log[100/(100−C)]·V. <b>Vs는 20℃ 비체적, S는 최소예상온도(방사기준온도)에서의 선형상수<\/b>. 방출시간 A·C급 2분, B급 1분.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-1-10","yr":2023,"label":"2023년 1회","type":"계산","src":"복원","kw":"급기가압 등가누설면적 차압 0.827 제연","q":"<p>A실을 0.1 m³/s로 급기 가압하였을 경우 다음 조건을 참고하여 외부와 A실의 차압[Pa]을 구하시오.<\/p>\n    <p>[조건]<br>① 문 틈새를 통한 누출량 Q = 0.827·A·√P (Q: m³/s, A: 틈새면적 m², P: 기압차 Pa)<br>② A1, A2의 틈새면적 = 0.005 m², A3~A9의 틈새면적 = 0.02 m²<br>(도면의 직·병렬 조합을 단계별로 계산하면 A실 전체 유효등가누설면적은 0.016996 m²)<\/p>\n    <p>(1) A실 전체 유효등가누설면적[m²]<br>(2) 외부와 A실의 차압[Pa]<\/p>","a":[["(1)","0.016996 m²"],["(2)","50.62 Pa"]],"st":[["등가누설면적(직렬)","Aeq = 1 ÷ √(1/A₁² + 1/A₂²)","","A1~A5 = 0.014355 m², A6~A8 = 0.017889 m², A1~A8 = 0.032244 m²"],["등가누설면적(전체)","A1~A8과 A9를 직렬로 합성","1 ÷ √(1/0.032244² + 1/0.02²)","0.016996 m²"],["(2) 차압","P = (Q ÷ (0.827·A))²","(0.1 ÷ (0.827 × 0.016996))² = (7.1145)²","50.62 Pa"]],"tip":"직렬: 1/√(Σ1/A²), 병렬: ΣA. 차압은 Q=0.827A√P 식을 P에 대해 정리.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-1-13","yr":2023,"label":"2023년 1회","type":"계산","src":"복원","kw":"소화기 개수 A급 3단위 주차장 보일러실 업무시설 100㎡ 25㎡","q":"<p>다음 소방대상물 각 층에 A급 3단위 소화기를 국가화재안전기준에 맞도록 설치하고자 한다. 다음 조건을 참고하여 건물의 각 층별 최소 소화기 수를 구하시오.<\/p>\n    <p>[조건]<br>① 각 층의 바닥면적은 층마다 2,000 m²이다.<br>② 지하 1층은 전체가 주차장 용도이며, 지하 2층은 150 m²는 보일러실, 나머지는 주차장이다.<br>③ 지상 1층~3층은 업무시설이다.<br>④ 전 층에 소화설비가 없는 것으로 가정한다.<br>⑤ 건물구조는 전체적으로 내화구조가 아니다.<br>⑥ 자동확산소화기는 고려하지 않는다.<\/p>\n    <p>(1) 지하 2층 (2) 지하 1층 (3) 지상 1층<\/p>","a":[["(1)","9개"],["(2)","7개"],["(3)","7개"]],"st":[["(1) 지하 2층","보일러실 150÷25 = 6단위 → 6÷3 = 2개 / 주차장 (2,000−150)÷100 = 18.5단위 → 18.5÷3 = 6.17 → 7개","2 + 7","9개"],["(2) 지하 1층","2,000÷100 = 20단위 → 20÷3 = 6.67 → 절상","","7개"],["(3) 지상 1층","2,000÷100 = 20단위 → 20÷3 = 6.67 → 절상","","7개"]],"tip":"소화기 능력단위: 바닥면적 100 m²당 1단위(업무·주차장 등), <b>보일러실은 25 m²당 1단위<\/b>. 개수는 용도별로 절상 후 합산.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-1-14","yr":2023,"label":"2023년 1회","type":"계산","src":"복원","kw":"벤츄리미터 유량 수은 비중 13.6 속도계수 0.97","q":"<p>그림과 같은 벤츄리미터(venturi-meter)에서 관 속에 흐르는 물의 유량[L/s]을 구하시오. (단, 수은의 비중은 13.6, 속도계수(벤츄리계수, Cv) 0.97, 수은주의 높이차이는 500 ㎜, 중력가속도는 9.8 m/s²이다.)<\/p>\n    <p>입구 지름 300 ㎜, 목 지름 150 ㎜<\/p>","a":[["","196.72 L/s"]],"st":[["면적비","m = A₂/A₁ = (d₂/d₁)²","","(150/300)² = 0.25"],["목 단면적","A₂ = πd₂²/4","","π×0.15²/4 = 0.01767 m²"],["유속 수두","h = (ρs/ρw − 1)·Δh","","(13.6 − 1) × 0.5 = 6.3 m (수은주)"],["유량","Q = Cv × (A₂/√(1−m²)) × √(2g·(ρs/ρw−1)·Δh)","0.97 × (0.01767/√(1−0.0625)) × √(2×9.8×6.3) = 0.01770 × 11.112","0.19672 m³/s = 196.72 L/s"]],"tip":"벤츄리 Q = Cv·(A₂/√(1−m²))·√(2g·(ρs/ρw−1)·Δh). 수은주 차는 (13.6−1)배로 환산.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-1-16","yr":2023,"label":"2023년 1회","type":"서술","src":"복원","kw":"정압작동장치 기능 압력스위치방식 분말소화설비","q":"<p>분말소화설비에서 분말약제 저장용기와 연결 설치되는 <b>정압작동장치<\/b>에 대한 다음 각 물음에 답하시오.<\/p>\n    <p>(1) 정압작동장치의 설치목적이 무엇인지 쓰시오.<br>(2) 정압작동장치의 종류 중 <b>압력스위치방식<\/b>에 대해 설명하시오.<\/p>","a":[["(1) 설치목적","저장용기의 내부압력이 설정 압력이 되었을 때 주밸브를 개방시키는 장치"],["(2) 압력스위치방식","가압용 가스가 저장용기 내에 가압되어 저장용기 내 압력이 설정 압력이 되면 압력스위치가 동작하여 솔레노이드밸브가 동작되고, 이로 인해 주밸브를 개방시키는 방식"]],"st":[],"tip":"정압작동장치는 '설정 압력 도달 시 주밸브 개방'. 방식: 압력스위치식·전기식·기계식(가스용기 개방밸브 분류는 전기식·가스압력식·기계식).","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-2-01","yr":2023,"label":"2023년 2회","type":"계산","src":"복원","kw":"NPSHav 해발 1000m 대기압 공동현상 필요흡입수두 4.5m","q":"<p>그림과 같은 소화펌프가 해발고도 1,000 m에 설치되어 있다. 다음 조건을 참고하여 유효흡입수두(NPSHav)를 구하고 이 펌프에서 공동현상이 발생하는지 판단하시오.<\/p>\n    <p>[조건]<br>① 대기압 = 1.033×10⁵ Pa(해발 0 m) = 0.901×10⁵ Pa(해발 1,000 m)<br>② 배관의 마찰손실수두 0.5 m, 수위 변화 없음, 수원면에서 펌프까지 높이 4 m<br>③ 펌프 제조사 제시 필요흡입수두 NPSHre = 4.5 m<br>④ 동일온도에서 포화수증기압 2.334 kPa<br>⑤ 중력가속도는 9.8 m/s²으로 계산<\/p>\n    <p>(1) NPSHav<br>(2) 공동현상 발생 여부<\/p>","a":[["(1)","4.46 m"],["(2)","NPSHre(4.5 m)보다 NPSHav(4.46 m)가 작으므로 공동현상이 발생한다."]],"st":[["대기압 수두","Ha = 0.901×10⁵ ÷ (9,800 N/m³)","","= 9.19 m"],["증기압 수두","Hv = 2.334 kPa ÷ 9.8 kN/m³","","= 0.24 m"],["NPSHav","Ha − Hh − Hf − Hv","9.19 − 4 − 0.5 − 0.24","4.46 m"]],"tip":"해발이 높으면 대기압이 낮아진다(0 m 101.3 kPa → 1,000 m 90.1 kPa). NPSHav < NPSHre면 <b>공동현상 발생<\/b>.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-2-08","yr":2023,"label":"2023년 2회","type":"단답","src":"복원","kw":"분말소화설비 저장용기 설치기준 방호구역 외 40 3 체크밸브","q":"<p>분말소화설비의 화재안전기술기준에 따른 분말소화약제 저장용기에 대한 설치기준이다. 주어진 보기에서 골라 빈칸에 알맞은 말을 쓰시오.<\/p>\n    <p>[보기] 방호구역 내, 방호구역 외, 1, 2, 3, 4, 8, 10, 20, 30, 40, 50, 60, 70, 게이트, 글로브, 체크, 감압<\/p>\n    <p>(1) ( ① )의 장소에 설치할 것. 다만, ( ② )에 설치할 경우에는 피난 및 조작이 용이하도록 피난구 부근에 설치해야 한다.<br>(2) 온도가 ( ③ )℃ 이하이고 온도 변화가 작은 곳에 설치할 것<br>(3) 용기 간의 간격은 점검에 지장이 없도록 ( ④ )㎝ 이상의 간격을 유지할 것<br>(4) 저장용기와 집합관을 연결하는 연결배관에는 ( ⑤ )밸브를 설치할 것. 다만, 저장용기가 하나의 방호구역만을 담당하는 경우에는 그렇지 않다.<\/p>","a":[["①","방호구역 외"],["②","방호구역 내"],["③","40"],["④","3"],["⑤","체크"]],"st":[],"tip":"저장용기는 원칙적으로 방호구역 외(내에 둘 때는 피난구 부근), 온도 40℃ 이하, 용기 간격 3㎝ 이상, 집합관 연결배관에 체크밸브.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-2-10","yr":2023,"label":"2023년 2회","type":"도면·설계","src":"복원","kw":"옥내소화전 계통도 잘못된 곳 4가지 성능시험배관 순환배관 압력챔버 버터플라이밸브","q":"<p>다음 그림은 옥내소화전설비의 계통도를 나타낸 것이다. 보기를 참고하여 계통도상에 잘못된 곳을 4가지 찾아 바르게 고치시오.<\/p>\n    <p>[계통도에 표시된 잘못된 부분]<br>· 성능시험배관에 개폐밸브와 유량조절밸브가 순서가 바뀌어 설치되어 있음<br>· 순환배관 구경이 '20 ㎜ 이상'이 아니라 더 작은 구경으로 표시(원문 25 ㎜ 이상)<br>· 압력챔버 용량이 '30 L 이상'으로 표시<br>· 주펌프 흡입측 배관에 버터플라이밸브가 설치됨<\/p>\n    <p>잘못된 곳을 찾아 수정방법을 각각 쓰시오.<\/p>","a":[["①","성능시험배관의 개폐밸브와 유량조절밸브 위치를 변경하여 설치 (유량조절밸브가 개폐밸브보다 앞/뒤 순서가 되도록)"],["②","순환배관의 구경을 20 ㎜ 이상으로 수정"],["③","압력챔버의 용량을 100 L 이상으로 수정"],["④","펌프 흡입측 배관의 버터플라이밸브를 개폐표시형 개폐밸브로 설치"]],"st":[],"tip":"옥내소화전 계통도 단골 오류: 성능시험배관 밸브 순서, 순환배관 구경(20A 이상), 압력챔버 100L, 흡입측 버터플라이밸브 금지(개폐표시형).","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-2-13","yr":2023,"label":"2023년 2회","type":"서술","src":"복원","kw":"건식 스프링클러 보완설비 액셀레이터 익져스터","q":"<p>건식 스프링클러설비의 최대 단점은 시스템 내의 압축공기가 빠져나가는 만큼 물이 화재대상물에 방출이 지연되는 것이다. 이것을 방지하기 위해 설치하는 <b>보완설비 2가지<\/b>를 쓰시오.<\/p>","a":[["","① 액셀레이터(accelerator) ② 익져스터(exhauster)"]],"st":[],"tip":"건식 스프링클러 가속장치: 액셀레이터, 익져스터(배기기). 공기 배출을 빨리해 물 방출 지연을 줄인다.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-2-16","yr":2023,"label":"2023년 2회","type":"계산","src":"복원","kw":"벤투리관 유속 피토정압관 수은 30cm 180mm 390mm","q":"<p>다음 그림과 같은 벤투리관을 설치하여 배관의 유속을 측정하고자 한다. 액주계에는 비중(SHg) 13.6인 수은이 들어 있고 액주계에서 수은의 높이차가 30 cm일 때 배관에 흐르는 물의 속도(V₁)는 몇 m/s인가? (단, 피토정압관의 유량계수(Cv)는 0.92이며, 중력가속도는 9.8 m/s²이다.)<\/p>\n    <p>V₁을 측정하는 관 지름 390 ㎜, 목(목부) 지름 180 ㎜<\/p>","a":[["","1.69 m/s"]],"st":[["이론 유속","V₂ = √(2g·(13.6−1)·Δh)","√(2 × 9.8 × 12.6 × 0.3) = √74.088","8.61 m/s (Cv 적용 시 7.92 m/s)"],["연속방정식","V₁ = V₂ × (d₂/d₁)²","7.92 × (180/390)² = 7.92 × 0.2130","1.69 m/s"]],"tip":"벤투리관: V₂ = Cv·√(2g·(13.6−1)·Δh), V₁ = V₂(d₂/d₁)². 큰 관에서 잰 속도가 작다.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-4-04","yr":2023,"label":"2023년 4회","type":"단답","src":"복원","kw":"옥외소화전 방수량 방수압력 호스접결구 설치높이 수평거리","q":"<p>옥외소화전설비의 화재안전기술기준에 따라 보기를 참고하여 다음 각 물음에 답하시오.<\/p>\n    <p>[보기] 80, 130, 350, 0.1, 0.17, 0.25, 0.5, 1, 1.5, 20, 40, 60<\/p>\n    <p>(1) 노즐선단에서의 방수량[L/min]<br>(2) 노즐선단에서의 방수압력[MPa]<br>(3) 호스접결구의 설치높이(지면으로부터의 높이)<br>(4) 하나의 호스접결구까지의 최대 수평거리[m]<\/p>","a":[["(1)","350 L/min 이상"],["(2)","0.25 MPa 이상"],["(3)","0.5 m 이상 1 m 이하"],["(4)","40 m"]],"st":[],"tip":"옥외소화전: 방수량 350 L/min(2026.3.1 기준)·방수압 0.25 MPa·호스접결구 0.5~1 m·수평거리 40 m·수원 7 ㎥.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-4-05","yr":2023,"label":"2023년 4회","type":"계산","src":"복원","kw":"숙박시설 수용인원 침대 없는 숙박시설 3㎡","q":"<p>침대가 없는 숙박시설의 바닥면적이 600 m²(복도 30 m² 포함)일 때 수용 가능한 인원은 몇 명인지 구하시오. (단, 복도는 불연재료 이상의 벽으로 바닥부터 천장까지 구획되어 있다.)<\/p>","a":[["","190명"]],"st":[["유효 바닥면적","복도(30 m²)는 피난 계산에서 제외","","600 − 30 = 570 m²"],["수용인원","침대 없는 숙박시설은 1인당 3 m²","570 ÷ 3","190명"]],"tip":"수용인원: 침대 없는 숙박시설(객실) 3 ㎡/인, 그 외 숙박시설 5 ㎡/인 등. 복도는 불연재료로 구획되면 제외.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-4-07","yr":2023,"label":"2023년 4회","type":"계산","src":"복원","kw":"레이놀즈수 유속 Darcy-Weisbach 마찰손실수두 900L/min 30cm","q":"<p>900 L/min의 유체가 구경 30 ㎝인 3,000 m 강관 속을 흐르고 있다. 비중이 0.85, 점성계수가 0.103 N·s/m²일 때 다음 각 물음에 답하시오.<\/p>\n    <p>(1) 유속[m/s]<br>(2) 레이놀즈수와 유동 분류(층류/난류)<br>(3) Darcy-Weisbach 식을 이용한 마찰손실수두[m] (단, 마찰계수 f = 0.123)<\/p>","a":[["(1)","0.21 m/s"],["(2) ①","519.9"],["(2) ②","2,100 이하이므로 층류"],["(3)","2.77 m"]],"st":[["(1) 유속","V = Q ÷ A = Q ÷ (πd²/4)","(0.9/60) ÷ (π×0.3²/4) = 0.015 ÷ 0.07069","0.21 m/s"],["(2) 레이놀즈수","Re = ρVd/μ = (비중×1000)×V×d ÷ μ","(850 × 0.21 × 0.3) ÷ 0.103","519.9 (층류)"],["(3) 마찰손실수두","h = f·(L/d)·(V²/2g)","0.123 × (3,000/0.3) × (0.21²/(2×9.8))","2.77 m"]],"tip":"Re = ρVd/μ. 비중 0.85 → 밀도 850 kg/m³. Re ≤ 2,100 층류, ≥ 4,000 난류.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-4-09","yr":2023,"label":"2023년 4회","type":"단답","src":"복원","kw":"별도독립방식 할론소화설비 정의 배관 내용적 1.5배","q":"<p>할론소화설비의 화재안전기술기준에 따른 <b>'별도독립방식'<\/b>에 대한 내용이다. 다음 각 물음에 답하시오.<\/p>\n    <p>(1) 별도독립방식의 정의<br>(2) 하나의 방호구역을 담당하는 소화약제 저장용기의 소화약제량 체적합계보다 그 소화약제 방출 시 방출경로가 되는 배관(집합관을 포함)의 내용적 비율이 ( )배 이상일 경우 해당 방호구역에 대한 설비는 별도독립방식으로 해야 한다. 빈칸에 알맞은 수를 쓰시오.<\/p>","a":[["(1)","소화약제 저장용기와 배관을 방호구역별로 독립적으로 설치하는 방식"],["(2)","1.5배"]],"st":[],"tip":"별도독립방식 = 저장용기·배관을 방호구역별로 독립 설치. 배관 내용적이 약제 체적의 1.5배 이상이면 별도독립방식.","old":"할론소화설비는 2026년 현재 <b>할로겐화합물 및 불활성기체 소화설비(NFTC 107A)<\/b>로 개정되었고, NFPC 107A에도 같은 별도독립방식·안전장치 기준이 있습니다.","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2023-4-13","yr":2023,"label":"2023년 4회","type":"서술","src":"복원","kw":"개방형 헤드 폐쇄형 헤드 차이 적용 설비 일제살수식 건식 준비작동식","q":"<p>스프링클러설비에 사용되는 <b>개방형 헤드와 폐쇄형 헤드<\/b>의 기능상 차이점 1가지와 헤드별 적용 가능한 설비의 종류 3가지를 쓰시오.<\/p>\n    <p>(1) 개방형 헤드와 폐쇄형 헤드의 차이점<br>(2) 헤드별 적용 설비(개방형 / 폐쇄형 각각)<\/p>","a":[["(1) 차이점","개방형 헤드에는 감열부(유리벌브·링크)가 없고, 폐쇄형 헤드에는 감열부가 있다."],["(2) 개방형 헤드","일제살수식(일제개방식) 스프링클러설비, 물분무소화설비, 포헤드(포워터스프링클러) 등"],["(2) 폐쇄형 헤드","습식, 건식, 준비작동식 스프링클러설비"]],"st":[],"tip":"개방형 = 감열부 없음, 항상 열림 → 일제개방밸브로 일시에 방수(일제살수식). 폐쇄형 = 감열부 있음 → 습식·건식·준비작동식.","old":"","note":"다산에듀 소방설비기사(기계) 실기 복원문제(0ham.tistory.com 공개 게시 PDF)"},{"id":"2024-1-01","yr":2024,"label":"2024년 1회","type":"단답","src":"복원","kw":"제연설비 솔레노이드댐퍼 모터댐퍼 퓨즈댐퍼 작동원리","q":"<p>제연설비에서 주로 사용하는 솔레노이드댐퍼, 모터댐퍼 및 퓨즈댐퍼의 작동원리를 쓰시오.<\/p>\n    <p>(1) 솔레노이드댐퍼<br>(2) 모터댐퍼<br>(3) 퓨즈댐퍼<\/p>","a":[["(1)","솔레노이드(전자석)가 여자/소자되면서 철심이 움직여 댐퍼를 개방·폐쇄한다."],["(2)","전동기(모터)의 회전으로 댐퍼 축을 돌려 개방·폐쇄한다(복귀 스프링으로 닫힘)."],["(3)","덕트 내부 온도가 일정 온도 이상이 되면 퓨즈가 용단되어 스프링·자중에 의해 댐퍼가 자동 폐쇄된다."]],"st":[],"tip":"2021년 4회와 같은 단골 서술. '전자석 / 전동기 / 퓨즈 용융→스프링 폐쇄' 세 단어로 답안을 만든다.","old":"","note":"다산에듀 2024년 1회 실기 복원문제 PDF(0ham.tistory.com 공개). 정답은 공개되지 않아 일반 기준으로 정리한 자체 답안."},{"id":"2024-1-03","yr":2024,"label":"2024년 1회","type":"서술","src":"복원","kw":"버터플라이밸브 사용하지 않는 이유 개폐표시형 개폐밸브 펌프 흡입측","q":"<p>옥내·옥외소화전설비, 스프링클러설비의 <b>펌프 흡입측 배관에 개폐밸브를 설치할 때 버터플라이밸브를 사용하지 않는 이유<\/b>를 2가지만 쓰시오.<\/p>","a":[["","① 밸브가 개방된 상태에서도 밸브체(원판)가 유로 중앙에 남아 유체의 흐름을 방해하여 마찰손실(손실수두)이 커지기 때문<br>② 밸브의 개폐 상태(개도)를 외부에서 눈으로 확인하기 어렵기 때문"]],"st":[],"tip":"흡입측은 개폐 상태 확인이 쉽고 손실수두가 작은 <b>개폐표시형 개폐밸브(게이트밸브)<\/b>를 쓴다. 버터플라이밸브는 개도 확인이 어렵고 손실이 크다.","old":"","note":"다산에듀 2024년 1회 복원문제 PDF. 정답 미공개 — 일반 기준 자체 답안."},{"id":"2024-1-04","yr":2024,"label":"2024년 1회","type":"단답","src":"복원","kw":"할로겐화합물 불활성기체 방출시간 10초 2분 1분 95%","q":"<p>할로겐화합물 및 불활성기체소화설비의 화재안전기술기준에 따른 다음 각 물음에 답하시오.<\/p>\n    <p>(1) 소화약제의 방사시간 및 방사량 기준 표를 완성하시오.<br>· 할로겐화합물 : 방출시간 ( ① )초 이내<br>· 불활성기체 : A급 ( ② )분 이내, B급 ( ③ )분 이내, C급 ( ④ )분 이내<br>· 방출량 : 각 방호구역 최소설계농도의 ( ⑤ )% 이상<br>(2) 불활성기체 소화약제보다 할로겐화합물 소화약제의 방사시간이 더 짧은 이유를 설명하시오.<\/p>","a":[["(1)","① 10 ② 2 ③ 1 ④ 2 ⑤ 95"],["(2)","할로겐화합물은 액체로 저장되어 방출 즉시 기화·확산되고 적은 양으로도 소화가 가능하지만, 열분해 시 유독가스 발생 우려가 있어 인체 피해를 줄이기 위해 짧은 시간에 방출한다. (불활성기체는 압축가스로 방출해야 하는 체적이 커서 상대적으로 긴 시간이 필요)"]],"st":[],"tip":"NFTC 107A 2.7.3: 할로겐화합물 10초 이내, 불활성기체 A·C급 2분·B급 1분 이내, 최소설계농도의 95% 이상 방출.","old":"","note":"다산에듀 2024년 1회 복원문제 PDF. (1)은 NFTC 107A 원문 기준, (2)는 자체 서술 답안."},{"id":"2024-1-06","yr":2024,"label":"2024년 1회","type":"계산","src":"복원","kw":"물분무소화설비 주차장 송수펌프 토출량 수원의 양 20L 20분","q":"<p>가로 8 m, 세로 5 m인 주차장에 물분무소화설비를 설치하려고 한다. 다음 각 물음에 답하시오.<\/p>\n    <p>(1) 송수펌프의 최소 토출량[L/min]을 구하시오.<br>(2) 필요한 최소 수원의 양[m³]을 구하시오.<\/p>","a":[["(1)","800 L/min"],["(2)","16 m³"]],"st":[["(1) 토출량","주차장 물분무는 바닥면적 1 m²당 20 L/min","8 × 5 = 40 m² → 40 × 20 L/min","800 L/min"],["(2) 수원의 양","물분무 방사시간 20분","800 L/min × 20 min = 16,000 L","16 m³"]],"tip":"물분무소화설비 방수량(1㎡당): 주차장 20 L/min, 절연유 봉입변압기 10 L/min, 케이블·가연성 액체 저장탱크 10 L/min 등. 수원은 20분분.","old":"","note":"다산에듀 2024년 1회 복원문제 PDF. NFTC 104 기준 자체 풀이."},{"id":"2024-1-07","yr":2024,"label":"2024년 1회","type":"단답","src":"복원","kw":"스프링클러 시험장치 설치목적 시험배관 구경 25mm 개폐밸브 압력계 오리피스","q":"<p>스프링클러설비에 설치하는 시험장치에 대한 내용이다. 다음 각 물음에 답하시오.<\/p>\n    <p>(1) 시험장치의 설치목적을 쓰시오.<br>(2) 시험장치 배관에 대한 내용이다. 빈칸을 완성하시오.<br>시험장치 배관의 구경은 ( ① )㎜ 이상으로 하고, 그 끝에 개폐밸브 및 ( ② ) 또는 스프링클러헤드와 동등한 방수성능을 가진 ( ③ )를 설치할 것. 이 경우 ( ② )는(은) 반사판 및 프레임을 제거한 ( ③ )만으로 설치할 수 있다.<\/p>","a":[["(1)","유수검지장치(알람밸브) 등 설비의 작동 여부를 확인하기 위하여(헤드를 개방하지 않고 시험배관을 열어 물을 흘려 정상 작동을 확인)"],["(2)","① 25 ② 압력계 ③ 오리피스"]],"st":[],"tip":"시험장치배관은 유수검지장치 2차측에 설치, 구경 25 ㎜ 이상, 끝에 개폐밸브·압력계 또는 오리피스.","old":"","note":"다산에듀 2024년 1회 복원문제 PDF. NFTC 103 기준 자체 답안."},{"id":"rep-01","yr":null,"label":"2026 대표유형","type":"계산","src":"대표유형","kw":"옥외소화전 전양정 펌프 토출량 350 2개 동시","q":"<p>옥외소화전 4개가 설치된 특정소방대상물에서 펌프의 전양정[m]과 최소 토출량[L/min]을 구하시오. (2026년 현행 기준 적용)<\/p>\n    <p>[조건] 최고위 호스접결구까지의 수직거리 15 m, 배관 및 관부속품의 마찰손실수두 5 m, 소방호스 마찰손실수두 3 m<\/p>","a":[["전양정","48 m"],["토출량","700 L/min (2개 × 350 L/min)"]],"st":[["방수압 환산","노즐선단 방수압력 0.25 MPa → 수두 환산","","0.25 MPa ≈ 25 m"],["전양정","H = 실양정 + 배관 마찰손실 + 호스 마찰손실 + 방수압 환산","15 + 5 + 3 + 25","48 m"],["토출량","옥외소화전이 2개 이상이면 2개 동시 사용(2026.3.1 기준 350 L/min)","2 × 350 L/min","700 L/min"]],"tip":"옥외소화전은 <b>350 L/min<\/b>(2022.12.1 이후 기준, 2026년 현행 동일). 토출량은 '설치개수'가 아니라 최대 2개 동시 사용 기준.","old":"옥외소화전 노즐선단 방수량은 2022.12.1 시행 NFPC 109부터 <b>350 L/min<\/b>입니다. 2021년 이전 구 교재에는 260 L/min으로 적힌 경우가 있어 혼동하기 쉬우니 주의하세요.","note":"2026.1.1~2027.12.31 Q-Net 실기 출제기준 + 2025년 1~2회 출제경향(옥외소화전 전양정) 기반 대표유형. law.go.kr NFTC 109(2026.3.1) 확인."},{"id":"rep-02","yr":null,"label":"2026 대표유형","type":"계산","src":"대표유형","kw":"스프링클러 수원 기준개수 1.6 80L/min 2026","q":"<p>판매시설이 들어 있는 건물에 폐쇄형 헤드를 사용하는 습식 스프링클러설비를 설치하려고 한다. 헤드의 기준개수를 30개로 할 때 다음을 구하시오. (2026년 현행 기준 적용)<\/p>\n    <p>(1) 수원의 최소 유효저수량[m³] (옥상수조 포함)<br>(2) 옥상에 설치해야 할 수조의 최소 유효수량[m³]<br>(3) 가압송수장치의 1분당 최소 송수량[L/min]<\/p>","a":[["(1)","48 m³"],["(2)","16 m³"],["(3)","2,400 L/min"]],"st":[["(1) 수원","저수량 = 기준개수 × 1.6 m³","30 × 1.6","48 m³"],["(2) 옥상수조","유효수량의 1/3 이상을 옥상에 설치(원칙)","48 × 1/3","16 m³"],["(3) 송수량","기준개수 × 80 L/min","30 × 80","2,400 L/min"]],"tip":"스프링클러 수원 = <b>기준개수 × 1.6 ㎥<\/b> (2026 기준 유지). 기준개수는 설치장소별 표(NFTC 103 표 2.1.1.1)에서 확인 — 문제에 제시된 기준개수를 그대로 쓴다.","old":"","note":"NFTC 103(2026.7.1) 2.1.1·2.2.1.12 확인. 2025년 기출경향(스프링클러 수원·펌프) 기반 대표유형."},{"id":"rep-03","yr":null,"label":"2026 대표유형","type":"계산","src":"대표유형","kw":"제연 배출기 회전수 상사법칙 풍량 200rpm","q":"<p>제연 배출기의 회전수가 200 rpm일 때 풍량이 40,000 m³/h였다. 풍량을 80,000 m³/h로 늘리려면 회전수를 몇 rpm으로 해야 하는지 구하시오.<\/p>","a":[["","400 rpm"]],"st":[["상사법칙","같은 배출기에서 풍량 Q ∝ 회전수 N","","N₂ = N₁ × (Q₂/Q₁)"],["대입","200 × (80,000/40,000)","200 × 2","400 rpm"]],"tip":"배출기 풍량 ∝ 회전수, 정압 ∝ N², 축동력 ∝ N³.","old":"","note":"2026.1.1~2027.12.31 출제기준(시스템 설계) + 2025년 1회 출제경향 기반 대표유형."},{"id":"rep-04","yr":null,"label":"2026 대표유형","type":"계산","src":"대표유형","kw":"하젠 윌리엄스 배관 끝 압력 마찰손실 40mm 300L/min C120","q":"<p>배관 내경 40 ㎜, 길이 10 m인 관에 300 L/min의 물이 흐른다. 관 조도 C = 120, 입구 압력 0.4 MPa일 때 끝 압력[MPa]을 구하시오. (하젠-윌리엄스 식 적용, 단위는 MPa·L/min·㎜) <\/p>\n    <p>ΔP = 6.05×10⁴ × (Q^1.85 × L) ÷ (C^1.85 × D^4.87)<\/p>","a":[["","약 0.35 MPa"]],"st":[["마찰손실압력","ΔP = 6.05×10⁴·Q^1.85·L ÷ (C^1.85·D^4.87)","","6.05×10⁴ × 300^1.85 × 10 ÷ (120^1.85 × 40^4.87)"],["계산","300^1.85 ≈ 38,300 / 120^1.85 ≈ 7,040 / 40^4.87 ≈ 6.36×10⁷","","ΔP ≈ 0.052 MPa"],["끝 압력","P₂ = P₁ − ΔP","0.40 − 0.052","0.348 ≈ 0.35 MPa"]],"tip":"하젠-윌리엄스 마찰손실압력: ΔP = 6.05×10⁴·Q^1.85·L/(C^1.85·D^4.87) [MPa, Q L/min, D ㎜, L m]. Q가 2배면 손실은 2^1.85 ≈ 3.6배.","old":"","note":"2026.1.1~2027.12.31 출제기준(시스템 설계·수리계산) + 2025년 1회·2026년 1회 출제경향 기반 대표유형."},{"id":"rep-05","yr":null,"label":"2026 대표유형","type":"도면·설계","src":"대표유형","kw":"스프링클러 계통도 명칭 알람밸브 압력챔버 성능시험배관 순환배관 시험장치 물올림","q":"<p>습식 스프링클러설비 계통도에 표시된 부품 ①~⑥의 명칭을 쓰시오.<\/p>\n    <table class=\"qtbl\"><tr><th>번호<\/th><th>계통도에서의 위치·역할<\/th><\/tr>\n    <tr><td>①<\/td><td>가압송수장치(주펌프)를 기동·정지시키는 기동용 수압개폐장치(용적 100 L 이상)<\/td><\/tr>\n    <tr><td>②<\/td><td>습식설비에서 물의 흐름을 검지하여 경보를 발하는 유수검지장치(알람체크밸브)<\/td><\/tr>\n    <tr><td>③<\/td><td>펌프의 성능을 시험하는 배관(유량조절밸브→유량계 순)<\/td><\/tr>\n    <tr><td>④<\/td><td>체절운전 시 수온 상승을 막기 위한 배관(압력챔버로 물을 되돌림)<\/td><\/tr>\n    <tr><td>⑤<\/td><td>유수검지장치 작동 여부를 확인하는 시험장치배관(구경 25 ㎜ 이상)<\/td><\/tr>\n    <tr><td>⑥<\/td><td>수원 수위가 펌프보다 낮을 때 펌프 흡입을 돕는 장치(전용 수조 100 L 이상)<\/td><\/tr><\/table>","a":[["①","기동용 수압개폐장치(압력챔버)"],["②","유수검지장치(알람체크밸브)"],["③","성능시험배관"],["④","순환배관"],["⑤","시험장치(시험배관)"],["⑥","물올림장치(물올림수조·보급수관)"]],"st":[],"tip":"계통도 순서: 수원 → 물올림장치 → 주펌프·충압펌프 → 압력챔버 → 체크밸브 → 유수검지장치(알람밸브) → 헤드. 성능시험배관·순환배관·시험장치배관을 구분.","old":"","note":"출제기준 '소방시설의 배치계획 및 설계서류 작성(계통도 작성·판독)' + 빈출 도면 문제 기반 대표유형."}]</script>
+<script>
+(function(){
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('quizData').textContent);
+  var LS_STATE = 'fmMechPrac:state_v1';
+  var state = { grades:{}, memos:{} };
+  var revealed = {}; // id -> bool (session only)
+  var filters = { type:'전체', status:'all', year:'all', q:'' };
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(LS_STATE);
+      if(raw){ var o = JSON.parse(raw); if(o && typeof o==='object'){ state.grades = o.grades||{}; state.memos = o.memos||{}; } }
+    }catch(e){}
+  }
+  var saveTimer=null;
+  function save(){
+    if(saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(function(){
+      try{ localStorage.setItem(LS_STATE, JSON.stringify(state)); }catch(e){}
+    }, 120);
+  }
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function strip(h){ return String(h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' '); }
+
+  // search index
+  DATA.forEach(function(d){
+    d._search = [d.label, d.type, d.src, d.kw, strip(d.q), (d.a||[]).map(function(x){return x[0]+' '+strip(x[1]);}).join(' '), (d.st||[]).map(function(x){return x.join(' ');}).join(' '), d.tip||'', d.old||''].join(' ').toLowerCase();
+  });
+
+  var listEl = document.getElementById('list');
+  var emptyEl = document.getElementById('empty');
+  var infoEl = document.getElementById('searchinfo');
+
+  function gradeOf(id){ return state.grades[id] || ''; }
+  function matches(d){
+    if(filters.type !== '전체' && d.type !== filters.type) return false;
+    if(filters.year !== 'all'){
+      if(filters.year === 'rep'){ if(d.src !== '대표유형') return false; }
+      else if(String(d.yr) !== filters.year) return false;
+    }
+    var g = gradeOf(d.id);
+    if(filters.status === 'review' && !(g === 'half' || g === 'no')) return false;
+    if(filters.status === 'no' && g !== 'no') return false;
+    if(filters.status === 'todo' && g) return false;
+    if(filters.status === 'ok' && g !== 'ok') return false;
+    if(filters.q){
+      var terms = filters.q.toLowerCase().split(/\s+/).filter(Boolean);
+      for(var i=0;i<terms.length;i++){ if(d._search.indexOf(terms[i]) === -1) return false; }
+    }
+    return true;
+  }
+
+  function badgeCls(t){ return 'ty-' + t.replace(/[^가-힣]/g,''); }
+
+  function cardHTML(d, idx){
+    var g = gradeOf(d.id);
+    var h = '';
+    h += '<article class="qcard'+(g?' g-'+g:'')+'" data-id="'+esc(d.id)+'" id="card-'+esc(d.id)+'">';
+    h += '<div class="qhead">';
+    h += '<span class="qnum">Q'+(idx+1)+'</span>';
+    h += '<span class="badge yr">'+esc(d.label)+'</span>';
+    h += '<span class="badge '+badgeCls(d.type)+'">'+esc(d.type)+'</span>';
+    h += '<span class="badge src-'+esc(d.src)+'">['+esc(d.src)+']</span>';
+    if(d.old) h += '<span class="badge warn">구 기준 주의</span>';
+    h += '<span class="pill'+(g?' on '+g:'')+'">'+(g==='ok'?'맞음':g==='half'?'헷갈림':g==='no'?'틀림':'')+'</span>';
+    h += '</div>';
+    h += '<div class="qbody">'+d.q+'</div>';
+    h += '<div class="memo-wrap"><textarea class="memo" rows="2" placeholder="✏️ 내 답안 메모 — 여기에 먼저 풀어 보세요 (자동 저장)" aria-label="내 답안 메모">'+esc(state.memos[d.id]||'')+'</textarea></div>';
+    h += '<div class="actions"><button class="btn primary reveal" type="button" aria-expanded="'+(revealed[d.id]?'true':'false')+'">'+(revealed[d.id]?'정답·풀이 숨기기':'정답·풀이 보기')+'</button></div>';
+    h += '<div class="answer"'+(revealed[d.id]?'':' hidden')+'>';
+    // answers
+    if(d.a && d.a.length){
+      h += '<div class="abox"><div class="abox-t">✅ 정답</div>';
+      d.a.forEach(function(row){
+        h += '<div class="ans-row">'+(row[0]?'<span class="ans-k">'+esc(row[0])+'</span>':'')+'<span class="ans-v">'+row[1]+'</span></div>';
+      });
+      h += '</div>';
+    }
+    // steps
+    if(d.st && d.st.length){
+      h += '<div class="steps"><div class="abox-t" style="margin:2px 0 0 2px">🧮 단계별 풀이</div>';
+      d.st.forEach(function(s){
+        h += '<div class="step"><div class="step-h">'+esc(s[0])+'</div>';
+        if(s[1]) h += '<div class="step-f">'+esc(s[1])+'</div>';
+        if(s[2]) h += '<div class="step-s">'+esc(s[2])+'</div>';
+        if(s[3]) h += '<div class="step-r">'+s[3]+'</div>';
+        h += '</div>';
+      });
+      h += '</div>';
+    }
+    if(d.tip) h += '<div class="tipbox">💡 <b>핵심 포인트</b> — '+d.tip+'</div>';
+    if(d.old) h += '<div class="oldwarn">⚠️ <b>구 기준 주의</b> — '+d.old+'</div>';
+    h += '<div class="grade"><span class="gl">내가 채점:</span>';
+    h += '<button class="gbtn'+(g==='ok'?' on':'')+'" data-g="ok" type="button" aria-pressed="'+(g==='ok')+'">맞음</button>';
+    h += '<button class="gbtn'+(g==='half'?' on':'')+'" data-g="half" type="button" aria-pressed="'+(g==='half')+'">헷갈림</button>';
+    h += '<button class="gbtn'+(g==='no'?' on':'')+'" data-g="no" type="button" aria-pressed="'+(g==='no')+'">틀림</button>';
+    h += '</div>';
+    h += '<div class="srcnote">출처: '+esc(d.note||'')+'</div>';
+    h += '</div></article>';
+    return h;
+  }
+
+  var visibleIds = [];
+  function render(){
+    var html = '', n = 0;
+    DATA.forEach(function(d, i){
+      if(matches(d)){ visibleIds.push(d.id); html += cardHTML(d, i); n++; }
+    });
+    listEl.innerHTML = html;
+    emptyEl.classList.toggle('on', n === 0);
+    updateInfo(n);
+    updateStats();
+  }
+
+  function updateInfo(n){
+    var bits = [];
+    if(filters.type !== '전체') bits.push('유형 <b>'+esc(filters.type)+'</b>');
+    if(filters.year !== 'all') bits.push('연도 <b>'+esc(filters.year === 'rep' ? '대표유형' : filters.year+'년')+'</b>');
+    if(filters.status !== 'all') bits.push('상태 <b>'+esc({review:'복습(헷갈림·틀림)',no:'틀림만',todo:'안 푼 것',ok:'맞음'}[filters.status])+'</b>');
+    if(filters.q) bits.push('검색어 <b>“'+esc(filters.q)+'”</b>');
+    infoEl.innerHTML = bits.length ? ('표시 중 <b>'+n+'</b>문제 · ' + bits.join(' · ')) : ('전체 <b>'+n+'</b>문제를 표시하고 있어요.');
+  }
+
+  function updateStats(){
+    var total = DATA.length, graded = 0, ok = 0, half = 0, no = 0;
+    DATA.forEach(function(d){
+      var g = gradeOf(d.id);
+      if(g){ graded++; if(g==='ok') ok++; else if(g==='half') half++; else if(g==='no') no++; }
+    });
+    var pct = total ? Math.round(graded / total * 100) : 0;
+    document.getElementById('overallBar').style.width = pct + '%';
+    document.getElementById('overallPct').textContent = pct + '%';
+    document.getElementById('overallCnt').textContent = graded + '/' + total + ' 학습';
+    var gs = document.getElementById('gradeStat');
+    if(gs){ gs.innerHTML = '<i style="background:#DCFCE7;color:#15803D">맞음 <b style="color:#15803D">'+ok+'</b></i><i style="background:#FEF3C7;color:#B45309">헷갈림 <b style="color:#B45309">'+half+'</b></i><i style="background:#FEE2E2;color:#B91C1C">틀림 <b style="color:#B91C1C">'+no+'</b></i><i style="background:#F1F5F9">남은 문제 <b>'+(total-graded)+'</b></i>'; }
+  }
+
+  // events: delegation on list
+  listEl.addEventListener('click', function(ev){
+    var t = ev.target;
+    var card = t.closest ? t.closest('.qcard') : null;
+    if(!card) return;
+    var id = card.getAttribute('data-id');
+    if(t.classList.contains('reveal')){
+      var ans = card.querySelector('.answer');
+      var open = ans.hasAttribute('hidden');
+      if(open){ ans.removeAttribute('hidden'); revealed[id] = true; t.textContent = '정답·풀이 숨기기'; t.classList.add('open'); }
+      else { ans.setAttribute('hidden',''); revealed[id] = false; t.textContent = '정답·풀이 보기'; t.classList.remove('open'); }
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
+    if(t.classList.contains('gbtn')){
+      var g = t.getAttribute('data-g');
+      if(gradeOf(id) === g){ delete state.grades[id]; } else { state.grades[id] = g; }
+      save();
+      // update card UI
+      var cur = gradeOf(id);
+      card.classList.remove('g-ok','g-half','g-no');
+      if(cur) card.classList.add('g-'+cur);
+      card.querySelectorAll('.gbtn').forEach(function(b){ var on = b.getAttribute('data-g') === cur; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on?'true':'false'); });
+      var pill = card.querySelector('.pill');
+      pill.className = 'pill' + (cur ? ' on '+cur : '');
+      pill.textContent = cur==='ok'?'맞음':cur==='half'?'헷갈림':cur==='no'?'틀림':'';
+      updateStats();
+      // if status filter is active, re-render shortly so list reflects the change
+      if(filters.status !== 'all'){
+        setTimeout(function(){ render(); }, 260);
+      }
+      return;
+    }
+  });
+
+  listEl.addEventListener('input', function(ev){
+    var t = ev.target;
+    if(t.classList && t.classList.contains('memo')){
+      var card = t.closest('.qcard'); var id = card.getAttribute('data-id');
+      state.memos[id] = t.value;
+      save();
+    }
+  });
+
+  // type chips
+  document.querySelectorAll('#typeChips .chip').forEach(function(ch){
+    ch.addEventListener('click', function(){
+      filters.type = ch.getAttribute('data-type');
+      document.querySelectorAll('#typeChips .chip').forEach(function(c){ var on = c===ch; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on?'true':'false'); });
+      render();
+    });
+  });
+  // status chips
+  document.querySelectorAll('#statusChips .chip').forEach(function(ch){
+    ch.addEventListener('click', function(){
+      filters.status = ch.getAttribute('data-st');
+      document.querySelectorAll('#statusChips .chip').forEach(function(c){ var on = c===ch; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on?'true':'false'); });
+      render();
+    });
+  });
+  // year select
+  document.getElementById('yearSel').addEventListener('change', function(){
+    filters.year = this.value; render();
+  });
+  // search
+  var qInput = document.getElementById('q');
+  var clearQ = document.getElementById('clearQ');
+  var qTimer = null;
+  qInput.addEventListener('input', function(){
+    clearQ.classList.toggle('on', qInput.value.length > 0);
+    if(qTimer) clearTimeout(qTimer);
+    qTimer = setTimeout(function(){ filters.q = qInput.value.trim(); render(); }, 110);
+  });
+  clearQ.addEventListener('click', function(){
+    qInput.value = ''; clearQ.classList.remove('on'); filters.q = ''; render(); qInput.focus();
+  });
+  // expand / collapse all
+  document.getElementById('expandAll').addEventListener('click', function(){
+    listEl.querySelectorAll('.qcard').forEach(function(card){
+      var id = card.getAttribute('data-id'); revealed[id] = true;
+      card.querySelector('.answer').removeAttribute('hidden');
+      var b = card.querySelector('.reveal'); b.textContent = '정답·풀이 숨기기'; b.classList.add('open'); b.setAttribute('aria-expanded','true');
+    });
+  });
+  document.getElementById('collapseAll').addEventListener('click', function(){
+    listEl.querySelectorAll('.qcard').forEach(function(card){
+      var id = card.getAttribute('data-id'); revealed[id] = false;
+      card.querySelector('.answer').setAttribute('hidden','');
+      var b = card.querySelector('.reveal'); b.textContent = '정답·풀이 보기'; b.classList.remove('open'); b.setAttribute('aria-expanded','false');
+    });
+  });
+  // reset filters
+  document.getElementById('resetFilters').addEventListener('click', function(){
+    filters = { type:'전체', status:'all', year:'all', q:'' };
+    qInput.value = ''; clearQ.classList.remove('on');
+    document.getElementById('yearSel').value = 'all';
+    document.querySelectorAll('#typeChips .chip').forEach(function(c){ var on = c.getAttribute('data-type')==='전체'; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on?'true':'false'); });
+    document.querySelectorAll('#statusChips .chip').forEach(function(c){ var on = c.getAttribute('data-st')==='all'; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on?'true':'false'); });
+    render();
+  });
+  // two-tap inline reset of records
+  var resetBtn = document.createElement('button');
+  resetBtn.type = 'button'; resetBtn.className = 'btn ghost'; resetBtn.id = 'resetRecords'; resetBtn.textContent = '학습 기록 초기화(두 번 누르기)';
+  resetBtn.style.marginTop = '8px';
+  var resetTimer = null;
+  resetBtn.addEventListener('click', function(){
+    if(resetBtn.getAttribute('data-armed') === '1'){
+      state = { grades:{}, memos:{} }; revealed = {};
+      try{ localStorage.removeItem(LS_STATE); }catch(e){}
+      resetBtn.removeAttribute('data-armed');
+      resetBtn.textContent = '학습 기록 초기화(두 번 누르기)';
+      resetBtn.style.background = ''; resetBtn.style.color = '';
+      render();
+      infoEl.innerHTML = '학습 기록을 지웠어요. (이 기기에 저장된 채점·메모만 삭제)';
+    } else {
+      resetBtn.setAttribute('data-armed','1');
+      resetBtn.textContent = '한 번 더 누르면 기록이 지워져요';
+      resetBtn.style.background = '#FEE2E2'; resetBtn.style.color = '#B91C1C';
+      if(resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(function(){
+        resetBtn.removeAttribute('data-armed');
+        resetBtn.textContent = '학습 기록 초기화(두 번 누르기)';
+        resetBtn.style.background = ''; resetBtn.style.color = '';
+      }, 4000);
+    }
+  });
+  document.querySelector('.intro').appendChild(resetBtn);
+
+  // hero stats & chip counts
+  (function initMeta(){
+    var byType = { '계산':0, '서술':0, '단답':0, '도면·설계':0 }, bySrc = { '복원':0, '대표유형':0 };
+    DATA.forEach(function(d){ byType[d.type]++; bySrc[d.src]++; });
+    document.getElementById('cAll').textContent = DATA.length;
+    document.getElementById('c계산').textContent = byType['계산'];
+    document.getElementById('c서술').textContent = byType['서술'];
+    document.getElementById('c단답').textContent = byType['단답'];
+    document.getElementById('c도면').textContent = byType['도면·설계'];
+    document.getElementById('heroStat').innerHTML = '<i>수록 <b>'+DATA.length+'</b>문제</i><i>복원 <b>'+bySrc['복원']+'</b></i><i>대표유형 <b>'+bySrc['대표유형']+'</b></i><i>계산 <b>'+byType['계산']+'</b>·서술 <b>'+byType['서술']+'</b>·단답 <b>'+byType['단답']+'</b>·도면 <b>'+byType['도면·설계']+'</b></i>';
+  })();
+
+  load();
+  render();
+})();
+</script>
+</body>
+</html>

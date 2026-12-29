@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F6FB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>소방설비기사(전기) 필기 핵심개념 정리</title>
+<style>
+:root{
+  --bg:#F3F6FB;
+  --card:#FFFFFF;
+  --blue:#3B82F6;
+  --blue-d:#2563EB;
+  --blue-l:#DBEAFE;
+  --ink:#0F172A;
+  --ink2:#334155;
+  --muted:#64748B;
+  --line:#E2E8F0;
+  --line2:#EDF2F9;
+  --amber:#F59E0B;
+  --red:#EF4444;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 6px 18px rgba(30,64,175,.06);
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:15px;line-height:1.62;letter-spacing:-.01em;
+  -webkit-text-size-adjust:100%;
+}
+button{font:inherit;color:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:0 12px 60px}
+
+/* ===== Header ===== */
+.top{position:sticky;top:0;z-index:50;background:rgba(243,246,251,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,232,240,.9)}
+.top-in{max-width:820px;margin:0 auto;padding:10px 12px 8px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,#60A5FA,#2563EB);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 12px rgba(37,99,235,.35);flex:0 0 auto}
+.brand h1{font-size:17px;line-height:1.25;margin:0;font-weight:800;letter-spacing:-.03em}
+.brand h1 span{color:var(--blue-d)}
+.brand .sub{margin:1px 0 0;font-size:11.5px;color:var(--muted);line-height:1.3}
+.searchrow{display:flex;gap:8px;margin-top:9px}
+.searchbox{flex:1;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:0 10px;height:42px;box-shadow:0 1px 2px rgba(15,23,42,.03);transition:border-color .15s, box-shadow .15s}
+.searchbox:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.searchbox .ic{font-size:15px;opacity:.65}
+.searchbox input{flex:1;border:0;outline:0;background:transparent;font-size:15px;color:var(--ink);min-width:0;height:100%}
+.searchbox input::placeholder{color:#94A3B8;font-size:13.5px}
+.searchbox .x{border:0;background:#EEF2F7;color:#64748B;width:24px;height:24px;border-radius:50%;font-size:12px;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
+.searchbox .x.on{display:flex}
+.tabs{display:flex;gap:5px;margin-top:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--ink2);font-size:12.5px;font-weight:700;padding:7px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s;line-height:1.2;letter-spacing:-.02em}
+.tab small{font-weight:600;color:var(--muted);font-size:10.5px;margin-left:3px}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 10px rgba(59,130,246,.3)}
+.tab.on small{color:#DBEAFE}
+.topbar{display:flex;align-items:center;gap:8px;margin-top:8px}
+.topbar .prog{flex:1}
+.topbar .pct{font-size:12px;font-weight:800;color:var(--blue-d);min-width:34px;text-align:right}
+.topbar .cnt{font-size:11px;color:var(--muted);white-space:nowrap}
+
+/* ===== Progress ===== */
+.prog{height:7px;border-radius:99px;background:#E3EAF4;overflow:hidden}
+.prog-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#60A5FA,#2563EB);transition:width .35s ease}
+.prog.big{height:9px}
+
+/* ===== Controls ===== */
+.controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 6px}
+.ctl{border:1.5px solid var(--line);background:#fff;color:var(--ink2);font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:10px;cursor:pointer;transition:all .15s}
+.ctl:hover{border-color:#CBD5E1}
+.ctl.on{background:var(--blue-l);border-color:#93C5FD;color:var(--blue-d)}
+.ctl.danger{color:#B91C1C}
+.searchinfo{font-size:12px;color:var(--muted);margin:2px 2px 0;min-height:17px}
+.searchinfo b{color:var(--blue-d)}
+
+/* ===== Subject intro ===== */
+.intro{background:linear-gradient(135deg,#FFFFFF 0%,#EEF5FF 100%);border:1px solid #DCE7F7;border-radius:var(--r);padding:14px 16px;margin:14px 0 10px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.intro::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.14),transparent 70%)}
+.intro-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sb{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--blue);color:#fff;letter-spacing:.01em}
+.intro h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.03em}
+.intro .desc{margin:6px 0 10px;font-size:13px;color:var(--ink2)}
+.intro .stat{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:6px}
+.intro .stat b{color:var(--blue-d);font-weight:800}
+.intro.s2 .sb{background:#0284C7}.intro.s3 .sb{background:#4F46E5}.intro.s4 .sb{background:#D97706}
+
+/* ===== Section card ===== */
+.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);margin:10px 0;overflow:hidden}
+.sec[hidden]{display:none}
+.sec-h{width:100%;display:flex;align-items:center;gap:8px;background:none;border:0;padding:13px 13px 13px 12px;text-align:left;cursor:pointer}
+.sec-h:active{background:#F8FAFD}
+.sec-num{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--blue-d);background:var(--blue-l);border-radius:8px;padding:3px 6px;min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.sec-t{flex:1;font-size:15.5px;font-weight:800;letter-spacing:-.025em;line-height:1.35}
+.stars{flex:0 0 auto;font-size:10.5px;color:#F59E0B;letter-spacing:-1px}
+.sec-meta{flex:0 0 auto;display:flex;align-items:center;gap:6px}
+.sec-cnt{font-size:10.5px;font-weight:700;color:var(--muted);background:#F1F5F9;padding:2px 6px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sec-cnt.full{background:#DCFCE7;color:#15803D}
+.chev{font-size:11px;color:#94A3B8;transition:transform .2s;display:inline-block}
+.sec.open .chev{transform:rotate(180deg)}
+.sec-b{display:none;padding:0 13px 14px;border-top:1px solid var(--line2)}
+.sec.open .sec-b{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.sec-lead{font-size:13px;color:var(--ink2);margin:10px 0 2px;padding:8px 10px;background:#F8FAFD;border-radius:10px;border:1px solid var(--line2)}
+
+/* ===== Checkable list ===== */
+ul.cl{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+li.ci{margin:0}
+li.ci label{display:flex;align-items:flex-start;gap:9px;cursor:pointer;padding:8px 10px 8px 8px;border-radius:11px;border:1px solid transparent;transition:background .12s,border-color .12s}
+li.ci label:hover{background:#F8FAFD}
+li.ci input{position:absolute;opacity:0;width:0;height:0}
+.box{flex:0 0 auto;width:20px;height:20px;border-radius:6px;border:2px solid #CBD5E1;background:#fff;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .15s;font-size:12px;color:transparent;font-weight:900}
+.box::after{content:"✓"}
+li.ci input:checked + .box{background:var(--blue);border-color:var(--blue);color:#fff}
+li.ci input:focus-visible + .box{box-shadow:0 0 0 3px rgba(59,130,246,.25)}
+.txt{flex:1;font-size:14.5px;line-height:1.62;color:var(--ink)}
+li.ci.done{background:#F3F8FF}
+li.ci.done .txt{color:#64748B}
+li.ci.done .box{border-color:var(--blue)}
+li.ci[hidden]{display:none}
+
+/* ===== Inline badges ===== */
+.b{display:inline-block;background:var(--blue-l);color:var(--blue-d);font-weight:800;padding:0 5px;border-radius:5px;font-size:.94em;line-height:1.45;white-space:normal;overflow-wrap:anywhere;border:1px solid #BFDBFE}
+.b.a{background:#FEF3C7;color:#B45309;border-color:#FDE68A}
+.b.r{background:#FEE2E2;color:#B91C1C;border-color:#FECACA}
+.b.g{background:#DCFCE7;color:#15803D;border-color:#BBF7D0}
+em{font-style:normal;color:var(--blue-d);font-weight:700}
+.small{font-size:12px;color:var(--muted)}
+
+/* ===== Blocks ===== */
+.blk-p{margin:10px 0 0;font-size:14px;color:var(--ink2)}
+.fx{margin:10px 0 0;background:linear-gradient(135deg,#EFF6FF,#F8FAFF);border:1px solid #BFDBFE;border-left:4px solid var(--blue);border-radius:12px;padding:10px 12px}
+.fx-t{font-size:12px;font-weight:800;color:var(--blue-d);margin-bottom:4px;letter-spacing:.01em}
+.fx ul{margin:0;padding-left:16px}
+.fx li{font-size:13.5px;line-height:1.6;margin:3px 0;color:#1E3A8A}
+.fx .eq{display:inline-block;font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:700;background:#fff;border:1px solid #DBEAFE;border-radius:6px;padding:0 5px;font-size:.95em;color:#1D4ED8;white-space:normal;overflow-wrap:anywhere}
+.trap{margin:11px 0 0;background:#FFFBEB;border:1px solid #FDE68A;border-left:4px solid var(--amber);border-radius:12px;padding:10px 12px}
+.trap-t{font-size:12px;font-weight:800;color:#B45309;margin-bottom:4px}
+.trap ul{margin:0;padding-left:17px}
+.trap li{font-size:13.5px;line-height:1.58;margin:3px 0;color:#78350F}
+.trap .mark{background:#FEF08A;padding:0 3px;border-radius:4px;font-weight:700}
+
+.tblwrap{margin:10px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tblwrap.cmp{border-color:#BFDBFE}
+.tbl-h{display:flex;align-items:center;gap:6px;padding:8px 11px;font-size:12.5px;font-weight:800;background:#F8FAFD;color:var(--ink2);border-bottom:1px solid var(--line)}
+.tblwrap.cmp .tbl-h{background:linear-gradient(90deg,#EFF6FF,#F8FAFF);color:var(--blue-d);border-color:#DBEAFE}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:13px;line-height:1.5}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line2);vertical-align:top}
+th{background:#F1F5F9;color:#334155;font-weight:800;white-space:nowrap;font-size:12.5px;position:sticky;top:0}
+td:first-child{font-weight:800;color:var(--ink);white-space:nowrap;background:#FAFBFE}
+tr:last-child td{border-bottom:0}
+td em{font-weight:800}
+.tbl-note{padding:7px 11px;font-size:11.5px;color:var(--muted);background:#FAFBFE;border-top:1px solid var(--line2)}
+.tbl-hint{font-size:10px;font-weight:600;color:#94A3B8;margin-left:auto;white-space:nowrap}
+
+mark.hl{background:#FDE68A;color:inherit;border-radius:3px;padding:0 1px}
+
+/* ===== Empty / footer ===== */
+.empty{display:none;text-align:center;padding:38px 14px;color:var(--muted);font-size:14px}
+.empty.on{display:block}
+.empty .big{font-size:30px;display:block;margin-bottom:6px}
+footer{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.disc{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:12px 14px;font-size:12.5px;color:var(--ink2);line-height:1.6}
+.disc b{color:var(--blue-d)}
+.disc a{color:var(--blue-d);font-weight:700;text-decoration:none}
+.src{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px;font-size:12px;color:var(--muted)}
+.src summary{padding:11px 0;cursor:pointer;font-weight:800;color:var(--ink2);font-size:12.5px}
+.src ul{margin:0 0 10px;padding-left:17px;line-height:1.65}
+.src li{margin:3px 0}
+.src code{font-size:11px;background:#F1F5F9;padding:1px 4px;border-radius:4px;color:#475569}
+
+@media (max-width:420px){
+  body{font-size:14.5px}
+  .brand h1{font-size:15.5px}
+  .brand .sub{font-size:10.5px}
+  .tab{font-size:11.5px;padding:6px 8px}
+  .sec-t{font-size:14.5px}
+  .txt{font-size:14px}
+  .sec-cnt{display:none}
+  table{font-size:12.5px;min-width:480px}
+  th,td{padding:7px 8px}
+}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="logo">⚡</div>
+      <div>
+        <h1>소방설비기사(전기) 필기 <span>핵심개념 정리</span></h1>
+        <p class="sub">2026.1.1~2027.12.31 Q-Net 출제기준 · 현행 법령·화재안전기술기준 반영</p>
+      </div>
+    </div>
+    <div class="searchrow">
+      <div class="searchbox">
+        <span class="ic">🔎</span>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="검색: 옴의 법칙, 공진, 슬립, 감지기, 누전경보기…" aria-label="개념 검색">
+        <button class="x" id="clearQ" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="과목 선택">
+      <button class="tab on" data-tab="all" type="button">전체</button>
+      <button class="tab" data-tab="s1" type="button">1 소방원론</button>
+      <button class="tab" data-tab="s2" type="button">2 전기일반</button>
+      <button class="tab" data-tab="s3" type="button">3 관계법규</button>
+      <button class="tab" data-tab="s4" type="button">4 전기시설</button>
+    </nav>
+    <div class="topbar">
+      <div class="prog"><div class="prog-fill" id="overallBar"></div></div>
+      <span class="pct" id="overallPct">0%</span>
+      <span class="cnt" id="overallCnt">0/0 외웠음</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro" style="background:linear-gradient(135deg,#EFF6FF,#FFFFFF);border-color:#BFDBFE">
+    <div class="intro-top"><span class="sb" style="background:#0F172A">시험 정보</span><h2 style="font-size:16px">필기 4과목 · 과목당 20문항 / 30분</h2></div>
+    <p class="desc" style="margin-bottom:4px">100점 만점, <b>과목당 40점 이상</b> &amp; <b>전 과목 평균 60점 이상</b>이면 합격(과락 방지 주의). 아래 <b id="heroStat">4개 섹션</b>을 탭으로 나눠 보거나, 상단 검색창에 키워드를 넣어 바로 찾아보세요.</p>
+  </section>
+
+  <div class="controls">
+    <button class="ctl" id="expandAll" type="button">전체 펼치기</button>
+    <button class="ctl" id="collapseAll" type="button">전체 접기</button>
+    <button class="ctl" id="onlyTodo" type="button" aria-pressed="false">안 외운 항목만</button>
+    <button class="ctl danger" id="resetAll" type="button">체크 초기화</button>
+  </div>
+  <div class="searchinfo" id="searchinfo"></div>
+
+  <div id="app"></div>
+
+  <footer>
+    <div class="disc">
+      ⚖️ <b>법규·기준 안내</b> — 이 페이지의 법령 수치·화재안전기술기준(NFTC)은 <b>2026-12-29</b> 기준으로 국가법령정보센터·국립소방연구원 자료를 확인해 정리했습니다.
+      법규와 화재안전기술기준은 개정될 수 있으니 시험 직전 최신 내용은 <b>국가법령정보센터(law.go.kr)</b>에서 최종 확인하세요.
+      특히 <b>NFTC 203(2026.3.1: 지하주차장 보 기준·전기차 충전구역 연기감지기)</b>, <b>시행령 별표4 설치대상(2026.9.29 개정: 리튬1차 전지공장 시각경보기 등)</b>, <b>NFTC 505(2026.12.24: 케이블 난연성능)</b>, <b>자체점검 용어(2025.12.1: 작동점검·종합점검)</b>는 구 교재와 다를 수 있습니다.
+    </div>
+    <details class="src">
+      <summary>📚 출처 · 검증 메모 (눌러서 펼치기)</summary>
+      <ul>
+        <li>Q-Net 국가자격 종목별 상세정보 — 소방설비기사(전기분야) 시험과목·검정방법·합격기준, 출제기준(2026.1.1~2027.12.31): 1 소방원론 / 2 소방전기일반 / 3 소방관계법규 / 4 소방전기시설의 구조 및 원리 <code>q-net.or.kr</code></li>
+        <li>소방시설 설치 및 관리에 관한 법률 시행령 별표4(2026.9.29 개정, 시행 2026.10.2) — 경보설비·피난구조설비·소화활동설비 설치대상, 별표1 소방시설 분류 <code>law.go.kr</code></li>
+        <li>소방기본법·화재의 예방 및 안전관리에 관한 법률·소방시설 설치 및 관리에 관한 법률·소방시설공사업법·위험물안전관리법 및 시행령·시행규칙(2026-12-29 현행) <code>law.go.kr</code></li>
+        <li>NFTC 201 비상경보설비 및 단독경보형감지기(2022.12.1) / NFTC 202 비상방송설비(2023.2.10) / NFTC 203 자동화재탐지설비 및 시각경보장치(2026.3.1) / NFTC 204 자동화재속보설비(2022.12.1) / NFTC 205 누전경보기(2022.12.1) / NFTC 206 가스누설경보기(2022.12.1) <code>law.go.kr</code></li>
+        <li>NFTC 303 유도등 및 유도표지(2024.7.1) / NFTC 304 비상조명등(2022.12.1) / NFTC 504 비상콘센트설비(2024.1.1) / NFTC 505 무선통신보조설비(2026.12.24) / NFTC 602 소방시설용 비상전원수전설비(2022.12.1) / NFTC 102 옥내소화전설비(2026.7.1, 배선 표 2.7.2) <code>law.go.kr</code></li>
+        <li>속보기·시각경보장치·유도등 등의 성능인증 기술기준(소방청고시)은 NFPC(화재안전성능기준)와 함께 출제될 수 있어 핵심 수치만 요약했습니다.</li>
+        <li>표시하지 못한 일부 세부 수치·저빈도 벌칙은 생략했습니다. 모의고사에서 틀린 숫자는 해당 법령·NFTC 원문으로 확인하세요.</li>
+      </ul>
+    </details>
+  </footer>
+</main>
+
+<script>
+window.FE_DATA = window.FE_DATA || [];
+window.FE_DATA.push({
+  id: 's1', num: '1과목', name: '소방원론',
+  desc: '연소·폭발·열전달 이론부터 화재 분류, 소화약제(분말 4종 열분해!), 위험물 유별 특성까지. 계산보다 <b>정의·색상·반응식·숫자</b> 암기가 점수를 가릅니다.',
+  note: '암기 위주 과목',
+  sections: [
+    {
+      id: 's1-1', title: '연소의 3요소 · 4요소', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>연소</b>란 가연물이 산소와 <em>산화결합</em>을 하며 <b>열과 빛</b>을 발하는 현상. 불꽃을 동반하면 <b>화염연소</b>, 동반하지 않으면 <b>적열(휴염)연소</b>.',
+          '<b>연소의 3요소</b> = <span class="b">가연물</span> + <span class="b">산소공급원</span> + <span class="b">점화원</span>',
+          '<b>연소의 4요소</b> = 3요소 + <span class="b a">연쇄반응</span> → <em>4요소 중 어느 하나만 제거해도 소화</em>된다.',
+          '<b>가연물의 조건</b>: ① 산소와 친화력이 클 것 ② 활성화에너지가 작을 것 ③ 열전도율이 작을 것 ④ 표면적이 클 것(분진·목재 등) ⑤ 연쇄반응을 계속할 것',
+          '<b>산소공급원</b>: 공기(산소 약 <span class="b">21%</span>), 산화제(질산염·과산화물·염소산염 등 산소를 품은 물질). 공기 중 산소농도가 약 <span class="b a">15~16% 이하</span>가 되면 일반 연소가 어려움(질식소화의 근거).',
+          '<b>점화원</b>: 화염, 전기불꽃·아크, 정전기, 마찰·충격, 자연발열, 고온표면, 방사열, 낙뢰 등',
+          '<b>소화 방법과 연소 요소의 관계</b>: 가연물 제거=제거소화 / 산소공급원 차단=질식소화 / 열(점화원) 제거=냉각소화 / 연쇄반응 차단=억제(부촉매)소화'
+        ]},
+        { t: 'fx', title: '한 줄 정리', items: [
+          '연소 4요소 = 가연물 · 산소공급원 · 점화원 · <b>연쇄반응</b>',
+          '부촉매 소화(억제)는 <b>연쇄반응</b>을 끊는 소화 — 할론·분말소화약제·고농도 CO₂'
+        ]},
+        { t: 'trap', items: [
+          '보기에 <span class="mark">“산소”</span>만 쓰고 <b>산소공급원</b>이 아니라고 하면 오답 — 연소의 3·4요소는 “산소공급원”이다.',
+          '연소의 4요소에 <span class="mark">“가연물의 발화점”</span>은 들어가지 않는다. (3요소+연쇄반응)'
+        ]}
+      ]
+    },
+    {
+      id: 's1-2', title: '인화점 · 연소점 · 발화점 · 연소범위 · 최소산소농도', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>인화점(Flash Point)</b>: 가연성 액체 표면의 증기와 공기가 혼합된 가스에 <b>점화원(불꽃)을 가했을 때</b> 순간적으로 불꽃을 내는(인화하는) <b>최저온도</b>. 인화 후 <em>불꽃은 계속 유지되지 않음</em>.',
+          '<b>연소점(Fire Point, 연소하한온도)</b>: 인화 후 <b>계속 연소를 유지</b>할 수 있는 최저온도. 인화점보다 보통 <span class="b">1~10℃(5~30℃)</span> 정도 높다.',
+          '<b>발화점(착화점, Ignition Point)</b>: <b>점화원 없이</b> 물질 스스로 산화·발열하여 불이 붙는 최저온도. 인화점·연소점보다 훨씬 높다(예: 휘발유 인화점 −43℃ vs 발화점 300℃ 안팎).',
+          '대소 관계: <span class="b">인화점 &lt; 연소점 &lt; 발화점</span> (발화점이 가장 높다)',
+          '<b>연소범위(폭발범위)</b>: 공기 중 가연성 가스·증기가 연소할 수 있는 농도 범위. 하한값(LEL)~상한값(UEL).',
+          '<b>연소범위에 영향을 주는 인자</b>: 온도↑ → 범위 넓어짐(하한↓·상한↑) / 압력↑ → 넓어짐 / 불활성가스(CO₂·N₂) 증가 → 좁아짐(산소농도↓) / 연소열이 클수록 넓음',
+          '<b>최소산소농도(MOC)</b>: 연소를 계속할 수 있는 최저 산소농도. 일반 가연물은 약 <span class="b a">15~16%</span>, 이보다 낮추면 질식소화. 질소·CO₂ 등 불활성가스의 소화 농도 설계에 이용.',
+          '<b>위험도</b>는 연소범위의 폭이 넓을수록, 연소하한값이 낮을수록 커진다. 수소(4~75%)는 위험도가 가장 큰 대표 물질.'
+        ]},
+        { t: 'fx', title: '자주 쓰는 공식', items: [
+          '<span class="eq">위험도(%) = (연소상한 − 연소하한) ÷ 연소하한 × 100</span>',
+          '예) 수소 4~75% → (75−4)/4×100 = <b>1,775%</b> / 아세틸렌 2.5~81% → 3,140%'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">“발화점은 점화원이 있어야 분해된다”</span> → 오답. 발화점은 <b>점화원 없이 스스로 발화</b>하는 온도다.',
+          '인화점은 <b>순간 인화</b>, 연소점은 <b>지속 연소</b>의 최저온도 — 둘을 바꿔 쓰는 보기에 주의.',
+          '연소범위는 온도·압력이 <b>높을수록 넓어지고</b>, 불활성가스가 많아지면 <b>좁아진다</b>.'
+        ]}
+      ]
+    },
+    {
+      id: 's1-3', title: '연소의 형태와 이상연소 현상 (플래시오버·백드래프트·BLEVE·보일오버)', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>증발연소</b>: 유류·알코올 등 액체 표면에서 증발한 증기가 연소 (액체의 연소).',
+          '<b>분해연소</b>: 가열로 열분해된 가스가 연소 (목재·석탄·합성수지 등 고체).',
+          '<b>표면연소</b>: 고체 표면이 산소와 직접 반응 (숯·코크스·금속분).',
+          '<b>자기연소</b>: 물질 자체가 산화제(산소공급원)를 품어 공기 없이도 연소 (셀룰로이드·나이트로셀룰로오스·성냥·무연화약).',
+          '<b>내부연소</b>: 가연성 고체 내부에 산화제가 침투해 내부에서 연소 (질산염·액체산소 혼합물).',
+          '<b>확산연소</b>: 가연성 가스가 공기 중으로 확산하며 연소 (가스버너의 화염).',
+          '<b>분진폭발의 5요소(조건)</b>: ① 가연성 미분(분진) ② 산소 ③ 점화원 ④ <em>분진의 확산(부유)</em> ⑤ <em>밀폐공간</em> — 1차 폭발 후 침강 분진이 비산해 일으키는 <b>2차 폭발</b>이 더 위험.',
+          '<b>플래시오버(Flashover)</b>: 실내의 가연물이 모두 착화되어 화재가 실 전체로 급격히 확대되는 현상(약 500~600℃).',
+          '<b>백드래프트(Backdraft)</b>: <em>산소가 부족한 밀폐 공간</em>에 불완전연소로 가연성 가스가 쌓인 상태에서 <em>공기(산소)가 갑자기 유입</em>되어 폭발적으로 연소하는 현상.',
+          '<b>BLEVE(비등액체팽창증기폭발)</b>: 밀폐 용기 안 가압 액화가스(LPG·프로판 등)가 외부 열로 가열 → 내압 상승 → 용기 파열 → 순간적으로 증기 폭발·화구(Fireball) 형성.',
+          '<b>보일오버(Boilover)</b>: 유류 탱크 화재 시 탱크 바닥의 <b>물·수분층</b>이 가열되어 수증기 폭발과 함께 유류가 넘쳐 흐르는 현상(중질유 탱크).',
+          '<b>슬롭오버(Slopover)</b>: 유류 탱크 화재에서 끓는 연료가 탱크 개구부 밖으로 넘쳐 흐르는 현상(바닥 수분층과 무관한 표면 비등).',
+          '<b>블로바이트(Blowby)</b>: 유류 탱크 화재 시 오일이 끓어 가스·유체가 탱크 밖으로 비산·연소하는 현상.',
+          '<b>역화(Flashback)</b>: 가스의 분출속도가 연소속도보다 느릴 때 화염이 버너·노즐 안쪽으로 역류하는 현상 → 분출속도를 연소속도보다 크게 하여 방지.',
+          '<b>불완전연소 생성물</b>: 일산화탄소(CO, 무색·무취·독성), 그을음(탄소), 알데히드류 → 산소 부족 시 CO 중독 위험.'
+        ]},
+        { t: 'cmp', title: '이상연소 현상 한눈에 비교', head: ['현상', '핵심 조건·원인', '한 줄 암기'], rows: [
+          ['플래시오버', '실내 가연물 전면 착화 (500~600℃)', '“실 전체가 한꺼번에 불탄다”'],
+          ['백드래프트', '산소 부족 밀폐공간 + <b>공기 유입</b>', '“문 열면 폭발”'],
+          ['BLEVE', '가압 액화가스 용기 가열 → 용기 파열', '“용기 터지며 증기폭발”'],
+          ['보일오버', '탱크 바닥 <b>물·수분층</b> 비등 → 유류 넘침', '“물이 끓어 기름이 넘친다”'],
+          ['역화', '분출속도 &lt; 연소속도', '“불이 버너 안으로 들어간다”']
+        ]},
+        { t: 'trap', items: [
+          '백드래프트는 <span class="mark">산소가 풍부할 때</span>가 아니라 <b>산소가 부족한 밀폐공간에 공기가 유입</b>될 때 일어난다.',
+          '보일오버의 원인은 <span class="mark">“표면 비등”이 아니라 “바닥 수분층의 수증기 폭발”</span>이다. (표면 비등은 슬롭오버)',
+          '분진폭발 조건에 <span class="mark">“밀폐공간”과 “분진의 부유(확산)”</span>를 빠뜨린 보기가 자주 나온다.'
+        ]}
+      ]
+    },
+    {
+      id: 's1-4', title: '폭발의 분류와 특성 (폭연·폭굉·분진폭발·UVCE)', star: 2,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>폭발의 형태 분류</b>: 기상폭발(가스폭발), 응상폭발(액상·고상 폭발), 분진폭발, 증기운폭발(UVCE), BLEVE, 증기폭발 등',
+          '<b>물리적 폭발</b>: 화학반응 없이 <b>압력 상승</b>으로 발생 (용기 내 압력 폭발, 수증기 폭발, BLEVE, 액화가스 폭발)',
+          '<b>화학적 폭발</b>: 연소·산화 등 <b>화학반응</b>에 의한 폭발 (가스폭발, 분진폭발, 화약류·TNT 폭발)',
+          '<b>폭연(Deflagration)</b>: 화염(연소면)이 <em>아음속</em>으로 전파. <b>폭굉(Detonation)</b>: 충격파를 동반하고 <em>음속보다 빠른 초음속</em>으로 전파 → 폭발 위력이 훨씬 크다.',
+          '<b>폭발한계(폭발범위)</b>: 가연성 가스가 공기와 혼합해 폭발하는 농도 범위 — 연소범위와 같은 개념. 온도·압력↑ → 범위 넓어짐, 불활성가스 첨가 → 좁아짐.',
+          '<b>분진폭발에 영향을 주는 인자</b>: 입자경(작을수록 ↑), 비표면적(클수록 ↑), 부유성(잘 뜰수록 ↑), 함수율(수분↑ → 위험↓), 휘발성분·분진농도, 산소농도',
+          '<b>증기운 폭발(UVCE)</b>: 대기 중에 확산된 연료 증기운이 <span class="b">비밀폐 공간</span>에서 점화되어 화염이 가속·폭발하는 현상.',
+          '<b>폭발지수 Kst</b>: 분진폭발 강도를 나타내는 값(폭발등급 St-1·2·3으로 구분). <span class="eq">Kst = (dP/dt)max × V^(1/3)</span>',
+          '<b>TNT 당량</b>: 폭발에너지를 TNT 폭발에너지로 환산한 값으로 폭발 위력 비교에 사용.',
+          '<b>피해 방지</b>: 사방격리(불연성·불활성 물질로 차단), 불활성가스 봉입(질소 등), 냉각·환기, 정전기 제거, 개방공간 유지'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">폭굉=초음속, 폭연=아음속</span> — 이 둘을 바꾼 보기가 단골.',
+          '진공(밀폐) 공간 폭발 = 폭연, 비밀폐(개방) 공간의 증기운 폭발 = 폭굉으로 가속될 수 있음(UVCE).',
+          '분진폭발은 <b>1차보다 2차 폭발이 더 위험</b>하다.'
+        ]}
+      ]
+    },
+    {
+      id: 's1-5', title: '열전달 (전도 · 대류 · 복사)과 화재의 열이동', star: 2,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>전도(Conduction)</b>: 고체 내부(또는 접촉한 물질 사이)에서 온도차에 의해 열이 이동. <b>분자·전자의 운동</b>으로 전달. 스토브·철판·건축물 구조체로 화재 확산.',
+          '<b>대류(Convection)</b>: 액체·기체 등 <b>유체의 흐름</b>에 의해 열이 이동. 가열된 유체가 팽창해 상승하고 차가운 유체가 내려오는 자연대류, 펌프·송풍기 등 강제대류.',
+          '<b>복사(Radiation)</b>: 물체가 내는 <b>전자파(적외선)</b>에 의한 열 이동. <em>매질(중간 물질)이 필요 없어 진공에서도 전달</em>. 화재 규모가 커지면 <b>열전달의 주된 형태</b>가 된다. 거리의 제곱에 반비례.',
+          '열전달 속도를 좌우하는 것: 전도는 열전도율(k)·면적·두께, 대류는 대류열전달계수(h), 복사는 표면온도(절대온도의 4제곱)·방사율.'
+        ]},
+        { t: 'fx', title: '열전달 3공식', items: [
+          '전도(Fourier): <span class="eq">q = kA·ΔT/L</span>  (L: 벽 두께, k: 열전도율)',
+          '대류(Newton): <span class="eq">q = hA(T_s − T_∞)</span>',
+          '복사(Stefan-Boltzmann): <span class="eq">q = εσA(T₁⁴ − T₂⁴)</span>, σ = 5.67×10⁻⁸ W/(m²·K⁴)',
+          '화재 현장 비중: 대규모 화재일수록 <b>복사 &gt; 대류 &gt; 전도</b>'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">“복사는 공기(매질)가 있어야 전달된다”</span> → 오답. 복사는 진공에서도 전달된다.',
+          '액체·기체의 열 이동은 <b>대류</b>, 고체 내부는 <b>전도</b> — “물의 가열은 전도?”라고 하면 틀림.',
+          '복사열은 거리가 2배 멀어지면 1/4로 줄어든다(거리 제곱 반비례).'
+        ]}
+      ]
+    }
+  ]
+});
+
+window.FE_DATA[0].sections.push(
+  {
+    id: 's1-6', title: '화재의 분류 (A·B·C·D·K급)와 적응 소화약제', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>A급 화재(일반화재)</b>: 나무·종이·섬유·고무 등 일반 가연물의 화재 → <b>물, 포, 분말(제3종)</b>',
+        '<b>B급 화재(유류화재)</b>: 가솔린·등유·경유 등 인화성·가연성 액체, 가스의 화재 → <b>포, 분말(제1~4종), CO₂, 할론, 물분무(무상수)</b>',
+        '<b>C급 화재(전기화재)</b>: 통전 중인 전기설비의 화재 → <b>CO₂, 분말, 할론(불활성기체)</b>. <em>물·포는 감전 위험으로 부적합</em>',
+        '<b>D급 화재(금속화재)</b>: 마그네슘·알루미늄·나트륨 등 활성금속 화재 → <b>마른모래(건조사), 팽창질석, 금속화재용 분말</b>. <em>물을 뿌리면 수소 발생·폭발</em>',
+        '<b>K급 화재(주방화재)</b>: 식용유 등 동·식물유 화재 → <b>K급 소화기(초산칼륨 등 알칼리염계)·강화액, 제1종 분말(비누화 반응)</b>. 물을 뿌리면 튀어 위험',
+        '소화약제 적응 요약: 물=냉각(A급) / 포=질식·냉각(A·B) / CO₂=질식·냉각(B·C) / 할론=억제(B·C) / 분말 제3종=억제·질식(A·B·C)',
+        'K급 화재는 소화 후에도 뜨거운 기름이 재발화하기 쉬우므로 <b>충분히 냉각</b>할 때까지 주의.'
+      ]},
+      { t: 'cmp', title: '화재 분류 · 적응 소화약제 한눈에 표', head: ['구분', '대상', '적응 소화약제', '부적합'], rows: [
+        ['A급 (일반)', '목재·종이·섬유·고무', '물, 포, 분말 제3종', '—'],
+        ['B급 (유류)', '가솔린·등유·경유 등 유류·가스', '포, 분말 1~4종, CO₂, 할론, 물분무(무상)', '비수용성 유류에 주수'],
+        ['C급 (전기)', '통전 중 전기설비', 'CO₂, 분말(제3종 등), 할론·불활성기체', '물, 포(감전)'],
+        ['D급 (금속)', 'Mg·Al·Na 등 활성금속', '마른모래, 팽창질석, 금속용 분말', '물(수소 폭발)'],
+        ['K급 (주방)', '식용유 등 동·식물유', 'K급 소화기·강화액, 제1종 분말', '물(기름 튀어 확대)']
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">C급 화재에 물·포는 적합하지 않다</span> — 단, 전원을 차단한 상태(정전)라면 물 사용 가능.',
+        '<span class="mark">제3종 분말만 A·B·C급 전부 적응</span>(ABC분말). 제1·2·4종은 B·C급.',
+        'K급 화재 소화 후 <span class="mark">“물로 냉각”</span>은 오답 — 물이 기름과 만나 튄다.'
+      ]}
+    ]
+  },
+  {
+    id: 's1-7', title: '소화 이론과 소화약제별 특성 (물·포·CO₂·할론·분말 1~4종)', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>제거소화</b>: 가연물 자체를 제거 (가스 밸브 차단, 산불 확산 지역 가연물 제거).',
+        '<b>질식소화</b>: 산소 공급 차단·농도 저하 (포·CO₂·불연성 가스).',
+        '<b>냉각소화</b>: 온도를 인화점·발화점 이하로 낮춤 (물의 비열·기화열 이용).',
+        '<b>억제(부촉매)소화</b>: 연쇄반응을 화학적으로 차단 (할론·분말소화약제, 고농도 CO₂).',
+        '<b>물의 소화 특성</b>: 비열 <span class="b">1 kcal/(kg·℃)</span>, 기화열 약 <span class="b">539 kcal/kg</span>(100℃) → 냉각 효과가 주. <em>알칼리금속·탄화칼슘·황화인·과산화물 등 물과 반응하는 위험물에는 사용 금지</em>. 비수용성 유류에는 주수 시 기름이 떠서 확대 → 무상수(미세 물방울) 사용.',
+        '<b>포(폼) 소화약제</b>: 질식·냉각(수성막포는 유막 차단). <b>화학포</b>(A제 탄산수소나트륨+거품제, B제 황산알루미늄의 화학반응으로 CO₂ 포 생성)와 <b>공기포</b>(단백포·불화단백포·수성막포 AFFF·알코올포 등)로 구분.',
+        '포의 팽창비: <b>저팽창포 20배 미만, 중팽창포 20~200배, 고팽창포 200~1,000배</b>.',
+        '<b>이산화탄소(CO₂)</b>: 질식+냉각, 전기 비전도성, 잔류물 없음. 기화 시 <b>정전기</b> 발생 위험, 밀폐공간에서 질식 위험. 저장용기 충전비 <b>고압식 1.5~1.9, 저압식 1.1~1.4</b>.',
+        '<b>할론(Halon)</b>: 부촉매(억제) 소화 중심, 전기 비전도성. <b>할론 1301 = CBrF₃</b>, 1211 = CBrClF₂, 2402 = C₂F₄Br₂. 오존층 파괴로 신규 설치 제한 → <b>할로겐화합물 및 불활성기체</b>로 대체.',
+        '<b>할로겐화합물</b>: 할론 1301·1211·2402를 제외한, 불소·염소·브롬·요오드 중 하나 이상 포함한 유기화합물(HFC-125·HFC-23·HFC-227ea 등). <b>불활성기체</b>: 헬륨·네온·아르곤·질소 중 하나 이상(IG-541=질소 52%+아르곤 40%+CO₂ 8%).',
+        '<b>강화액</b>: 탄산칼륨 등 알칼리금속염 수용액 — 냉각·질식·억제, K급 주방화재에 적합.',
+        '<b>분말 소화약제 저장용기 내용적</b>: 소화약제 1kg당 제1종 <span class="b">0.8L</span>, 제2·3종 <span class="b">1.0L</span>, 제4종 <span class="b">1.25L</span> / 저장용기 충전비 <span class="b">0.8 이상</span>.'
+      ]},
+      { t: 'cmp', title: '분말 소화약제 1~4종 총정리 (화학식·색상·반응식)', head: ['종별', '주성분 · 화학식', '색상', '적응', '열분해 반응식'], rows: [
+        ['제1종', '탄산수소나트륨 <b>NaHCO₃</b>', '<b>백색</b>', 'B·C급', '270℃: 2NaHCO₃ → Na₂CO₃ + CO₂ + H₂O<br>850℃: 2NaHCO₃ → Na₂O + H₂O + 2CO₂'],
+        ['제2종', '탄산수소칼륨 <b>KHCO₃</b>', '<b>담자색</b>(담회색)', 'B·C급', '2KHCO₃ → K₂CO₃ + CO₂ + H₂O (890℃↑: K₂O)'],
+        ['제3종', '제1인산암모늄 <b>NH₄H₂PO₄</b>', '<b>담홍색</b>', '<b>A·B·C급</b>', '190℃: NH₄H₂PO₄ → H₃PO₄ + NH₃<br>→ 피로인산 → 300℃↑ 메타인산(HPO₃) → P₂O₅'],
+        ['제4종', '탄산수소칼륨+요소 <b>KHCO₃+(NH₂)₂CO</b>', '<b>회색</b>', 'B·C급', '2KHCO₃+(NH₂)₂CO → K₂CO₃ + 2NH₃ + 2CO₂<br>(<b>H₂O 생성 없음</b>)']
+      ], note: '암기: 색상 “백·담자·담홍·회” / 제1종은 식용유와 <b>비누화 반응</b>, 제3종만 ABC(메타인산 유리막으로 산소 차단·부촉매). 제4종은 소화력 최고·요소 결합형이며 <b>열분해 시 물(H₂O)을 생성하지 않는다</b>.'},
+      { t: 'fx', title: '분말 반응식 암기 포인트', items: [
+        '제1·2종은 같은 형태: <span class="eq">2MHCO₃ → M₂CO₃ + CO₂ + H₂O</span> (M=Na 또는 K)',
+        '제3종: <span class="eq">NH₄H₂PO₄ → H₃PO₄ + NH₃</span> → 최종 <b>메타인산(HPO₃)</b>이 가연물 표면에 유리상 피막',
+        '제4종: <span class="eq">2KHCO₃ + (NH₂)₂CO → K₂CO₃ + 2NH₃ + 2CO₂</span> (CO₂·NH₃ 생성, H₂O 없음)'
+      ]},
+      { t: 'trap', items: [
+        '제3종 분말은 차고·주차장에 설치하는 분말소화설비의 소화약제로 <b>반드시 제3종</b>을 써야 한다.',
+        '제1종의 비누화 반응은 <span class="mark">동·식물유(주방)에만</span> 해당 — 제2·3종은 비누화 반응을 하지 않는다.',
+        '할론은 <span class="mark">“냉각소화”가 아니라 “억제(부촉매)소화”</span>가 주된 원리.',
+        'CO₂는 질식+냉각, <span class="mark">잔류물이 없고 전기 비전도성</span>이라 C급에 적합하나 고농도에서 질식 위험.'
+      ]}
+    ]
+  },
+  {
+    id: 's1-8', title: '건축물 방화 · 피난 · 내화구조 · 방염', star: 2,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>내화구조</b>: 건축물의 주요구조부(내력벽·기둥·보·바닥·지붕틀)를 불연재료로 구성해 화재 시 일정 시간(1·2·3시간 등) 구조를 유지하도록 한 구조(건축법 시행령 제2조·제56조).',
+        '<b>방화구획</b>: 화재 확산을 막기 위해 바닥·벽·문 등으로 구획(건축법 시행령 제46조·건축물방화구조규칙 제14조) — 10층 이하 층은 바닥면적 <span class="b">1,000㎡ 이내</span>마다(스프링클러 등 자동식 소화설비 설치 시 <span class="b">3,000㎡</span>), 11층 이상 층은 <span class="b">200㎡ 이내</span>마다(스프링클러 설치 시 <span class="b">600㎡</span>, 불연 마감 시 500㎡·스프링클러 시 1,500㎡). 매층마다 구획.',
+        '<b>방화벽</b>: 내화구조의 벽. 외벽·지붕을 관통할 때는 돌출시켜 화재가 넘어가지 않도록 함.',
+        '<b>방화문</b>: 차열·차연 성능을 갖춘 문 — 현행 <b>60분+ 방화문 / 60분 방화문 / 30분 방화문</b>(구 갑종·을종 방화문).',
+        '<b>방염</b>: 실내장식물·커튼·카펫 등 방염대상물품을 방염성능 이상으로 처리하는 것. 소방시설법에서 방염성능검사·방염업을 규정.',
+        '<b>피난시설</b>: 직통계단, 피난계단, <b>특별피난계단</b>(계단실+부속실로 구성, 고층 건물의 피난·제연 대비), 옥외피난계단, 배연설비·배연창, 옥상광장, 헬리포트 등.',
+        '<b>배연설비·배연창</b>: 화재 시 연기를 배출해 피난·소화 활동을 돕는다. <b>드렌처설비</b>는 연소 우려 개구부에 물막(수막)을 만들어 화염·열의 확산을 막는다.',
+        '<b>특수가연물</b>(화재예방법 시행령 별표2): 면화류, 나무껍질·톱밥, 곡물깍지, 목재·목탄, 석탄·코크스, 고무류·가죽, 종이부스러기, 짚·건초, 목화, 필름류, 합성수지류(스티로폼 등) 등 불꽃 없이도 발화·연소하기 쉬운 물품.',
+        '<b>연소 확대 방지 대책</b>: 방화구획·방화문·방화벽, 배연설비, 드렌처, 스프링클러설비, 불연·준불연 마감재 사용.'
+      ]},
+      { t: 'trap', items: [
+        '<b>특별피난계단 = 계단실 + 부속실</b> (직통계단·일반 피난계단과 구분).',
+        '<span class="mark">방화구획은 건축법</span>, <span class="mark">방염·유도등·소화설비는 소방시설법</span> 소관 — 법 구분 문제 주의.',
+        '<span class="mark">내화구조는 “주요구조부”의 불연재료 사용</span>이 핵심. 마감재만 불연인 것은 내화구조 아님.'
+      ]}
+    ]
+  },
+  {
+    id: 's1-9', title: '위험물 유별(1~6류) 핵심 특성 · 지정수량 · 소화방법', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>1류(산화성 고체)</b>: 스스로 산소를 공급해 조연성 — <b>물로 냉각소화</b>(다량의 물). 알칼리금속의 과산화물은 <em>물기엄금</em>(마른모래). 가연물·산·환원성 물질과 격리.',
+        '<b>2류(가연성 고체)</b>: 화염에 의해 발화·인화 — <b>물, CO₂, 할론, 마른모래</b>(금속분·마그네슘은 물 주의).',
+        '<b>3류(자연발화성·금수성)</b>: 공기 중 자연발화 또는 물과 반응해 수소·열 발생 — <b>금수성은 마른모래·건조사에 의한 질식소화</b>(물 엄금). 황린은 물 속 저장, 화재 시 다량의 물.',
+        '<b>4류(인화성 액체)</b>: 증기가 인화 — <b>포·분말·CO₂·할론·물분무(무상수)·스프링클러</b>. 비수용성 유류는 주수 엄금(수용성은 무상수 사용 가능).',
+        '<b>5류(자기반응성 물질)</b>: 가열·충격으로 분해 폭발 — <b>다량의 물로 냉각소화</b>, 사방격리. 산화제·가연물과 격리.',
+        '<b>6류(산화성 액체)</b>: 과염소산·과산화수소(36% 이상)·질산(비중 1.49 이상) — <b>다량의 물로 희석·냉각</b>, 마른모래, CO₂·할론(분무상 물은 가능).',
+        '<b>4류 품명 구분</b>: 특수인화물(이황화탄소·디에틸에테르·아세트알데히드·산화프로필렌) / 제1석유류(인화점 21℃ 미만: 휘발유·아세톤) / 제2석유류(21℃ 이상 70℃ 미만: 등유·경유) / 제3석유류(70℃ 이상 200℃ 미만: 중유) / 제4석유류(200℃ 이상: 아스팔트·실린더유 등) / 동식물유류.',
+        '<b>지정수량 판정</b>: 같은 장소에 둘 이상 위험물이 있으면 각 수량을 지정수량으로 나눈 값의 <b>합계 1 이상</b>이면 지정수량 이상으로 본다.',
+        '<b>제조소등 표지의 주의사항</b>: “물기엄금”(청색 바탕·백색 글자) = 1류 알칼리금속 과산화물, 3류 금수성 / “화기주의”(적색·백색) = 2류(인화성고체 제외) / “화기엄금”(적색·백색) = 2류 인화성고체·3류 자연발화성·4류·5류.'
+      ]},
+      { t: 'cmp', title: '위험물 1~6류 지정수량 · 소화방법 핵심 표', head: ['유별', '성질 · 대표 품명', '지정수량(대표)', '소화방법'], rows: [
+        ['1류', '산화성 고체 — 아염소산염·염소산염·과염소산염·무기과산화물<br>브롬산염·질산염·요오드산염 / 과망간산염·중크롬산염', '<b>50kg</b> / 300kg / 1,000kg', '다량의 물(냉각). 알칼리금속 과산화물은 <b>물기엄금</b>→마른모래'],
+        ['2류', '가연성 고체 — 황화린·적린·유황<br>철분·금속분·마그네슘 / 인화성고체', '<b>100kg</b> / 500kg / 1,000kg', '물·CO₂·할론·마른모래(금속분은 물 주의)'],
+        ['3류', '자연발화성·금수성 — 칼륨·나트륨·알킬알루미늄·알킬리튬 / 황린 / 그 외 알칼리·알칼리토금속 / 금속수소화물·인화물·탄화물', '<b>10kg</b> / 20kg / 50kg / 300kg', '금수성=<b>마른모래·건조사</b>(물 엄금). 자연발화성=다량의 물·마른모래'],
+        ['4류', '인화성 액체 — 특수인화물 / 제1석유류(비수용성·수용성) / 알코올류 / 제2석유류 / 제3석유류 / 제4석유류 / 동식물유류', '<b>50L</b> / 200·400L / 400L / 1,000·2,000L / 2,000·4,000L / 6,000L / 10,000L', '포·분말·CO₂·할론·물분무(무상). 비수용성은 주수 금지'],
+        ['5류', '자기반응성 — 유기과산화물·질산에스테르류 등(제1종 / 제2종)', '<b>제1종 10kg / 제2종 100kg</b>', '다량의 물(냉각소화), 사방격리'],
+        ['6류', '산화성 액체 — 과염소산, 과산화수소(36%↑), 질산(비중 1.49↑), 할로겐간화합물', '<b>300kg</b>', '다량의 물(희석·냉각), 마른모래']
+      ], note: '5류 지정수량은 2024.4.30 개정으로 “제1종 10kg / 제2종 100kg”으로 바뀌었습니다(구 교재: 유기과산화물·질산에스테르류 10kg, 니트로화합물 등 200kg, 히드록실아민류 100kg). 시험·교재 개정 여부를 꼭 확인하세요.'},
+      { t: 'trap', items: [
+        '지정수량 단위: 1~3·5·6류는 <b>kg</b>, <b>4류만 L(리터)</b>.',
+        '4류 수용성 액체는 비수용성의 <b>2배</b>(제1석유류 200→400L, 제2석유류 1,000→2,000L, 제3석유류 2,000→4,000L).',
+        '<span class="mark">“4류니까 무조건 물 엄금”</span> → 수용성(알코올류 등)은 물분무(무상수) 사용 가능.',
+        '<span class="mark">1류=냉각(물), 5류=냉각(물) / 6류=희석·냉각(물)</span>이지만 <b>1류 알칼리금속 과산화물은 물기엄금</b>.'
+      ]}
+    ]
+  },
+  {
+    id: 's1-10', title: '소방원론 기출 함정 총정리 (시험 직전 5분)', star: 3,
+    blocks: [
+      { t: 'cmp', title: '헷갈리는 짝 한눈에 비교', head: ['구분', 'A', 'B'], rows: [
+        ['온도', '인화점 = 순간 인화 (최저)', '발화점 = 점화원 없이 스스로 발화 (가장 높음)'],
+        ['폭발 전파', '폭연 = 아음속', '폭굉 = 초음속(충격파)'],
+        ['실내 폭발', '플래시오버 = 가연물 전면 착화', '백드래프트 = 공기 유입으로 폭발'],
+        ['탱크 폭발', 'BLEVE = 용기 파열 + 증기폭발', '보일오버 = 바닥 수분층 비등 → 유류 넘침'],
+        ['분말 색상', '제1종 백색 · 제2종 담자색', '제3종 담홍색 · 제4종 회색'],
+        ['분해 온도', 'NaHCO₃ 270℃ / KHCO₃ 890℃(K₂O)', 'NH₄H₂PO₄ 190℃→메타인산(HPO₃)'],
+        ['CO₂ 충전비', '고압식 1.5~1.9', '저압식 1.1~1.4'],
+        ['소화 원리', '물=냉각 / 포=질식·냉각', '할론·분말=억제(부촉매)']
+      ]},
+      { t: 'trap', title: '⚠️ 시험에서 자주 틀리는 표현', items: [
+        '연소 4요소는 “산소”가 아니라 <b>산소공급원</b> + <b>연쇄반응</b> 포함.',
+        '발화점은 <b>점화원이 필요 없다</b>. 인화점보다 항상 높다.',
+        '연소범위는 온도·압력↑ → <b>넓어짐</b>, 불활성가스↑ → <b>좁아짐</b>.',
+        '분진폭발 조건 = 가연성 분진·산소·점화원·<b>부유(확산)</b>·<b>밀폐</b>.',
+        '복사는 <b>매질 없이(진공)</b> 전달, 대규모 화재에서 열전달 비중이 가장 크다.',
+        'C급(전기) 화재에 <b>물·포 X</b> → CO₂·분말·할론. D급(금속) 화재에 <b>물 X</b> → 마른모래.',
+        '제3종 분말 = ABC분말, 차고·주차장 분말설비는 제3종 강제.',
+        '제1종 분말 = 비누화 반응(식용유), 제4종 = 소화력 최고·회색.',
+        '할론 1301 화학식 = <b>CBrF₃</b>. 할론은 어디까지나 할론 1301·1211·2402를 말하고, 그 외는 “할로겐화합물”.',
+        '불활성기체 = 헬륨·네온·아르곤·질소. IG-541은 질소 52% + 아르곤 40% + CO₂ 8%.',
+        '위험물 4류만 지정수량 단위가 <b>L</b>, 나머지는 kg. 4류 수용성은 비수용성의 2배.'
+      ]}
+    ]
+  }
+);
+
+window.FE_DATA.push({
+  id: 's2', num: '2과목', name: '소방전기일반',
+  desc: '전기회로·전기기기·제어회로·전자회로 4개 영역. <b>공식과 단위</b>를 먼저 잡고, 변압기 효율·유도전동기 슬립·공진·논리식·라플라스처럼 <b>매번 나오는 계산 포인트</b>를 묶었습니다. ★★★ 항목은 매년 반복 출제.',
+  note: '공식·계산 비중 최고',
+  sections: [
+    {
+      id: 's2-1', title: '직류회로 ① 옴의 법칙 · 저항 접속 · 전력과 열량 · 휘트스톤 브리지', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>전류</b> I는 1초 동안 단면을 통과하는 전하량. <span class="b">I = Q / t [A]</span>, 1 A = 1 C/s. 전하량 <b>Q = It</b> [C]',
+          '<b>전압</b> V는 전위차(단위 전하당 한 일의 양). 1 V = 1 J/C. 기전력 E는 전원이 단위 전하에 주는 일.',
+          '<b>옴의 법칙</b>: <span class="b">V = I R</span> [V]. 저항 R [Ω]이 일정할 때 전류는 전압에 비례한다.',
+          '<b>저항</b>: <span class="b">R = ρ · L / A</span> [Ω]. ρ는 고유저항 [Ω·m], L은 길이 [m], A는 단면적 [m²]. <em>길이 2배 → 저항 2배, 단면적 2배 → 저항 1/2</em>.',
+          '고유저항은 구리가 1/58 Ω·mm²/m ≈ <b>0.0172 Ω·mm²/m</b>로 가장 작아 도체로 쓰인다. (1 Ω·mm²/m = 10⁻⁶ Ω·m)',
+          '<b>저항의 온도계수</b>: <span class="b">R_t = R_0(1 + α t)</span>. 금속은 온도가 오르면 저항이 커지고(α &gt; 0), 탄소·전해질은 작아진다(α &lt; 0).',
+          '<b>직렬 접속</b>: R = R₁ + R₂ + … (전류는 같고 전압은 저항에 비례해 분배) → <span class="b">V₁ = R₁/(R₁+R₂) × V</span>',
+          '<b>병렬 접속</b>: 1/R = 1/R₁ + 1/R₂ + … (전압은 같고 전류는 저항에 반비례해 분배). 같은 저항 n개 → <b>R/n</b>, 두 개 → <b>R₁R₂/(R₁+R₂)</b>',
+          '<b>전력</b>: <span class="b">P = VI = I²R = V²/R</span> [W]. <b>전력량</b> W = Pt [J]. 1 kWh = 3.6×10⁶ J = <b>860 kcal</b>',
+          '<b>줄의 법칙(전류의 열작용)</b>: <span class="b">H = 0.24 I²R t</span> [cal] (I는 전류 A, R은 Ω, t는 초). 1 J = 0.239 cal ≈ 0.24 cal',
+          '<b>전류의 화학작용(패러데이 법칙)</b>: 전기분해에서 석출량은 전기량(전류×시간)에 비례. 1 C = 1 A·s, <b>1 F = 96,500 C</b>(전자 1 mol이 나르는 전하량) → 1가 금속 1 g당량 석출',
+          '<b>휘트스톤 브리지</b>: 검류계에 전류가 흐르지 않는 평형 조건 <span class="b">P/Q = R/X</span> → X = Q·R/P. <em>마주 보는 저항의 곱이 같다(PS = QR)</em>. 중저항 측정용.',
+          '<b>최대전력 전달 조건</b>: 부하저항 R = 전원 내부저항 r일 때 <span class="b">P_max = E²/(4r)</span>, 이때 효율 50%'
+        ]},
+        { t: 'fx', title: '직류회로 필수 공식', items: [
+          '<span class="eq">V = IR</span> / <span class="eq">P = VI = I²R = V²/R</span> / <span class="eq">W = Pt</span>',
+          '<span class="eq">H = 0.24 I²Rt [cal]</span> — J로 구하면 H = I²Rt (계수 없음)',
+          '<span class="eq">R = ρL/A</span>, <span class="eq">R_t = R_0(1+αt)</span>, <span class="eq">α = (R_t − R_0)/(R_0 t)</span>',
+          '직렬 <span class="eq">R = ΣR</span> / 병렬 <span class="eq">1/R = Σ(1/R)</span>, 같은 저항 n개 <span class="eq">R/n</span>',
+          '휘트스톤 평형 <span class="eq">P/Q = R/X</span> / 최대전력 <span class="eq">P_max = E²/4r (R = r)</span>'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">저항 2배 문제는 “전압 일정”인지 “전류 일정”인지 먼저 확인</span> — 전압 일정이면 I는 1/2, 전력은 V²/R로 1/2.',
+          '저항은 <b>길이에 비례, 단면적에 반비례</b> — “단면적 2배면 저항 2배”는 오답.',
+          '줄열 <b>H = 0.24 I²Rt [cal]</b> — 0.24를 빼면 줄 [J], 곱하면 [cal]다.',
+          '휘트스톤 평형은 <b>마주 보는 저항의 곱</b>이 같을 때(PS = QR) — 옆 저항끼리 곱하지 않는다.'
+        ]}
+      ]
+    },
+    {
+      id: 's2-2', title: '정전계와 콘덴서 (쿨롱의 법칙 · 전계 · 정전용량 · 접속 · 정전에너지)', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>쿨롱의 법칙</b>: 두 점전하 사이의 힘 <span class="b">F = Q₁Q₂/(4πεr²) = k·Q₁Q₂/(ε_s r²)</span> [N]. <em>거리 제곱에 반비례, 유전율(비유전율)에 반비례</em>',
+          '진공 유전율 <b>ε₀ = 8.854×10⁻¹² F/m</b>, 정전계 상수 k = 1/(4πε₀) = <b>9×10⁹ N·m²/C²</b>. 비유전율 εs = ε/ε₀ (진공 1, 공기 ≈ 1).',
+          '<b>전계의 세기</b> E = F/Q [N/C = V/m]. 점전하의 전계 <span class="b">E = k·Q/(ε_s r²)</span>. 평행판의 균일 전계 <b>E = V/d</b> [V/m].',
+          '<b>전위</b> V = k·Q/(ε_s r) [V] (점전하). 전위차 V = E·d. 전기력선은 +전하에서 나와 −전하로 들어가고, 도체 표면에 수직·서로 교차하지 않는다.',
+          '<b>정전용량</b>: <span class="b">C = Q/V</span> [F]. 1 F = 10⁶ μF = 10¹² pF. 콘덴서는 전하를 저장하는 소자.',
+          '<b>평행판 콘덴서</b>: <span class="b">C = ε·A/d = ε₀·ε_s·A/d</span> [F]. 극판 면적 2배 → C 2배, 극판 간격 2배 → C 1/2, 비유전율 2배 → C 2배',
+          '<b>콘덴서 직렬</b>: 1/C = 1/C₁ + 1/C₂ + … (합성용량 감소, 전하 동일) → 전압은 <b>용량이 작은 쪽에 크게</b> 분배 <span class="b">V₁ = C₂/(C₁+C₂)·V</span>',
+          '<b>콘덴서 병렬</b>: C = C₁ + C₂ + … (합성용량 증가, 전압 동일, 전하 분배 Q₁ = C₁V)',
+          '<b>정전에너지</b>: <span class="b">W = ½CV² = ½QV = Q²/(2C)</span> [J]. 콘덴서에 유전체를 넣으면 C가 커지고 에너지도 커진다.',
+          '<b>유전체의 성질</b>: 분극(유전분극)으로 전하를 더 저장. 절연내력(유전체가 파괴되지 않고 견디는 전계의 세기)을 넘으면 절연파괴(방전).',
+          '<b>정전차폐</b>: 도체로 밀폐된 내부는 외부 전계의 영향을 받지 않는다(용기·차폐상자).',
+          '<b>정전기 방지</b>: 마찰·박리로 발생 → <em>접지·제전·가습</em>. 정전기 유도(대전체 가까이 도체를 두면 가까운 쪽에 반대 전하 유도).'
+        ]},
+        { t: 'fx', title: '정전계·콘덴서 공식', items: [
+          '<span class="eq">F = k·Q₁Q₂/(ε_s r²) [N]</span>, k = 9×10⁹, ε₀ = 8.854×10⁻¹² F/m',
+          '<span class="eq">C = εA/d</span> / <span class="eq">C = Q/V</span> / <span class="eq">W = ½CV² = Q²/(2C)</span>',
+          '직렬 <span class="eq">1/C = Σ(1/C)</span> (전압은 용량에 반비례) / 병렬 <span class="eq">C = ΣC</span>',
+          '평행판 전계 <span class="eq">E = V/d</span> [V/m]'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">직렬은 용량이 줄고(1/C 합), 병렬은 용량이 는다(C 합)</span> — 저항의 직·병렬과 반대로 생각.',
+          '직렬 콘덴서의 전압 분배는 <b>용량에 반비례</b>(용량 작은 콘덴서에 전압이 크게 걸림).',
+          '정전에너지는 <span class="mark">½CV²</span> — ½을 빼먹거나 CV²로 쓰는 보기가 단골.',
+          '쿨롱의 힘은 거리 제곱에 반비례, 유전율(비유전율)에 반비례 — 유전체를 넣으면 힘은 작아진다.'
+        ]}
+      ]
+    },
+    {
+      id: 's2-3', title: '자기회로 · 전자력 · 전자유도 · 인덕턴스 · 전자파', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>자기장의 세기</b> H [AT/m]: 직선 도체 <span class="b">H = I/(2πr)</span>, 원형 코일 중심 <b>H = NI/(2r)</b>, 무한 길이 솔레노이드 <b>H = NI/ℓ</b>',
+          '<b>자속밀도</b> B = μH [T = Wb/m²]. μ = μ₀·μs, 진공 투자율 <b>μ₀ = 4π×10⁻⁷ H/m</b>. 자속 Φ = B·A cosθ [Wb]',
+          '<b>자기회로의 옴 법칙</b>: <span class="b">Φ = NI / R_m</span>, 자기저항 <span class="b">R_m = ℓ/(μA)</span> [AT/Wb], 기자력 F = NI [AT]. <em>자기저항은 길이에 비례, 단면적·투자율에 반비례</em>',
+          '<b>앙페르의 오른나사 법칙</b>: 오른나사를 전류 방향으로 돌릴 때 나사가 진행하는 방향이 자기장 방향. 자기회로의 자기력선은 N극에서 나와 S극으로.',
+          '<b>전자력</b>: 자기장 속 전류 도체가 받는 힘 <span class="b">F = BIℓ sinθ</span> [N] — 방향은 <b>플레밍의 왼손 법칙</b>(전동기·전류계).',
+          '<b>평행 도체 사이의 힘</b>: <span class="b">F = 2×10⁻⁷ × I₁I₂/r [N/m]</span> — <em>전류 방향이 같으면 흡인, 반대면 반발</em>. (1 A의 정의 근거)',
+          '<b>전자유도(페러데이 법칙)</b>: <span class="b">e = −N·ΔΦ/Δt</span> [V]. 도체가 자기장을 끊을 때 <b>e = Bℓv sinθ</b> [V] (방향은 플레밍의 오른손 법칙 = 발전기)',
+          '<b>렌츠의 법칙</b>: 유도기전력은 자속의 변화를 <em>방해하는 방향</em>으로 발생 (자속 감소 → 늘리는 방향, 증가 → 줄이는 방향)',
+          '<b>자기인덕턴스</b>: <span class="b">L = NΦ/I</span> [H]. 코일에 저장되는 에너지 <b>W = ½LI²</b> [J], 유도기전력 <b>e = −L·ΔI/Δt</b>',
+          '<b>상호인덕턴스</b>: M = k√(L₁L₂) (k: 결합계수 0~1). 두 코일 직렬 접속: 도움(M 방향 일치) <b>L₁+L₂+2M</b>, 반대 <b>L₁+L₂−2M</b>',
+          '<b>히스테리시스손</b>: 교류에서 철심이 반복 자화되며 잃는 손실(자기이력곡선의 면적에 비례). <b>와류손</b>: 철심에 유도되는 맴돌이 전류에 의한 손실 → <em>얇은 규소강판을 절연해 적층</em>하면 줄어든다.',
+          '<b>전자파</b>: 전계와 자계가 직각으로 진동하며 전파. 파장 <b>λ = v/f</b> [m] (진공에서 v = c = <b>3×10⁸ m/s</b>), 주기 T = 1/f. 전자파는 횡파(전계·자계·진행방향 직교).',
+          '<b>전자력·전자유도의 구분</b>: “자기장 속 전류 → 힘(전동기)” = 왼손, “도체가 자기장을 끊음 → 기전력(발전기)” = 오른손'
+        ]},
+        { t: 'fx', title: '자기·전자유도 공식', items: [
+          '직선 <span class="eq">H = I/(2πr)</span> / 원형 중심 <span class="eq">H = NI/(2r)</span> / 솔레노이드 <span class="eq">H = NI/ℓ</span>',
+          '<span class="eq">B = μH</span>, <span class="eq">Φ = BA cosθ</span>, <span class="eq">R_m = ℓ/(μA)</span>, <span class="eq">Φ = NI/R_m</span>',
+          '<span class="eq">F = BIℓ sinθ</span> (왼손), <span class="eq">e = −NΔΦ/Δt = Bℓv sinθ</span> (오른손)',
+          '<span class="eq">L = NΦ/I</span>, <span class="eq">W = ½LI²</span>, <span class="eq">M = k√(L₁L₂)</span>, 직렬 <span class="eq">L₁+L₂±2M</span>',
+          '<span class="eq">λ = v/f</span>, c = 3×10⁸ m/s, μ₀ = 4π×10⁻⁷ H/m'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">B(자속밀도, T)와 H(자기장의 세기, AT/m)의 구분</span> — B = μH로 투자율이 곱해진 것이 자속밀도.',
+          '자기저항은 <b>길이에 비례, 단면적과 투자율에 반비례</b> — 단면적 2배면 자기저항 1/2.',
+          '히스테리시스손·와류손은 모두 <b>철손(무부하손)</b> — 주파수가 높아지면 커진다. 와류손은 규소강판 적층으로 줄인다.',
+          '평행 도체 사이 힘은 <b>같은 방향 전류 = 흡인, 반대 방향 = 반발</b> — “같으면 반발”로 바꿔 놓는 보기 주의.'
+        ]}
+      ]
+    },
+    {
+      id: 's2-4', title: '교류회로 ① 정현파 · 실효값 · RLC · 전력·역률 · 공진', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>교류의 기본</b>: 각주파수 <span class="b">ω = 2πf</span> [rad/s], 주기 <b>T = 1/f</b>, 순시값 v = Vm·sin(ωt + θ). 교류는 크기와 방향이 주기적으로 변한다.',
+          '<b>평균값</b>: 전파 정류한 정현파의 평균 <span class="b">V_av = 2Vm/π = 0.637 Vm</span> (반파는 Vm/π). <b>실효값</b>: <span class="b">V = Vm/√2 = 0.707 Vm</span> — 열작용(전력)을 기준으로 한 값.',
+          '<b>파형률</b> = 실효값 / 평균값 = <b>1.11</b> (정현파). <b>파고율(크레스트 팩터)</b> = 최대값 / 실효값 = <b>√2 ≈ 1.414</b> (정현파). <b>왜형률</b> = 고조파 실효값 / 기본파 실효값 (정현파 0)',
+          '<b>위상 관계</b>: 저항은 전압·전류 동상(위상차 0°). <em>코일(유도성)은 전류가 전압보다 90° 뒤지고</em>, <em>콘덴서(용량성)는 전류가 전압보다 90° 앞선다</em>.',
+          '<b>리액턴스</b>: <span class="b">XL = 2πfL = ωL</span> [Ω] (주파수에 비례), <span class="b">XC = 1/(2πfC) = 1/(ωC)</span> [Ω] (주파수에 반비례)',
+          '<b>RLC 직렬</b>: <span class="b">Z = √(R² + (XL − XC)²)</span> [Ω], 위상각 <b>θ = tan⁻¹((XL − XC)/R)</b>, 전류 I = V/Z. XL &gt; XC면 유도성(지상 역률), XC &gt; XL면 용량성(진상 역률)',
+          '<b>RLC 병렬</b>: 어드미턴스 Y = 1/R + j(1/XC − 1/XL), <b>1/Z = √((1/R)² + (1/XC − 1/XL)²)</b>',
+          '<b>전력</b>: 유효전력 <span class="b">P = VI cosθ</span> [W], 무효전력 <span class="b">Q = VI sinθ</span> [var], 피상전력 <span class="b">S = VI</span> [VA]. <b>S = √(P² + Q²)</b>',
+          '<b>역률</b>: <span class="b">cosθ = P/S = R/Z</span> [%]. 역률이 낮으면 같은 전력에 전류가 커져 손실·설비 용량이 커진다.',
+          '<b>역률 개선</b>: 부하와 <em>병렬</em>로 콘덴서 접속(진상 무효전력으로 지상 무효전력 상쇄). 필요한 콘덴서 용량 <span class="b">Qc = P(tanθ₁ − tanθ₂)</span> [var], <span class="b">C = Qc/(2πfV²)</span> [F]',
+          '<b>직렬 공진</b>: XL = XC일 때 → <span class="b">f = 1/(2π√(LC))</span>. <em>임피던스 최소(=R), 전류 최대, 역률 1(전압·전류 동상)</em>. 선택도 <b>Q = ωL/R = (1/R)√(L/C)</b>, 공진 시 L·C 양단 전압은 전원전압의 Q배(전압의 공진)',
+          '<b>병렬 공진</b>: XL = XC일 때(이상적) <span class="b">f = 1/(2π√(LC))</span>. <em>임피던스 최대, 전류 최소, 역률 1</em> — “전류의 공진(정전류 공진)”',
+          '<b>교류의 열작용</b>: H = 0.24 I²Rt [cal] — 여기의 I는 <b>실효값</b>.'
+        ]},
+        { t: 'fx', title: '교류회로 공식', items: [
+          '<span class="eq">ω = 2πf</span>, <span class="eq">T = 1/f</span>, <span class="eq">V = Vm/√2</span>, <span class="eq">V_av = 2Vm/π</span>, 파형률 1.11 · 파고율 1.414',
+          '<span class="eq">XL = 2πfL</span>, <span class="eq">XC = 1/(2πfC)</span>, <span class="eq">Z = √(R² + (XL−XC)²)</span>, <span class="eq">cosθ = R/Z</span>',
+          '<span class="eq">P = VI cosθ [W]</span>, <span class="eq">Q = VI sinθ [var]</span>, <span class="eq">S = VI = √(P²+Q²) [VA]</span>',
+          '직렬 공진 <span class="eq">f = 1/(2π√(LC))</span>, <span class="eq">Q = (1/R)√(L/C)</span>',
+          '역률 개선 <span class="eq">Qc = P(tanθ₁ − tanθ₂)</span>, <span class="eq">C = Qc/(2πfV²)</span>'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">평균값은 “전파 정류의 평균” 2Vm/π, 실효값은 Vm/√2</span> — 실효값에 √2를 곱하거나 평균값으로 착각하는 함정.',
+          '코일(유도성)은 <b>전류가 전압보다 90° 뒤지고</b>, 콘덴서는 <b>앞선다</b> — 반대로 쓴 보기 주의.',
+          '공진은 <b>직렬 = 전류 최대·Z 최소</b>, <b>병렬 = 전류 최소·Z 최대</b> — 둘 다 역률 1이다.',
+          '역률 개선 콘덴서는 반드시 <b>부하와 병렬</b> — “직렬로 접속”은 오답(전압 강하·부하 전압 저하).',
+          'XL은 주파수에 <b>비례</b>, XC는 <b>반비례</b> — f 2배면 XL 2배, XC 1/2.'
+        ]}
+      ]
+    },
+    {
+      id: 's2-5', title: '교류회로 ② 3상 교류 (Y·Δ 결선 · 3상 전력 · V결선 · 회전자계)', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>3상 교류의 장점</b>: 회전자계를 쉽게 만들어 유도전동기에 쓸 수 있음, 같은 전력 송전 시 전선량 감소, 전압·전류의 불평형이 작고 맥동이 적음.',
+          '<b>평형 3상</b>: 크기가 같고 위상이 120°씩 다른 3개 기전력 e₁ + e₂ + e₃ = 0',
+          '<b>Y(성형) 결선</b>: 중성점(N)이 있다. <span class="b">선간전압 Vℓ = √3 × 상전압 Vp</span> (선간전압이 상전압보다 <b>30° 앞선다</b>), <span class="b">선전류 Iℓ = 상전류 Ip</span>',
+          '<b>Δ(삼각) 결선</b>: 중성점이 없다. <span class="b">선간전압 Vℓ = 상전압 Vp</span>, <span class="b">선전류 Iℓ = √3 × 상전류 Ip</span> (선전류가 상전류보다 <b>30° 뒤진다</b>)',
+          '<b>3상 전력</b>: <span class="b">P = 3 Vp Ip cosθ = √3 Vℓ Iℓ cosθ</span> [W], <span class="b">Q = √3 Vℓ Iℓ sinθ</span> [var], <span class="b">S = √3 Vℓ Iℓ</span> [VA], 역률 cosθ = P/S',
+          '<b>Y결선과 Δ결선의 비교</b>: 같은 임피던스 부하를 Y로 바꾸면 소비전력은 Δ결선의 <b>1/3</b> (전류가 1/√3) → Y-Δ 기동 원리',
+          '<b>V결선(단상 변압기 2대로 3상 공급)</b>: 출력 <b>√3 V Iℓ</b> [VA]. Δ결선(3대) 출력 3VI 대비 <b>출력비 57.7%</b>, 2대 용량(2VI) 대비 <b>이용률 86.6%</b>. 변압기 1대 고장 시 비상 운전',
+          '<b>회전자계</b>: 3상 전류가 만드는 합성자속은 크기가 일정하고 일정한 속도로 회전. 회전 방향은 <em>상순</em>(a→b→c)에 따라 바뀐다 → 유도전동기의 원리. 동기속도 Ns = 120f/P',
+          '<b>3상 유효전력 측정(2전력계법)</b>: 단상 전력계 2개로 3상 3선식 전력 측정 <span class="b">P = P₁ + P₂</span> (평형 부하에서 역률은 P₁, P₂의 비로 계산)',
+          '<b>Δ-Y 결선의 위상</b>: 변압기 Δ-Y 결선은 1·2차 전압 사이에 30° 위상차가 생긴다.'
+        ]},
+        { t: 'fx', title: '3상 공식', items: [
+          'Y결선 <span class="eq">Vℓ = √3 Vp</span> (30° 앞섬), <span class="eq">Iℓ = Ip</span>',
+          'Δ결선 <span class="eq">Vℓ = Vp</span>, <span class="eq">Iℓ = √3 Ip</span> (30° 뒤짐)',
+          '<span class="eq">P = √3 Vℓ Iℓ cosθ</span>, <span class="eq">Q = √3 Vℓ Iℓ sinθ</span>, <span class="eq">S = √3 Vℓ Iℓ</span>',
+          'V결선 <span class="eq">출력 = √3 V I</span>, 이용률 86.6% · 출력비 57.7%',
+          'Y결선 소비전력 = Δ결선 소비전력의 <span class="eq">1/3</span>'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">Y결선: 선간전압 = √3 × 상전압 / Δ결선: 선전류 = √3 × 상전류</span> — Y와 Δ를 바꿔 놓는 보기 주의.',
+          '3상 전력식은 <b>선간전압·선전류</b>면 ×√3, <b>상전압·상전류</b>면 ×3을 곱한다.',
+          'V결선은 <b>출력비 57.7%(Δ 3대 대비) · 이용률 86.6%(2대 용량 대비)</b> — 두 숫자를 바꿔 출제.',
+          'V결선은 1상이 결선되지 않아도 3상 전동기를 계속 돌릴 수 있지만 출력은 감소한다.'
+        ]}
+      ]
+    },
+    {
+      id: 's2-6', title: '변압기 — 원리 · 권수비 · 손실과 효율 · 전압변동률 · 병렬운전', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>원리</b>: 1차 권선에 교류를 넣으면 철심에 교번 자속이 생기고, 전자유도로 2차 권선에 기전력이 유도된다. <em>주파수는 같다</em>(주파수 변환 없음).',
+          '<b>유기기전력</b>: <span class="b">E = 4.44 × f × N × Φm</span> [V] (Φm: 최대 자속 [Wb]). E₁/E₂ = N₁/N₂ = a (권수비)',
+          '<b>변압비(권수비)</b>: <span class="b">V₁/V₂ = E₁/E₂ = N₁/N₂ = I₂/I₁ = a</span> (이상 변압기). 임피던스 환산 <b>Z₁/Z₂ = a²</b>',
+          '<b>전력</b>: 1차 입력 P₁ = 2차 출력 P₂ + 손실 (P₁ &gt; P₂). <b>효율</b> <span class="b">η = P₂/P₁ × 100 = P₂/(P₂ + Pi + Pc) × 100</span> [%]',
+          '<b>철손(무부하손, Pi)</b>: 히스테리시스손 + 와류손. <em>부하와 무관하게 일정</em>하고 전압·주파수에 관련. <b>동손(부하손, Pc = I²R)</b>: <em>전류(부하)의 제곱에 비례</em>',
+          '<b>최대효율 조건</b>: <span class="b">철손 = 동손 (Pi = Pc)</span>. 이때 부하율 <b>α = √(Pi/Pc)</b>. <em>부하역률이 1일 때 효율 최대</em>',
+          '<b>무부하시험</b> → 철손(무부하손)·자화전류. <b>단락시험</b> → 동손·임피던스 전압(%Z)',
+          '<b>전압변동률</b>: <span class="b">ε ≈ p·cosθ + q·sinθ</span> [%] (p: %저항강하, q: %리액턴스강하). 부하 역률이 지상(뒤짐)이면 +, 진상(앞섬)이면 −가 되어 전압이 오른다',
+          '<b>%임피던스</b>: <span class="b">%Z = √(p² + q²)</span>. 단락전류 <b>I_s = I_n × 100/%Z</b> (용량이 클수록 %Z가 커서 단락전류는 정격의 몇 배로 제한)',
+          '<b>결선</b>: Y-Y, Δ-Δ, Y-Δ, Δ-Y, V-V, Scott(3상→2상), 3권선 변압기(1·2·3차), 단권변압기(1·2차 일부 공용 — 공급 용량 = 차전압×전류)',
+          '<b>병렬운전 조건</b>: ① 극성 일치 ② 권수비(변압비) 같을 것 ③ %임피던스 같을 것 ④ %저항강하와 %리액턴스강하의 비가 같을 것 ⑤ 용량비 3:1 이내 — 어긋나면 순환전류가 흐른다.',
+          '<b>변압기 보호·구성</b>: 절연유(절연·냉각·자기소화), 부싱(절연), 탭 전환(전압 조정), 건식·유입식, 내철형·외철형',
+          '<b>승압·강압</b>: 2차 권수 N₂가 1차 N₁보다 많으면 승압(N₂ &gt; N₁), 적으면 강압. 전력은 같고 전압이 오르면 전류는 내려간다.'
+        ]},
+        { t: 'fx', title: '변압기 공식', items: [
+          '<span class="eq">E = 4.44 f N Φm</span>, <span class="eq">E₁/E₂ = N₁/N₂ = I₂/I₁ = a</span>, <span class="eq">Z₁/Z₂ = a²</span>',
+          '<span class="eq">η = P₂/(P₂ + Pi + Pc) × 100</span>, 최대효율 <span class="eq">Pi = Pc</span>, 부하율 <span class="eq">α = √(Pi/Pc)</span>',
+          '<span class="eq">%Z = √(p²+q²)</span>, <span class="eq">I_s = I_n × 100/%Z</span>',
+          '전압변동률 <span class="eq">ε ≈ p cosθ + q sinθ</span>'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">철손은 부하와 무관하게 일정, 동손은 부하 전류의 제곱에 비례</span> — “동손이 무부하손”이라고 하면 오답.',
+          '최대효율은 <b>철손 = 동손</b>일 때 — “부하 100%에서 항상 최대”가 아니다.',
+          '무부하시험 = 철손, 단락시험 = 동손 + 임피던스 전압 — 두 시험의 목적을 바꿔 출제.',
+          '병렬운전 조건에 “용량(정격)이 같을 것”은 없다 — 극성·권수비·%Z·%R/%X 비·용량비 3:1 이내.',
+          '전압변동률은 진상 역률에서 <b>음(−)</b>이 될 수 있다(전압 상승).'
+        ]}
+      ]
+    }
+  ]
+});
+
+window.FE_DATA[1].sections.push(
+  {
+    id: 's2-7', title: '직류기 — 직류발전기 · 직류전동기 (유기기전력 · 토크 · 속도 · 종류별 특성)', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>직류기의 원리</b>: 자속 속 코일이 회전하면 전자유도로 기전력이 발생 — 정류자와 브러시가 교류를 직류로 <b>정류</b>. 구조: 계자(자극·계자권선), 전기자, 정류자, 브러시, 보극·보상권선',
+        '<b>유기기전력</b>: <span class="b">E = p·Z·Φ·N / (60a)</span> [V] = kΦN. p: 극수, Z: 전기자 도체 총수, a: 병렬회로 수, N: 회전수 [rpm], Φ: 극당 자속 [Wb], k = pZ/(60a)',
+        '<b>직류전동기</b>: 역기전력 E = V − Ia·Ra → <span class="b">N = (V − IaRa)/(kΦ)</span> [rpm]. 토크 <b>τ = kΦ·Ia</b> [N·m], 출력 P = ωτ = 2πN/60 × τ = E·Ia',
+        '<b>전동기 기동</b>: 정지 시 역기전력 0 → 전기자 전류 Ia = V/Ra로 대단히 큼 → <b>기동저항(기동기)</b>을 전기자에 직렬로 넣어 기동. (3점 기동기, 4점 기동기)',
+        '<b>직류발전기 종류</b>: 타여자발전기, 분권발전기(계자 병렬 — 정전압 특성), 직권발전기, 복권발전기(평복권·차동복권)',
+        '<b>분권발전기의 자기여자</b>: 잔류자기로 약한 전압 → 계자 전류 → 자속 증가 → 전압 상승. 조건 ① 잔류자기 ② 회전 방향 ③ 계자 극성 ④ 계자회로 저항이 임계저항보다 작을 것',
+        '<b>직류전동기 종류와 특성</b>: 분권전동기 = 정속도·속도변동 작음·기동토크 작음(공작기계·선반) / <b>직권전동기 = 기동토크 큼·부하 변동에 따른 속도 변화 큼, 무부하(부하 급감) 시 이상 과속 → 위험</b>(전차·크레인·엘리베이터) / 복권전동기 = 기동토크와 정속도성을 함께 / 차동복권 = 안정',
+        '<b>속도제어</b>: ① 저항제어(속도조절기 저항, 효율 나쁨) ② 계자제어(계자 전류를 줄여 속도↑, 약계자, 일정 출력) ③ 전압제어(전기자 전압 조절, 효율 좋음, 승강기·전차)',
+        '<b>손실</b>: 기계손(마찰·풍손), 철손(히스테리시스·와류손), 동손(전기자·계자), 표류부하손(잡손) — 전기자 반작용·브러시 접촉 등',
+        '<b>전기자 반작용</b>: 부하 전류에 의한 전기자 자속이 계자 자속을 왜곡 → 중성축 이동·불꽃 발생 → <em>보극(역방향 계자)·보상권선</em>으로 억제. 브러시는 중성축에 둔다.',
+        '<b>부호·법칙</b>: 발전기 = 플레밍의 오른손 법칙, 전동기 = 플레밍의 왼손 법칙. 자기포화(힘·자속의 증감이 비례하지 않음), 브러시·정류자 재질 = 흑연'
+      ]},
+      { t: 'fx', title: '직류기 공식', items: [
+        '<span class="eq">E = pZΦN/(60a) = kΦN</span>',
+        '전동기 <span class="eq">N = (V − IaRa)/(kΦ)</span>, <span class="eq">τ = kΦIa</span>',
+        '발전기 <span class="eq">E = V + IaRa</span> / 전동기 <span class="eq">E = V − IaRa</span>',
+        '출력 <span class="eq">P = ωτ = 2πN/60 × τ [W]</span>'
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">직권전동기는 무부하에서 이상 과속(위험)</span> — “무부하에서도 안전”이라고 하면 오답.',
+        '분권전동기 = <b>정속도·기동토크 작음</b>, 직권전동기 = <b>기동토크 큼·속도변동 큼</b> — 서로 바꿔 출제.',
+        '직류발전기 유기기전력 E는 회전수 N과 자속 Φ에 비례 (N 2배 → E 2배).',
+        '전동기 회전수는 계자 자속 Φ가 줄면 증가한다(계자제어). “계자를 세게 하면 속도가 오른다”는 오답.',
+        '발전기 = 오른손, 전동기 = 왼손 (플레밍).'
+      ]}
+    ]
+  },
+  {
+    id: 's2-8', title: '유도전동기 · 동기기 · 소형 교류전동기 (슬립 · 회전수 · 토크 · 기동법)', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>3상 유도전동기의 원리</b>: 고정자 3상 전류가 <b>회전자계</b>를 만들고, 회전자(농형·권선형)에 유도전류가 흘러 토크 발생. 회전자는 회전자계보다 느리게 회전(<b>슬립</b>이 있어야 토크 발생)',
+        '<b>동기속도</b>: <span class="b">Ns = 120f/P</span> [rpm] (P: 극수). 회전자 속도 <span class="b">N = (1 − s)·Ns</span>, 슬립 <span class="b">s = (Ns − N)/Ns</span>',
+        '<b>2차 주파수·기전력</b>: <span class="b">f₂ = s·f</span>, 회전자 기전력 E₂ = s·E₂₀ (정지 시 E₂₀), 2차 전류 I₂ = sE₂₀/√(R₂² + (sX₂₀)²)',
+        '<b>토크</b>: <span class="b">τ = k·s·E₂₀²·R₂ / (R₂² + (sX₂₀)²)</span>. 최대토크 조건 <b>R₂ = s·X₂₀</b>. 최대토크는 전압의 제곱에 비례하고 2차 저항과 무관',
+        '<b>비례추이</b>: 2차 저항 R₂를 바꾸면 같은 특성 곡선의 다른 슬립 위치에서 운전 → <em>권선형 유도전동기의 기동저항으로 기동토크를 크게</em>',
+        '<b>기동법</b>: 전전압 기동, <b>Y-Δ 기동(기동전류·기동토크 모두 1/3)</b>, 리액터 기동(1/3), 기동보상기법(1/3), 권선형 2차 저항 기동, 소프트 기동',
+        '<b>속도제어</b>: 극수 변경(단계적), 주파수 변경(V/f 일정 — 인버터), 2차 저항 제어(권선형), 전압 제어, 종속 접속',
+        '<b>단상 유도전동기</b>: 회전자계가 생기지 않아 기동토크 0 → 기동장치 필요. 분상기동형(기동권선+운전권선, 기동토크 작음), 콘덴서 기동형(기동토크 큼), 콘덴서 운전형, 반발기동형, 셰이딩코일형(소용량·냉장고)',
+        '<b>동기기</b>: <span class="b">Ns = 120f/P</span>, 주파수 <b>f = PN/120</b>. 동기발전기(회전 계자에 직류 전원, 원동기로 회전), 동기전동기(전자석 회전자)',
+        '<b>동기전동기의 특성</b>: 부하가 변해도 <b>속도가 일정</b>(동기속도). 계자 전류로 역률 조정 — <em>과여자 → 진상(앞상) 역률(콘덴서 역할 = 동기조상기)</em>, 부족여자 → 지상(뒤진) 역률',
+        '<b>동기전동기 기동·난조</b>: 자기기동 불가 → 유도전동기 또는 기동권선·기동전동기로 기동. 부하 급변 시 회전자가 앞뒤로 흔들리는 <b>난조</b> → <em>제동권선</em> 설치로 억제',
+        '<b>동기발전기 병렬운전 조건</b>: 기전력의 크기·위상·주파수가 같고, 상회전 방향과 내부 임피던스의 위상이 같을 것',
+        '<b>전력용 반도체 제어</b>: 사이리스터·인버터로 주파수·전압을 바꿔 유도전동기 속도를 제어(VVVF), 초퍼로 직류 전압 제어, 사이클로컨버터(주파수 직접 변환)'
+      ]},
+      { t: 'fx', title: '유도전동기·동기기 공식', items: [
+        '<span class="eq">Ns = 120f/P</span>, <span class="eq">s = (Ns − N)/Ns</span>, <span class="eq">N = (1−s)Ns</span>, <span class="eq">f₂ = s·f</span>',
+        '<span class="eq">τ = k·sE₂₀²R₂/(R₂²+(sX₂₀)²)</span>, 최대토크 조건 <span class="eq">R₂ = sX₂₀</span>',
+        'Y-Δ 기동 <span class="eq">기동전류·토크 = 전전압의 1/3</span>',
+        '<span class="eq">동기속도 Ns = 120f/P</span> — 극수 4, f 60Hz → 1,800 rpm'
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">슬립 0 = 동기속도(토크 없음), 슬립 1 = 정지</span> — “슬립이 0일 때 최대토크”는 오답.',
+        'Y-Δ 기동은 <b>기동전류 1/3·기동토크 1/3</b> — “전압 1/3·토크 1/√3”으로 바꿔 놓는 보기 주의.',
+        '동기전동기는 <b>과여자 = 진상(앞상) 역률</b> → 콘덴서처럼 무효전력을 공급(동기조상기).',
+        '동기전동기는 자기기동이 안 되고, 난조 방지는 <b>제동권선</b>.',
+        '유도전동기 회전자는 회전자계보다 <b>항상 느리다</b>(발전기로 전환하지 않는 한 N &lt; Ns).'
+      ]}
+    ]
+  },
+  {
+    id: 's2-9', title: '전자회로 ① 반도체 소자 · 정류회로 · 트랜지스터 · 사이리스터 · 광전소자', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>반도체</b>: 진성 반도체(Ge·Si)는 도전성이 약함. <b>N형</b> = 5가 원소(인·비소) — 다수 캐리어 <b>전자</b>, <b>P형</b> = 3가 원소(붕소·인듐) — 다수 캐리어 <b>정공</b>',
+        '<b>PN 접합 다이오드</b>: P → N 방향(순방향)에만 전류. 정류·검파·보호. <b>제너다이오드</b>는 역방향 항복전압이 일정해 정전압 회로에 사용',
+        '<b>정류회로</b>: 반파·전파(센터탭·브리지)·3상 정류. <b>평균 직류전압</b>: 단상 반파 Vm/π, 단상 전파 2Vm/π. <b>맥동률</b>: 반파 1.21, 전파 0.48. <b>정류효율</b>: 반파 40.6%, 전파 81.2%',
+        '<b>맥동주파수</b>: 단상 반파 f, 단상 전파 2f, 3상 반파 3f, 3상 전파 6f. 평활회로: 콘덴서 입력형(전압 평활)·초크 입력형(전류 평활)',
+        '<b>트랜지스터(TR)</b>: NPN·PNP, 단자 E(이미터)·B(베이스)·C(컬렉터). 동작 영역 — 활성(증폭), 포화·차단(스위치). 직류 전류증폭률 hFE',
+        '<b>접지 방식</b>: <em>이미터 접지</em>(전압·전류 증폭, 입력·출력 위상 반전), 베이스 접지(전류증폭 &lt; 1, 고주파), 컬렉터 접지(전압증폭 &lt; 1, 임피던스 변환·이미터 팔로어)',
+        '<b>FET</b>: 게이트 전압으로 전류를 제어하는 <b>전압제어 소자</b> — 입력 임피던스가 매우 크다(MOSFET·JFET). 전력용 스위치로도 사용',
+        '<b>사이리스터(SCR)</b>: 양극(A)·음극(K)·게이트(G) 3단자. 게이트 신호로 도통 시작 → <em>게이트를 끊어도 전류가 유지전류 이하가 될 때까지 도통 유지</em>. 직류 회로는 전원을 끊어야 소호, 교류 회로는 역전압 때 소호',
+        '<b>사이리스터 패밀리</b>: TRIAC(양방향 — 교류 위상제어), GTO(게이트 턴오프), LASCR(광트리거), SCS, <b>UJT(유니정션 — 릴렉세이션 발진회로)</b>',
+        '<b>전력용 반도체 응용</b>: 위상제어로 직류전동기 속도·전압 제어, 교류 전압 조정(조광·교류전동기 제어), 초퍼(직류 — 직류), 인버터(직류 → 교류)',
+        '<b>특수 소자</b>: <b>서미스터</b>(NTC: 온도↑ → 저항↓ — 온도 검출·보상), <b>바리스터</b>(전압↑ → 저항↓ — 서지 전압 보호), 포토커플러(발광소자 + 수광소자, 전기적 절연), CdS 셀(빛↑ → 저항↓), 태양전지, LED, 포토다이오드·포토트랜지스터',
+        '<b>증폭회로</b>: h 파라미터(hie·hre·hfe·hoe)로 특성 표시, 전압·전류·전력 이득. <b>A급</b>(위상 360° 도통, 충실도 좋음), <b>B급</b>(180° 도통, 효율 좋음, 푸시풀), <b>C급</b>(180° 미만, 효율 최고 — 고주파 증폭)',
+        '<b>발진회로</b>: 정귀환(양의 궤환)이 있어야 발진. <b>발진 조건(바크하우젠)</b>: 루프 이득 = 1, 위상 = 0°(360°). CR 발진기(저주파), LC 발진기(고주파), <b>수정 발진기</b>(주파수 안정 — 수정 진동자)',
+        '<b>연산증폭기(OP Amp)</b>: 가상접지 개념. 반전증폭기 Av = −Rf/R1, 비반전증폭기 Av = 1 + Rf/R1, 전압 팔로어(Av = 1), 가산기·미분기·적분기. CMRR(동상 제거비)이 클수록 좋음',
+        '<b>정전압 전원회로</b>: 제너다이오드 + TR, 3단자 레귤레이터, 스위칭 전원(효율 높음). 정전압·정전류 회로는 TR·다이오드 조합으로 구성'
+      ]},
+      { t: 'fx', title: '전자회로 핵심 숫자', items: [
+        '정류효율: 반파 <span class="eq">40.6%</span> / 전파 <span class="eq">81.2%</span>',
+        '맥동률: 반파 <span class="eq">1.21</span> / 전파 <span class="eq">0.48</span>',
+        '평균전압: 단상 반파 <span class="eq">Vm/π</span> / 단상 전파 <span class="eq">2Vm/π</span>',
+        '맥동주파수: 단상 반파 f, 전파 2f, 3상 반파 3f, 전파 6f',
+        '발진조건: <span class="eq">루프 이득 = 1, 위상 = 0°</span> (정귀환)'
+      ]},
+      { t: 'cmp', title: '자주 나오는 반도체 소자 한눈에 비교', head: ['소자', '단자·구조', '하는 일 / 특징'], rows: [
+        ['다이오드', 'PN 2단자', '정류·검파. 순방향만 도통'],
+        ['제너다이오드', 'PN 2단자', '역방향 항복전압을 이용한 <b>정전압</b> 회로'],
+        ['트랜지스터(TR)', 'E·B·C 3단자', '증폭·스위치. 이미터 접지는 위상 반전'],
+        ['FET', 'G·D·S', '<b>전압제어</b>, 입력 임피던스 매우 큼'],
+        ['SCR(사이리스터)', 'A·K·G', '한 방향 도통, 게이트로 트리거, 유지전류 이하에서 소호'],
+        ['TRIAC', '양방향', '교류 위상제어 (양방향 도통)'],
+        ['UJT', '이미터·제1·제2 베이스', '<b>릴렉세이션 발진회로</b>'],
+        ['서미스터(NTC)', '온도 소자', '온도↑ → <b>저항↓</b>'],
+        ['바리스터', '전압 소자', '전압↑ → <b>저항↓</b> (서지 보호)'],
+        ['포토커플러', '발광 + 수광', '전기적 <b>절연</b> 상태로 신호 전달']
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">SCR은 게이트 신호를 끊어도 바로 꺼지지 않는다</span> — 전류가 유지전류 이하가 되어야 소호(직류). 교류에서는 역전압 때 소호.',
+        '<b>서미스터(NTC) = 온도↑ 저항↓</b>, <b>바리스터 = 전압↑ 저항↓</b> — 둘 다 “저항 증가”로 바꿔 출제.',
+        'UJT는 <b>릴렉세이션 발진</b>, SCR은 정류·전력제어 — 소자의 용도를 바꿔 놓는다.',
+        '이미터 접지 = 전압·전류 증폭 + <b>위상 반전</b>, 컬렉터 접지 = 전압 증폭 &lt; 1, 베이스 접지 = 전류 증폭 &lt; 1.',
+        'FET는 <b>전압제어</b>, TR은 <b>전류제어</b>.'
+      ]}
+    ]
+  },
+  {
+    id: 's2-10', title: '논리회로 · 불대수 · 시퀀스 제어 (유접점·무접점)', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>기본 논리 게이트</b>: AND(논리곱, 직렬), OR(논리합, 병렬), NOT(부정). <b>NAND·NOR는 만능 게이트</b>(이것만으로 모든 논리 구성). XOR(배타적 논리합) = 입력이 다를 때 1, 같을 때 0',
+        '<b>불대수 기본 정리</b>: A + 0 = A, A · 1 = A, A + 1 = 1, A · 0 = 0, A + A = A, A · A = A, A + A′ = 1, A · A′ = 0, (A′)′ = A',
+        '<b>교환·결합·분배 법칙</b>: A + AB = A(흡수), <b>A + A′B = A + B</b>, A(A + B) = A',
+        '<b>드모르간의 정리</b>: <span class="b">(A + B)′ = A′ · B′</span>, <span class="b">(A · B)′ = A′ + B′</span> — +와 ·을 바꾸고 각 변수에 부정',
+        '<b>카르노맵</b>: 논리식을 간소화하는 도표(2ⁿ칸, 이웃한 1끼리 2·4·8개 묶기). 간소화 결과로 게이트 수를 줄인다',
+        '<b>논리 IC</b>: TTL(5V, 속도가 빠름), CMOS(소비전력 적음, 잡음 여유 큼)',
+        '<b>플립플롭</b>: RS(불가 상태 있음), JK(RS의 불가 상태 해소), D(입력 지연 — 래치), T(토글) — 1비트 기억소자. 조합회로(가산기·디코더·엔코더·MUX) / 순서회로(카운터·시프트 레지스터)',
+        '<b>유접점 시퀀스 접점</b>: <b>a접점</b> = 상시 열림(NO), 조작하면 닫힘 / <b>b접점</b> = 상시 닫힘(NC), 조작하면 열림 / c접점 = 전환(한 접점에 a·b)',
+        '<b>주요 계전기·기기 기호</b>: 전자계전기(CR), 전자접촉기(MC, 큰 전류), 열동계전기(THR — 과부하 보호, b접점), 타이머(한시동작 TON·한시복귀 TOF), 플로트 스위치(수위), 압력스위치, 리밋 스위치',
+        '<b>자기유지 회로</b>: MC의 a접점을 기동 버튼(a접점)에 <b>병렬</b>로 붙여 버튼을 놓아도 계속 동작 — 정지는 b접점(정지 우선) 직렬',
+        '<b>인터록(상호 잠금)</b>: 상대 기기의 b접점을 <b>직렬</b>로 넣어 동시 동작 금지(정역 운전: 전진 MC와 후진 MC의 b접점을 서로 직렬)',
+        '<b>안전 설계</b>: 비상정지 버튼은 b접점(배선 단선 시 정지), 정전 복구 후 자동 재기동 방지, 과부하 시 THR의 b접점으로 접촉기 차단',
+        '<b>무접점 시퀀스</b>: 다이오드·트랜지스터·SCR·포토커플러 등 논리소자로 구성 — 유접점보다 <b>속도가 빠르고 수명 길며 아크·소음 없음</b>, 가격이 비싸고 과전압·잡음에 약함',
+        '<b>시퀀스 제어</b>: 각 단계를 일정한 순서에 따라 진행하는 제어(피드백 제어와 구별). 논리식 표현 — 직렬 = AND, 병렬 = OR, b접점 = NOT. 타임차트(시간도표)로 동작 순서 표시'
+      ]},
+      { t: 'fx', title: '자주 쓰는 불대수·논리식', items: [
+        '<span class="eq">(A+B)′ = A′·B′</span>, <span class="eq">(A·B)′ = A′+B′</span> (드모르간)',
+        '<span class="eq">A + AB = A</span>, <span class="eq">A + A′B = A + B</span>',
+        '<span class="eq">A ⊕ B = A′B + AB′</span> (XOR: 입력 다르면 1)',
+        'NAND = <span class="eq">(A·B)′</span>, NOR = <span class="eq">(A+B)′</span> — 드모르간으로 AND ↔ OR·부정 변환'
+      ]},
+      { t: 'cmp', title: '접점·회로 구성 한눈에 비교', head: ['구분', '접점/연결', '의미'], rows: [
+        ['a접점(NO)', '상시 열림', '조작 시 닫힘 — 기동·자기유지에 사용'],
+        ['b접점(NC)', '상시 닫힘', '조작 시 열림 — 정지·인터록·과부하 보호'],
+        ['자기유지', 'a접점을 기동 버튼에 <b>병렬</b>', '손을 놓아도 계속 운전'],
+        ['인터록', '상대 b접점을 <b>직렬</b>', '동시 동작 금지(정역 운전)'],
+        ['AND 논리', '직렬 접속', '모두 닫혀야 전류 흐름'],
+        ['OR 논리', '병렬 접속', '하나라도 닫히면 전류 흐름'],
+        ['NOT 논리', 'b접점', '입력 반대 출력']
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">a접점 = 상시 열림(NO), b접점 = 상시 닫힘(NC)</span> — “a는 닫혀 있다”로 바꿔 출제.',
+        '자기유지는 <b>a접점 병렬</b>, 인터록은 <b>b접점 직렬</b> — 병·직렬을 바꿔 놓는다.',
+        'NAND·NOR는 <b>만능 게이트</b> — “AND와 OR만으로 모든 논리 구성”은 오답.',
+        '한시동작 타이머(TON)는 <b>순시복귀</b> — 전원을 넣으면 일정 시간 후 접점 동작.',
+        '무접점 시퀀스는 아크·소음이 없지만 <b>과전압에 약하고 가격이 비싸다</b>.'
+      ]}
+    ]
+  },
+  {
+    id: 's2-11', title: '자동제어 기초 · 라플라스 변환 · 전달함수 · 정상편차 · 안정도', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>자동제어</b>: 목표값(기준입력)과 제어량(출력)을 비교해 편차(오차)를 줄이도록 제어. <b>개루프 제어</b>(피드백 없음), <b>폐루프 제어</b>(궤환에 의함)',
+        '<b>제어계의 구성</b>: 기준입력 → 비교부(오차 검출) → 제어장치 → 조작부 → 제어대상(플랜트) → 출력(제어량). 검출부(센서)가 출력을 되돌려 보내고 외란은 제어계를 방해',
+        '<b>전달함수</b>: <span class="b">G(s) = C(s)/R(s)</span> — <em>모든 초기조건을 0으로 한 선형 시불변 시스템</em>에서 출력 라플라스 변환 / 입력 라플라스 변환',
+        '<b>블록선도</b>: 직렬 연결 <b>G₁·G₂</b>, 병렬 연결 <b>G₁ + G₂</b>, 궤환(폐루프) <span class="b">G/(1 ± GH)</span> — <em>부궤환은 −, 정궤환은 +</em>',
+        '<b>라플라스 변환 쌍</b>: L[1] = 1/s, L[t] = 1/s², L[e^{−at}] = 1/(s+a), L[sin ωt] = ω/(s²+ω²), L[cos ωt] = s/(s²+ω²), L[δ(t)] = 1',
+        '<b>라플라스 연산</b>: 미분 L[f′(t)] = sF(s) − f(0), 적분 L[∫f dt] = F(s)/s, 시간 이동 L[f(t−a)u(t−a)] = e^{−as}F(s)',
+        '<b>최종값 정리</b>: lim(t→∞) f(t) = lim(s→0) s·F(s). <b>초기값 정리</b>: lim(t→0) f(t) = lim(s→∞) s·F(s)',
+        '<b>1차 시스템</b>: G(s) = K/(1 + Ts) (T: 시정수 [s]). 단위계단 입력 응답 <b>c(t) = K(1 − e^{−t/T})</b> — 63.2% 도달 시간 T, 95% 3T, 98% 4T. 1차계는 스텝 입력에서 <b>정상편차 0</b>',
+        '<b>2차 시스템</b>: G(s) = ωn²/(s² + 2ζωn·s + ωn²) (ωn: 고유각주파수, ζ: 감쇠비). ζ &lt; 1 부족감쇠(진동), ζ = 1 임계감쇠, ζ &gt; 1 과감쇠',
+        '<b>2차계의 지표</b>: 최대 오버슈트 <b>Mp = e^{−πζ/√(1−ζ²)}</b>, 정착시간(2%) ≈ <b>4/(ζωn)</b>, 감쇠 고유각주파수 <b>ωd = ωn√(1−ζ²)</b>',
+        '<b>정상편차</b>: 0형 시스템 — 스텝 입력에서 <b>1/(1 + Kp)</b>(편차 있음), 램프 입력 ∞ / 1형 — 스텝 0, 램프 1/Kv / 2형 — 스텝·램프 0, 포물선 1/Ka',
+        '<b>제어 동작</b>: 비례(P) — 편차에 비례, 정상편차(오프셋) 남음 / 적분(I) — 편차 적분, <b>정상편차 제거</b>(느림) / 미분(D) — 편차의 변화율, <b>응답 개선·오버슈트 억제</b>(잡음에 약함) / PI·PID(비례+적분+미분)',
+        '<b>온-오프 제어(2위치 제어)</b>: 구조가 간단, 목표값 부근에서 헌팅(사이클링) 발생',
+        '<b>안정도</b>: 특성방정식의 모든 근이 좌반평면(실수부 음)이면 안정. 판별 — 루스(Routh) 표(시간영역), 나이퀴스트·보드 선도(주파수영역), 근궤적법. 이득여유·위상여유가 클수록 안정'
+      ]},
+      { t: 'fx', title: '제어·라플라스 공식', items: [
+        '폐루프 <span class="eq">G/(1 + GH)</span> (부궤환), 직렬 <span class="eq">G₁G₂</span>, 병렬 <span class="eq">G₁ + G₂</span>',
+        '<span class="eq">L[1] = 1/s</span>, <span class="eq">L[e^{−at}] = 1/(s+a)</span>, <span class="eq">L[sin ωt] = ω/(s²+ω²)</span>, <span class="eq">L[cos ωt] = s/(s²+ω²)</span>',
+        '최종값 <span class="eq">lim s→0 sF(s)</span> / 초기값 <span class="eq">lim s→∞ sF(s)</span>',
+        '1차 계단응답 <span class="eq">K(1 − e^{−t/T})</span>',
+        '2차 <span class="eq">Mp = e^{−πζ/√(1−ζ²)}</span>, 정착시간 <span class="eq">≈ 4/(ζωn)</span>, <span class="eq">ωd = ωn√(1−ζ²)</span>',
+        '0형 스텝 정상편차 <span class="eq">1/(1+Kp)</span>'
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">전달함수는 “초기조건 0”에서 정의</span> — 초기값이 있으면 sF(s) − f(0) 항이 남는다.',
+        '0형 시스템에 스텝 입력 → 정상편차 <b>1/(1+Kp)</b> (0이 아님). 적분요소(1형 이상)가 있어야 0.',
+        'ζ &lt; 1일 때만 오버슈트·진동. ζ가 클수록 응답은 느려진다.',
+        '미분(D)은 오버슈트·응답시간 개선, 적분(I)은 정상편차 제거 — 역할을 바꿔 출제.',
+        '정궤환은 +, 부궤환은 − (폐루프 분모 1 ± GH).'
+      ]}
+    ]
+  },
+  {
+    id: 's2-12', title: '전기계측 — 전류계·전압계 접속 · 배율기·분류기 · 브리지 · 절연저항계 · 전압강하', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>전류계</b>: 회로에 <b>직렬</b>로 접속, 내부저항이 <b>작을수록</b> 좋다(전압강하 최소). <b>전압계</b>: 부하에 <b>병렬</b>, 내부저항이 <b>클수록</b> 좋다.',
+        '<b>배율기</b>: 전압계에 <b>직렬</b>로 넣어 측정 범위 확대. <span class="b">R_m = (m − 1)·r_v</span> (m: 배율 = 측정전압/전압계 정격전압, r_v: 전압계 내부저항)',
+        '<b>분류기</b>: 전류계에 <b>병렬</b>로 넣어 측정 범위 확대. <span class="b">R_s = r_a/(m − 1)</span> (m: 배율 = 측정전류/전류계 정격전류, r_a: 전류계 내부저항)',
+        '<b>계기의 오차·등급</b>: 계급(0.5급 = 최대오차 ±0.5%) — 숫자가 작을수록 정밀. 마찰·온도·외부자계가 오차 원인',
+        '<b>전력계</b>: 전류코일(회로와 직렬) + 전압코일(회로와 병렬). <b>2전력계법</b> = 단상 전력계 2개로 3상 3선식 전력 측정 <b>P = P₁ + P₂</b>',
+        '<b>그 밖의 계기</b>: 역률계, 무효전력계, 주파수계, 위상계, 직류 전위차계(표준전지와 비교한 정밀 전압 측정), 오실로스코프(파형·주파수·위상)',
+        '<b>절연저항계(메거)</b>: 500V·1,000V·2,500V 직류 전압을 걸어 절연저항 측정. <em>전원을 끊고</em> 측정, NFTC 기준 감지기회로·부속회로는 DC 250V 절연저항계로 <b>0.1 MΩ 이상</b>(1경계구역마다)',
+        '<b>접지저항계</b>: 3전극법(보조 접지극 2개), 전위차법. <b>콜라우슈 브리지</b>도 접지저항 측정',
+        '<b>브리지</b>: 휘트스톤(중저항), <b>켈빈</b>(1Ω 이하 저저항 — 4단자), <b>셰링</b>(콘덴서 정전용량·유전체손), 콜라우슈(접지저항)',
+        '<b>고장계산(대칭좌표법)</b>: 3상 불평형 고장을 정상분·역상분·영상분으로 나눠 계산. 1선 지락전류 <span class="b">I = 3E/(Z₀ + Z₁ + Z₂)</span>, 3상 단락전류 I = E/Z₁',
+        '<b>전압강하</b> (전선 1가닥 길이 L [m], 단면적 A [㎟], 전류 I [A]): <span class="b">단상 2선식 e = 35.6·L·I/(1,000·A)</span> [V] / <b>3상 3선식 30.8</b> / <b>3상 4선식·단상 3선식 17.8</b>',
+        '<b>전선 단면적</b>: 전압강하로 굵기 결정 <span class="b">A = 35.6·L·I/(1,000·e)</span> [㎟] (단상 2선식). 허용전류·기계적 강도도 함께 검토',
+        '<b>절연내력 시험</b>: 정격전압을 넘는 상용주파 교류전압을 가해 절연 파괴 여부를 시험. 절연저항 측정은 메거, 내전압 시험은 절연내력 시험'
+      ]},
+      { t: 'fx', title: '계측·전압강하 공식', items: [
+        '배율기 <span class="eq">R_m = (m−1)·r_v</span> (전압계에 직렬)',
+        '분류기 <span class="eq">R_s = r_a/(m−1)</span> (전류계에 병렬)',
+        '3상 3선식 전력 <span class="eq">P = P₁ + P₂</span> (2전력계법)',
+        '1선 지락 <span class="eq">I = 3E/(Z₀+Z₁+Z₂)</span>, 3상 단락 <span class="eq">I = E/Z₁</span>',
+        '전압강하 <span class="eq">e = 35.6·L·I/(1,000·A)</span> (단상 2선식), 3상 3선식 30.8, 3상 4선식 17.8'
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">전류계는 직렬·내부저항 작게 / 전압계는 병렬·내부저항 크게</span> — 반대로 설명한 보기 주의.',
+        '배율기 = 전압계에 <b>직렬</b>, 분류기 = 전류계에 <b>병렬</b> — 공식도 (m−1)과 /(m−1)로 다르다.',
+        '2전력계법은 <b>3상 3선식</b> 전력 측정 (P = P₁ + P₂).',
+        '절연저항은 <b>전원을 차단한 뒤</b> 메거로 측정, 감지기회로는 DC 250V·0.1MΩ 이상.',
+        '전압강하 공식에서 L은 <b>전선 한 가닥의 길이</b> [m] — 왕복 길이와 헷갈리지 말 것.'
+      ]}
+    ]
+  },
+  {
+    id: 's2-13', title: '2과목 기출 함정 총정리 (시험 직전 5분)', star: 3,
+    blocks: [
+      { t: 'cmp', title: '2과목 공식 미니 치트시트', head: ['주제', '공식'], rows: [
+        ['옴·전력·열량', 'V = IR, P = VI = I²R = V²/R, H = 0.24I²Rt [cal]'],
+        ['저항', 'R = ρL/A, R_t = R₀(1+αt)'],
+        ['콘덴서', 'C = εA/d, W = ½CV², 직렬 1/C = Σ1/C, 병렬 C = ΣC'],
+        ['자기회로', 'H = NI/ℓ, B = μH, R_m = ℓ/(μA), Φ = NI/R_m'],
+        ['전자력·유도', 'F = BIℓ, e = −NΔΦ/Δt, L = NΦ/I, W = ½LI²'],
+        ['교류', 'V = Vm/√2, V_av = 2Vm/π, XL = 2πfL, XC = 1/2πfC, Z = √(R²+(XL−XC)²)'],
+        ['전력·역률', 'P = VIcosθ, Q = VIsinθ, S = VI, cosθ = R/Z'],
+        ['공진', 'f = 1/(2π√(LC)), Q = (1/R)√(L/C)'],
+        ['3상', 'Y: Vℓ = √3Vp, Δ: Iℓ = √3Ip, P = √3VℓIℓcosθ'],
+        ['변압기', 'E = 4.44fNΦm, η = P₂/(P₂+Pi+Pc), 최대효율 Pi = Pc, %Z = √(p²+q²)'],
+        ['직류기', 'E = pZΦN/(60a), N = (V−IaRa)/(kΦ), τ = kΦIa'],
+        ['유도전동기', 'Ns = 120f/P, s = (Ns−N)/Ns, f₂ = sf'],
+        ['제어', '폐루프 G/(1+GH), 1차 1−e^(−t/T), Mp = e^(−πζ/√(1−ζ²)), 정착 4/(ζωn)'],
+        ['계측', '배율기 (m−1)r_v, 분류기 r_a/(m−1), e = 35.6LI/(1,000A)']
+      ]},
+      { t: 'cmp', title: '숫자·법칙 암기 카드', head: ['항목', '값'], rows: [
+        ['정현파 파형률 / 파고율', '1.11 / 1.414'],
+        ['정류효율 반파 / 전파', '40.6% / 81.2%'],
+        ['맥동률 반파 / 전파', '1.21 / 0.48'],
+        ['Y-Δ 기동 전류·토크', '전전압의 1/3'],
+        ['V결선 이용률 / 출력비', '86.6% / 57.7%'],
+        ['최대전력 전달 조건', '부하저항 = 내부저항 (효율 50%)'],
+        ['전자파 속도', '3×10⁸ m/s'],
+        ['진공 유전율 ε₀ / 투자율 μ₀', '8.854×10⁻¹² F/m / 4π×10⁻⁷ H/m'],
+        ['1 F / 1 kWh', '10⁶ μF = 10¹² pF / 3.6×10⁶ J = 860 kcal'],
+        ['1 F(패러데이)', '96,500 C']
+      ]},
+      { t: 'trap', title: '⚠️ 2과목 함정 Best 12', items: [
+        '저항 2배 문제: <b>전압 일정</b>이면 전류 1/2, 전력 1/2.',
+        '콘덴서 직렬 = 용량 감소(1/C 합), 전압은 용량에 <b>반비례</b>.',
+        '자기저항은 길이에 비례·단면적·투자율에 반비례. B = μH.',
+        '평행 도체: 같은 방향 전류 = <b>흡인</b>, 반대 = 반발.',
+        'XL은 주파수에 비례, XC는 반비례. 공진은 직렬=전류 최대, 병렬=전류 최소.',
+        '역률 개선 콘덴서는 <b>병렬</b>, C = Qc/(2πfV²).',
+        '변압기: 철손 일정·동손 전류² 비례, 최대효율 철손=동손, 무부하시험=철손, 단락시험=동손.',
+        '직권전동기 무부하 = 과속 위험. 분권 = 정속도.',
+        '유도전동기 슬립 0 = 동기속도(토크 0), Y-Δ 기동 1/3.',
+        'SCR은 게이트를 끊어도 도통 유지(유지전류 이하에서 소호). 서미스터 NTC·바리스터는 저항 감소.',
+        '드모르간 (A+B)′ = A′B′, a접점=NO·b접점=NC, 자기유지=a접점 병렬·인터록=b접점 직렬.',
+        '전달함수는 초기조건 0. 0형 스텝 정상편차 1/(1+Kp). 배율기·분류기 공식 구분.'
+      ]}
+    ]
+  }
+);
+
+window.FE_DATA.push({
+  id: 's3', num: '3과목', name: '소방관계법규',
+  desc: '법령 이름·주체(누가)·기간(며칠)·숫자(면적·층수·배수)·벌칙을 묶어 암기. <b>2024.1.1 분법</b> 이후 「소방시설법」·「화재예방법」 체계와 <b>2025.12.1 자체점검 개정</b>을 반영했습니다.',
+  note: '2026 현행 법령 기준',
+  sections: [
+    {
+      id: 's3-1', title: '소방 법령 체계와 2024.1.1 분법 (시험 기초)', star: 2,
+      blocks: [
+        { t: 'ul', items: [
+          '현행 소방 5법: <span class="b">소방기본법</span> · <span class="b">화재의 예방 및 안전관리에 관한 법률(화재예방법)</span> · <span class="b">소방시설 설치 및 관리에 관한 법률(소방시설법)</span> · <span class="b">소방시설공사업법</span> · <span class="b">위험물안전관리법</span>',
+          '<b>2024.1.1 분법</b>: 구 「소방시설 설치·유지 및 안전관리에 관한 법률」 → <b>소방시설법</b>(설치·관리·자체점검·소방시설관리업) + <b>화재예방법</b>(소방안전관리자·소방계획서·교육훈련·화재위험평가)으로 분리',
+          '소방청은 <b>행정안전부 소속</b> 외청. 지방 소방기관: <b>소방본부장(시·도)</b> · <b>소방서장(시·군·구)</b>',
+          '시험: 필기 <b>4과목</b>(소방원론 / 소방전기일반 / 소방관계법규 / 소방전기시설의 구조 및 원리), 과목당 <b>20문항·30분</b>, 과목당 <b>40점 이상</b>·평균 <b>60점 이상</b>(100점 만점)',
+          '출제기준: <b>2026.1.1 ~ 2027.12.31</b> Q-Net 출제기준 적용 (2025.06.25 게시)',
+          '소방시설법상 <b>“소방시설”</b>은 소화설비·경보설비·피난구조설비·소화용수설비·<b>소화활동설비</b> 5대 분류(시행령 별표1)'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">2024.1.1 이후에는 “소방시설 설치·유지 및 안전관리에 관한 법률”이라는 법이 없다</span> — 소방시설법 + 화재예방법으로 구분.',
+          '소방안전관리자·소방계획서·소방훈련은 <b>화재예방법</b>, 자체점검·소방시설관리업은 <b>소방시설법</b> 소관.'
+        ]}
+      ]
+    },
+    {
+      id: 's3-2', title: '소방기본법 ① 목적 · 정의(소방대상물 · 관계인 · 관계지역)', star: 2,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>목적(제1조)</b>: 화재의 예방·경계·진압, 화재·재난·재해·위급한 상황에서의 구조·구급 활동을 통해 국민의 생명·신체 및 재산을 보호 → 공공의 안녕·질서 유지와 복리증진',
+          '<b>소방대상물(제2조1호)</b>: 건축물, 차량, <b>선박(항구에 매어둔 선박만)</b>, 선박 건조 구조물, 산림, 그 밖의 인공 구조물 또는 물건',
+          '<b>관계지역(2호)</b>: 소방대상물이 있는 장소 및 그 이웃 지역으로서 화재의 예방·경계·진압, 구조·구급 등에 필요한 지역',
+          '<b>관계인(3호)</b>: 소방대상물의 <b>소유자 · 관리자 · 점유자</b>',
+          '<b>소방본부장(4호)</b>: 특별시·광역시·특별자치시·도·특별자치도에서 화재 예방·경계·진압·조사 및 구조·구급 업무를 담당하는 부서의 장',
+          '<b>소방대(5호)</b>: 화재 진압과 구조·구급 활동을 하기 위해 소방공무원 등으로 구성된 조직체 / <b>소방대장(6호)</b>: 현장에서 소방대를 지휘하는 사람(소방본부장·소방서장 등)',
+          '<b>소방활동</b>: 화재의 예방·경계·진압, 구조·구급, 생활안전활동 등 소방대가 하는 활동',
+          '<b>관계인의 소방활동 등(제20조)</b>: 화재·재난 발생 시 ① 소방대가 현장에 도착할 때까지 <b>경보·대피 유도 등 사람 구출 조치 또는 초기 소화·확산 방지 조치</b>, ② 소방본부·소방서·관계 행정기관에 <b>지체 없이 알려야</b> 한다.',
+          '<b>화재 등의 통지(제19조)</b>: 화재 현장을 발견한 사람은 지체 없이 소방본부·소방서·관계 행정기관에 알려야 함.'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">관계인 = 소유자 + 관리자 + 점유자</span> — “소유자만”이라고 하면 오답.',
+          '소방대상물의 <b>선박은 “항구에 매어둔 선박”만</b> 포함된다(항해 중 선박 제외).',
+          '관계인의 조치는 <b>소방대가 도착할 때까지</b> 수행하는 것(소방대 도착 후는 소방대 활동).'
+        ]}
+      ]
+    },
+    {
+      id: 's3-3', title: '소방기본법 ② 화재경계지구 · 소방활동 · 벌칙', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>화재경계지구 지정권자</b>: <span class="b">시·도지사</span> (화재 발생 우려가 높거나 피해가 클 것으로 예상되는 지역을 지정)',
+          '<b>화재경계지구 8개 지역</b>: ① 시장지역 ② 공장·창고가 밀집한 지역 ③ 목조건물이 밀집한 지역 ④ 위험물의 저장·처리 시설이 밀집한 지역 ⑤ 석유화학제품을 생산하는 공장이 있는 지역 ⑥ 산업단지 ⑦ <b>소방시설·소방용수시설·소방출동로가 없는 지역</b> ⑧ 그 밖에 이에 준하는 지역으로 소방본부장·소방서장이 지정할 필요가 있다고 인정하는 지역',
+          '시·도지사가 지정하지 않으면 <b>소방청장</b>이 시·도지사에게 지정을 요청할 수 있다.',
+          '<b>화재경계지구 안 조치</b>: 소방본부장·소방서장은 소방검사를 실시하고, 필요하면 소방용수시설·소화기구 등 설비 설치 명령, 관계인에게 소방 훈련·교육 실시 가능',
+          '<b>화재에 관한 위험경보(제14조)</b>: 소방본부장·소방서장은 이상기상 예보·특보 시 화재 경보를 발령할 수 있다.',
+          '<b>소방특별조사</b>: 소방본부장·소방서장이 관계인·소방안전관리자 등에게 출입·조사, 자료 제출 요구, 시정명령 등',
+          '<b>화재조사</b>: 소방본부장·소방서장이 화재 원인·피해 정도를 조사(화재조사관)',
+          '<b>소방용수시설</b>: 소화전, 급수탑, 저수조, 비상소화장치 등 화재 진압에 필요한 물을 공급하는 시설'
+        ]},
+        { t: 'cmp', title: '소방기본법 주요 벌칙 (숫자 암기)', head: ['위반 행위', '제재'], rows: [
+          ['출동한 소방대의 화재진압·구조·구급 활동 방해(위력·폭행·협박·장비 파손), 소방자동차 출동 방해, 사람 구출·소화 방해, 소방용수시설 효용 해침', '<b>5년 이하 징역 또는 5천만원 이하 벌금</b> (제50조)'],
+          ['소방특별조사 등 처분 방해·불응(제25조1항)', '3년 이하 징역 또는 3천만원 이하 벌금 (제51조)'],
+          ['제25조2·3항 처분 방해·불응', '300만원 이하 벌금 (제52조)'],
+          ['관계인의 소방활동 조치(제20조1항) 위반, 피난명령(제26조) 위반, 소방대 생활안전활동 방해', '<b>100만원 이하 벌금</b> (제54조)']
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">화재경계지구 지정권자는 시·도지사</span> — 소방본부장·소방서장이라고 하면 오답(이들은 검사·명령·교육을 한다).',
+          '화재경계지구 8개 지역 중 <b>“소방시설·소방용수시설·소방출동로가 없는 지역”</b>과 <b>“산업단지”</b>가 들어간다.',
+          '벌칙 대소: <b>소방활동 방해(5년/5천만원) &gt; 처분 방해(3년/3천만원) &gt; 300만원 &gt; 관계인 조치 위반(100만원)</b>.'
+        ]}
+      ]
+    },
+    {
+      id: 's3-4', title: '소방시설법 ① 소방시설 5대 분류 (시행령 별표1)', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>소방시설</b> = 소화설비 · 경보설비 · <b>피난구조설비</b> · 소화용수설비 · 소화활동설비 (5분류)',
+          '<b>소방시설등</b> = 소방시설 + <b>비상구</b> + 그 밖에 소방 관련 시설로서 대통령령으로 정하는 것',
+          '<b>특정소방대상물</b> = 건축물 등의 규모·용도 및 수용인원 등을 고려해 소방시설을 설치해야 하는 소방대상물(시행령 별표2에서 규정)',
+          '<b>소방용품</b> = 소방시설등을 구성하거나 소방용으로 사용되는 제품·기기(대통령령으로 정하는 것)',
+          '<b>소방시설 설치·관리 의무(제12조)</b>: 특정소방대상물의 관계인은 소방시설을 <b>화재안전기준</b>에 따라 설치·관리해야 한다.',
+          '<b>방염(제20조)</b>: 방염대상물품을 방염성능기준 이상으로 설치해야 하며, 방염성능검사에 합격한 물품만 사용.',
+          '<b>소방시설관리업(제29조)</b>: 자체점검·소방시설 유지관리를 업으로 하려면 <b>시·도지사에게 등록</b>.'
+        ]},
+        { t: 'cmp', title: '소방시설 5대 분류 총정리 (시행령 별표1)', head: ['분류', '세부 소방시설'], rows: [
+          ['<b>소화설비</b>', '① 소화기구(소화기, 간이소화용구-에어로졸식·투척용 등, 자동확산소화기) ② 자동소화장치(주거용·상업용 주방자동소화장치, 캐비닛형·가스자동·분말자동·고체에어로졸자동소화장치) ③ 옥내소화전설비(호스릴 포함) ④ 스프링클러설비등(스프링클러설비, 간이스프링클러설비, 화재조기진압용 스프링클러설비) ⑤ 물분무등소화설비(물분무·미분무·포·이산화탄소·할론·할로겐화합물 및 불활성기체·분말·강화액) ⑥ 옥외소화전설비'],
+          ['<b>경보설비</b>', '단독경보형 감지기, 비상경보설비(비상벨설비·자동식사이렌설비), 시각경보기, 자동화재탐지설비, 비상방송설비, 자동화재속보설비, 통합감시시설, 누전경보기, 가스누설경보기'],
+          ['<b>피난구조설비</b>', '가. 피난기구(피난사다리·구조대·완강기·미끄럼대·피난교·피난용트랩·간이완강기·공기안전매트·다수인피난장비·승강식피난기) 나. 인명구조기구(방열복·방화복(안전헬멧·보호장갑·안전화 포함), 공기호흡기, 인공소생기) 다. 유도등(피난유도선·피난구유도등·통로유도등·객석유도등·유도표지) 라. 비상조명등 및 휴대용비상조명등'],
+          ['<b>소화용수설비</b>', '상수도소화용수설비, 소화수조·저수조, 그 밖의 소화용수설비'],
+          ['<b>소화활동설비</b>', '① 제연설비 ② 연결송수관설비 ③ 연결살수설비 ④ 비상콘센트설비 ⑤ 무선통신보조설비 ⑥ 연소방지설비']
+        ], note: '소화활동설비 6종(제·연송·연살·비콘·무선·연소방지)은 4과목과 함께 자주 출제됩니다.'},
+        { t: 'trap', items: [
+          '비상방송설비·자동화재탐지설비·누전경보기·가스누설경보기 = <b>경보설비</b> (소화설비 아님).',
+          '간이소화용구는 <b>에어로졸식·투척용 소화용구, 소화약제 외의 것</b> — “자동확산소화기”는 소화기구의 별도 항목.',
+          '피난유도선·유도표지·비상조명등은 모두 <b>피난구조설비</b>.'
+        ]}
+      ]
+    },
+    {
+      id: 's3-5', title: '소방시설법 ② 성능위주설계 · 내진설계 · 건축허가 동의', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>성능위주설계 대상</b>(시행령 제9조, <em>신축만 해당</em>): ① 연면적 <span class="b">20만㎡ 이상</span>(아파트 제외) ② <span class="b">50층 이상(지하 제외) 또는 높이 200m 이상</span> 아파트 ③ <span class="b">30층 이상(지하 포함) 또는 높이 120m 이상</span> 특정소방대상물(아파트 제외) ④ 연면적 <span class="b">3만㎡ 이상</span> 철도·도시철도 시설, 공항시설 ⑤ 창고시설 중 연면적 <span class="b">10만㎡ 이상</span> 또는 지하층 2개 층 이상·지하층 바닥면적 합계 3만㎡ 이상 ⑥ 영화상영관 <span class="b">10개 이상</span> ⑦ 지하연계 복합건축물 ⑧ <span class="b">수저터널 또는 길이 5,000m 이상</span> 터널',
+          '<b>성능위주설계</b>는 소방시설을 화재안전기준의 형식보다 <b>성능(화재 시뮬레이션·피난 시뮬레이션 등)</b> 중심으로 설계하는 제도. 성능위주설계평가단의 평가를 거친다.',
+          '<b>내진설계 대상 소방시설</b>(시행령 제8조): <span class="b">옥내소화전설비, 스프링클러설비, 물분무등소화설비</span> — 「지진·화산재해대책법 시행령」 제10조제1항 각 호 시설(건축물)에 설치하는 경우',
+          '<b>건축허가등의 동의 대상</b>(시행령 제7조): 연면적 <span class="b">400㎡ 이상</span>인 건축물·시설(용도별 별도 기준 있음) → 건축허가·사용승인 전에 소방본부장·소방서장의 동의를 받아야 한다.',
+          '<b>소방기술심의위원회</b>: 연면적 10만㎡ 이상 특정소방대상물의 소방시설 설계·시공·감리 하자 유무, 새로운 소방시설·소방용품 도입 등 심의',
+          '<b>소방시설 설치 면제·완화</b>: 시행령 별표4·5 및 조건에 따라 일부 면제 가능. <b>주택용소방시설</b>: 단독주택 등에 소화기·단독경보형 감지기 설치(시행령 제10조).'
+        ]},
+        { t: 'cmp', title: '성능위주설계 대상 숫자 한눈에 표', head: ['구분', '기준'], rows: [
+          ['일반 건축물', '연면적 <b>20만㎡ 이상</b>'],
+          ['아파트', '<b>50층 이상(지하 제외) / 높이 200m 이상</b>'],
+          ['아파트 외 (초고층)', '<b>30층 이상(지하 포함) / 높이 120m 이상</b>'],
+          ['철도·도시철도·공항', '연면적 <b>3만㎡ 이상</b>'],
+          ['창고시설', '연면적 <b>10만㎡ 이상</b> 또는 지하 2개 층 이상·지하 바닥 합계 3만㎡ 이상'],
+          ['영화상영관', '<b>10개 이상</b>'],
+          ['터널', '수저터널 또는 길이 <b>5,000m 이상</b>'],
+          ['내진설계 소방시설', '<b>옥내소화전 · 스프링클러 · 물분무등</b> 3종'],
+          ['건축허가 동의', '연면적 <b>400㎡ 이상</b>']
+        ]},
+        { t: 'trap', items: [
+          '성능위주설계는 <span class="mark">“신축하는 것만”</span> 대상(증축·개축 제외).',
+          '<span class="mark">아파트는 50층/200m, 일반은 30층/120m</span> — 서로 바꿔 놓는 보기 주의.',
+          '내진설계 대상은 소방시설 전부가 아니라 <b>옥내소화전·스프링클러·물분무등소화설비</b> 3종.'
+        ]}
+      ]
+    }
+  ]
+});
+
+window.FE_DATA[2].sections.push(
+  {
+    id: 's3-6', title: '소방시설법 ③ 자체점검 · 보고 · 게시 (2025.12.1 개정 반영)', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>자체점검의 구분</b>(2025.12.1 시행규칙 별표3 개정): <span class="b">작동점검</span>(소방시설을 인위적으로 조작해 정상 작동 여부 점검) / <span class="b">종합점검</span>(작동점검 + 주요 구성부품 구조기준이 화재안전기준·건축법 등에 적합한지 점검 — 최초점검·그 밖의 종합점검) <span class="small">※ 구 명칭: 작동기능점검·종합정밀점검</span>',
+        '<b>작동점검</b>: 특정소방대상물 대상. 단, <em>소방안전관리자를 선임하지 않는 대상, 위험물 제조소등, 특급 소방안전관리대상물</em>은 제외. <b>연 1회 이상</b>',
+        '작동점검 시기: 종합점검 대상은 종합점검을 받은 달부터 <b>6개월이 되는 달</b> / 그 외는 사용승인일이 속하는 달의 말일까지',
+        '<b>종합점검 대상</b>: ① 소방시설이 <b>신설</b>된 경우(최초점검: 건축물을 사용할 수 있게 된 날부터 <b>60일 이내</b>) ② <b>스프링클러설비</b>가 설치된 특정소방대상물 ③ 물분무등소화설비(호스릴 방식만 설치 제외) 설치 <b>연면적 5,000㎡ 이상</b> ④ 다중이용업소(시행령 제2조 제1호나목, 제2호(비디오물소극장업 제외)·제6·7·7의2·7의5) 영업장이 설치된 특정소방대상물 중 <b>연면적 2,000㎡ 이상</b> ⑤ 제연설비가 설치된 <b>터널</b> ⑥ 공공기관 중 <b>연면적 1,000㎡ 이상</b>으로 옥내소화전설비 또는 자동화재탐지설비 설치',
+        '<b>종합점검 횟수</b>: 연 1회 이상, <b>특급 소방안전관리대상물은 반기에 1회 이상</b>. 소방안전관리 우수 대상물은 소방청장 고시에 따라 3년 범위에서 면제 가능',
+        '<b>점검자 자격</b>: 종합점검 = 소방시설관리업자(소방시설관리사), 소방안전관리자로 선임된 소방시설관리사·소방기술사 / 작동점검 = 관계인, 관리업자 기술인력, 소방안전관리자 등',
+        '<b>결과 보고</b>: 관리업자등 → 점검 끝난 날부터 <b>10일 이내</b> 관계인에게 제출 / 관계인 → 점검 끝난 날부터 <b>15일 이내</b> 소방본부장·소방서장에게 보고 (기간 계산 시 공휴일·토요일 제외)',
+        '<b>보고서 보관</b>: 자체점검 실시결과 보고서·점검표를 점검 끝난 날부터 <b>2년간</b> 자체 보관',
+        '<b>점검기록표 게시</b>(제24조): 보고한 날부터 <b>10일 이내</b> 출입자가 쉽게 볼 수 있는 장소에 게시',
+        '<b>이행계획</b>: 수리·정비는 보고일부터 10일 이내, 전부·일부 교체는 20일 이내 완료 → 완료 후 10일 이내 이행완료 보고',
+        '<b>자체점검 면제·연기 신청</b>: 실시 만료일 3일 전까지 신청 → 소방서장이 3일 이내 결정',
+        '<b>위반 제재</b>: 자체점검 미실시 → <b>1년 이하 징역 또는 1천만원 이하 벌금</b>(제58조) / 점검결과 미보고·거짓보고, 점검기록표 미게시, 소방시설 미설치·관리 → <b>300만원 이하 과태료</b>(제61조) / 공동주택 세대 점검 미이행 → 50만원 과태료(2025.12.1~)'
+      ]},
+      { t: 'cmp', title: '자체점검 숫자 요약표', head: ['구분', '기준'], rows: [
+        ['작동점검', '연 1회 이상 · 종합점검 대상은 종합점검 받은 달부터 6개월 되는 달'],
+        ['종합점검 대상', '소방시설 신설 / 스프링클러 설치 / 물분무등 5,000㎡↑ / 다중이용업소 2,000㎡↑ / 터널 제연 / 공공기관 1,000㎡↑'],
+        ['최초점검', '건축물 사용 가능일부터 60일 이내'],
+        ['종합점검 횟수', '연 1회 이상 (특급 소방안전관리대상물 반기 1회 이상)'],
+        ['보고 기한', '관리업자→관계인 10일 / 관계인→소방서 15일'],
+        ['보관·게시', '보고서 2년 보관 / 점검기록표 보고일부터 10일 이내 게시']
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">보고 기한: 관리업자 → 관계인 10일, 관계인 → 소방서 15일</span> (순서를 바꿔 출제).',
+        '<span class="mark">종합점검 대상: 스프링클러는 면적 무관</span>, 물분무등은 5,000㎡, 다중이용업소는 2,000㎡, 공공기관은 1,000㎡.',
+        '2025.12.1 개정으로 용어가 <b>작동점검·종합점검</b>으로 바뀌었다 — 구 교재의 “작동기능점검·종합정밀점검”과 같은 제도.'
+      ]}
+    ]
+  },
+  {
+    id: 's3-7', title: '화재예방법 — 소방안전관리자 등급(특급·1급·2급·3급) · 소방계획서', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>화재의 예방 및 안전관리에 관한 법률(화재예방법)</b>: 2024.1.1 시행. 소방안전관리자, 소방계획서, 소방안전교육·훈련, 화재위험평가, 불꽃놀이·풍등 등의 안전관리 규정.',
+        '<b>소방안전관리대상물</b>: 특정소방대상물 중 전문적인 안전관리가 요구되는 대상물 — 시행령 별표4에서 <b>특급·1급·2급·3급</b>으로 구분',
+        '<b>소방안전관리자</b>: 소방안전관리대상물에 선임해야 하는 사람. <b>소방안전관리보조자</b>: 특급·1급 등 일정 대상물에 추가 선임(별표5)',
+        '<b>소방계획서</b>: 관계인(소방안전관리자)이 화재 예방·피난·초기대응 등을 위해 작성·시행하는 계획서',
+        '<b>소방안전교육·소방훈련</b>: 소방안전관리자 등에 대한 정기 교육, 입주자·근무자 대상 소방훈련 실시',
+        '<b>화재위험평가</b>: 다중이용업소 등의 화재 위험을 평가하는 제도 — 평가 대행업은 등록제',
+        '<b>소방안전관리자 선임 신고</b>: 선임·해임 시 소방본부장 또는 소방서장에게 신고(선임 관련 절차는 화재예방법 시행규칙 기준 확인)',
+        '<b>자격 취득</b>: 등급별 자격증(특급·1급·2급·3급 소방안전관리자 자격증) 또는 상위 등급 자격증 보유자'
+      ]},
+      { t: 'cmp', title: '소방안전관리대상물 등급별 범위 (시행령 별표4)', head: ['등급', '대상 범위(핵심 숫자)', '선임 자격(대표)'], rows: [
+        ['<b>특급</b>', '① 50층 이상(지하 제외) 또는 높이 200m 이상 <b>아파트</b> ② 30층 이상(지하 포함) 또는 높이 120m 이상 특정소방대상물(아파트 제외) ③ ② 외 <b>연면적 10만㎡ 이상</b>(아파트 제외)', '소방기술사·소방시설관리사, 소방설비기사 취득 후 1급 5년 경력, 소방공무원 20년 등'],
+        ['<b>1급</b>', '① 30층 이상(지하 제외) 또는 높이 120m 이상 <b>아파트</b> ② <b>연면적 1만5천㎡ 이상</b>(아파트·연립 제외) ③ <b>지상 11층 이상</b>(아파트 제외) ④ 가연성가스 <b>1천톤 이상</b> 저장·취급', '소방설비기사·소방설비산업기사, 소방공무원 7년, 1급 시험 합격 등'],
+        ['<b>2급</b>', '① 옥내소화전설비·스프링클러설비·물분무등소화설비(호스릴만 제외) 설치 대상 ② 가연성가스 100톤 이상 1천톤 미만 ③ 지하구 ④ 공동주택(옥내소화전·스프링클러 설치) ⑤ 보물·국보 목조건축물', '위험물기능장·위험물산업기사·위험물기능사, 소방공무원 3년, 2급 시험 합격 등'],
+        ['<b>3급</b>', '① 간이스프링클러설비(주택전용 제외) 설치 대상 ② 자동화재탐지설비 설치 대상', '소방공무원 1년, 3급 시험 합격 등']
+      ], note: '특급·1급 대상에서 제외: 동·식물원, 철강 등 불연성 물품 창고, 위험물 제조소등, 지하구.'},
+      { t: 'trap', items: [
+        '<span class="mark">특급 아파트=50층/200m, 일반=30층/120m</span>; <b>1급 아파트=30층/120m</b>.',
+        '<span class="mark">특급=10만㎡, 1급=1만5천㎡·11층</span>, 2급=옥내소화전·스프링클러, 3급=간이스프링클러·자동화재탐지설비.',
+        '소방안전관리자 제도는 <b>소방시설법이 아니라 화재예방법</b> 소관.'
+      ]}
+    ]
+  },
+  {
+    id: 's3-8', title: '소방시설공사업법 — 등록기준 · 착공신고 · 감리 · 하자보수보증기간', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>업종</b>: 소방시설설계업, 소방시설공사업, 소방공사감리업, 방염업 — 각각 <b>전문 / 일반(기계·전기)</b> 구분',
+        '<b>등록권자</b>: <span class="b">시·도지사</span> (등록기준은 시행령 별표1)',
+        '<b>소방시설공사업 등록기준</b>: <b>자본금(개인은 자산평가액) 1억원 이상</b> + 기술인력. 전문 소방시설공사업 = 소방기술사 또는 해당 분야 소방설비기사 1명 이상(주된) + 보조 1명 이상. 일반 소방시설공사업 = 소방기술사 또는 해당 분야 소방설비기사 1명 이상 + 보조 1명 이상, 영업범위 제한(기계분야: 연면적 1만㎡ 미만 특정소방대상물, 위험물 제조소등 등)',
+        '<b>소방시설설계업 등록기준</b>: 전문 = 소방기술사 1명 이상 + 보조 1명 이상 / 일반(기계·전기) = 소방기술사 또는 해당 분야 소방설비기사 1명 이상 + 보조 1명 이상',
+        '<b>소방공사감리업 등록기준</b>: 전문 = 소방기술사 1명 + 특급·고급·중급·초급 감리원 각 1명 등 / 일반(기계·전기) = 해당 분야 특급 감리원 1명 등',
+        '<b>소방시설공사업자는 공사 착공 전에 착공신고서</b>를 소방본부장 또는 소방서장에게 제출(착공신고제도). 중요사항 변경 시 변경신고. 신고서 접수일부터 <b>2일 이내</b> 수리 여부 통지(통지 없으면 처리기간 끝난 날 다음 날 수리된 것으로 봄)',
+        '<b>완공검사(제14조)</b>: 공사업자는 소방시설공사를 완공하면 소방본부장·소방서장의 완공검사를 받는다. 다만 <b>공사감리자가 지정된 경우에는 감리 결과보고서로 완공검사를 갈음</b>. 부분완공검사 가능',
+        '<b>공사감리자 지정 대상</b>(시행령 제10조): <b>옥내소화전설비·스프링클러설비등(캐비닛형 간이 제외)·물분무등소화설비(호스릴 제외)·옥외소화전설비·자동화재탐지설비·화재알림설비·비상방송설비·통합감시시설·소화용수설비·제연설비·연결송수관설비·연결살수설비·비상콘센트설비·무선통신보조설비·연소방지설비</b>를 신설·개설·증설할 때',
+        '<b>감리자 지정 신고</b>: 관계인은 감리자 지정 시 <b>착공신고일까지</b> 소방본부장·소방서장에게 신고',
+        '<b>도급계약서</b>에는 공사 내용, <b>하자보수 대상 소방시설과 보증기간</b>, 하자담보 방법 등을 기재',
+        '<b>하자보수보증기간</b>(시행령 제6조, 2025.1.21 개정): 아래 표 참고 — <b>2년 / 3년</b> 구분',
+        '<b>지위승계·휴업·폐업 신고</b>, 행정처분(등록취소·영업정지 등) 규정'
+      ]},
+      { t: 'cmp', title: '하자보수보증기간 표 (시행령 제6조)', head: ['기간', '소방시설'], rows: [
+        ['<b>2년</b>', '비상경보설비, 비상방송설비, <b>피난기구</b>, <b>유도등</b>, <b>비상조명등</b>, <b>무선통신보조설비</b>'],
+        ['<b>3년</b>', '자동소화장치, 옥내소화전설비, 스프링클러설비등, 물분무등소화설비, 옥외소화전설비, 자동화재탐지설비, 화재알림설비, 소화용수설비, 소화활동설비(무선통신보조설비 제외)']
+      ], note: '암기: “경보(비상경보·비상방송)·피난기구·유도등·비상조명등·무선통신보조 = 2년”, 나머지 소화·탐지·소화용수·소화활동 = 3년. 무선통신보조설비만 2년인 점이 함정!'},
+      { t: 'trap', items: [
+        '<span class="mark">무선통신보조설비는 소화활동설비지만 하자보수 기간은 2년</span> — “소화활동설비=3년”으로 뭉뚱그리면 틀린다.',
+        '소방시설공사업 자본금은 <b>1억원 이상</b> — 설계업·감리업에는 자본금 기준이 없다.',
+        '감리자가 지정된 공사는 <b>감리 결과보고서로 완공검사를 갈음</b>.'
+      ]}
+    ]
+  },
+  {
+    id: 's3-9', title: '위험물안전관리법 ① 위험물 · 지정수량 · 제조소등', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>위험물</b>: 인화성 또는 발화성 등의 성질을 가지는 것으로 대통령령(시행령 별표1)으로 정하는 물품 — 1류~6류',
+        '<b>지정수량</b>: 위험물 종류별 위험성을 고려해 대통령령으로 정하는 수량 → <b>제조소등 설치허가 등의 최저 기준</b>',
+        '<b>제조소</b>: 위험물을 <b>제조</b>할 목적으로 지정수량 이상의 위험물을 취급하기 위해 허가받은 장소',
+        '<b>저장소</b>: 지정수량 이상의 위험물을 <b>저장</b>하기 위한 장소 — 옥내저장소·옥외저장소·옥외탱크저장소·지하탱크저장소·암반탱크저장소·이동탱크저장소',
+        '<b>취급소</b>: 제조 외의 목적으로 지정수량 이상의 위험물을 <b>취급</b>하기 위한 장소 — 일반취급소·주유취급소·판매취급소·이송취급소',
+        '<b>제조소등</b> = 제조소 + 저장소 + 취급소',
+        '<b>지정수량 합산</b>: 둘 이상의 위험물을 같은 장소에서 저장·취급하면 각 위험물 수량을 그 위험물의 지정수량으로 나눈 수의 <b>합계가 1 이상</b>이면 지정수량 이상으로 본다. <span class="eq">Σ(수량 ÷ 지정수량) ≥ 1</span>',
+        '<b>설치허가</b>: 제조소등을 설치하려는 자는 <b>시·도지사</b>의 허가를 받아야 한다(완공검사는 소방본부장·소방서장).',
+        '<b>위험물 안전관리자</b>: 제조소등에는 위험물안전관리자를 선임해야 한다. <b>예방규정</b>·<b>정기점검</b>은 아래 항목 참고.',
+        '<b>운반</b>: 지정수량 이상의 위험물을 운반할 때는 적재방법·운반용기 기준을 지켜야 한다.'
+      ]},
+      { t: 'cmp', title: '위험물 유별 지정수량 총정리 (시행령 별표1, 2024.4.30 개정)', head: ['유별', '품명', '지정수량'], rows: [
+        ['<b>1류</b> 산화성 고체', '아염소산염류·염소산염류·과염소산염류·무기과산화물', '<b>50kg</b>'],
+        ['', '브롬산염류·질산염류·요오드산염류', '300kg'],
+        ['', '과망간산염류·중크롬산염류', '1,000kg'],
+        ['<b>2류</b> 가연성 고체', '황화린·적린·유황', '<b>100kg</b>'],
+        ['', '철분·금속분·마그네슘', '500kg'],
+        ['', '인화성고체', '1,000kg'],
+        ['<b>3류</b> 자연발화성·금수성', '칼륨·나트륨·알킬알루미늄·알킬리튬', '<b>10kg</b>'],
+        ['', '황린', '20kg'],
+        ['', '알칼리금속(칼륨·나트륨 제외)·알칼리토금속·유기금속화합물', '50kg'],
+        ['', '금속의 수소화물·금속의 인화물·칼슘 또는 알루미늄의 탄화물', '300kg'],
+        ['<b>4류</b> 인화성 액체', '특수인화물', '<b>50L</b>'],
+        ['', '제1석유류 (비수용성 / 수용성)', '200L / 400L'],
+        ['', '알코올류', '400L'],
+        ['', '제2석유류 (비수용성 / 수용성)', '1,000L / 2,000L'],
+        ['', '제3석유류 (비수용성 / 수용성)', '2,000L / 4,000L'],
+        ['', '제4석유류', '6,000L'],
+        ['', '동식물유류', '10,000L'],
+        ['<b>5류</b> 자기반응성', '제1종 / 제2종 (2024.4.30 개정)', '<b>10kg / 100kg</b>'],
+        ['<b>6류</b> 산화성 액체', '과염소산, 과산화수소(36중량% 이상), 질산(비중 1.49 이상), 할로겐간화합물', '<b>300kg</b>']
+      ], note: '5류는 개정 전 “유기과산화물·질산에스테르류 10kg, 니트로화합물 등 200kg, 히드록실아민·염류 100kg”으로 배웠습니다. 최신 시행령은 제1종 10kg·제2종 100kg으로 단순화되었으니 교재·시험 기준을 꼭 대조하세요.'},
+      { t: 'trap', items: [
+        '지정수량 단위: <span class="mark">4류만 L(리터), 나머지 1·2·3·5·6류는 kg</span>.',
+        '4류 수용성 액체는 비수용성의 <b>2배</b> — “수용성은 위험성이 낮아 지정수량이 크다”고 암기.',
+        '제조소등 설치허가 = <b>시·도지사</b>, 완공검사·정기점검 제출 = <b>시·도지사/소방서장</b> 구분에 주의.'
+      ]}
+    ]
+  },
+  {
+    id: 's3-10', title: '위험물안전관리법 ② 안전거리 · 보유공지 · 예방규정 · 정기점검·검사', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>안전거리</b>(제조소, 제6류 위험물 제조소 제외): 건축물 외벽으로부터 제조소 외벽까지의 수평거리 — <span class="b">주거용 건축물 10m 이상</span>, <span class="b">학교·병원·극장 등 다수인 수용시설 30m 이상</span>, <span class="b">지정문화재 50m 이상</span>, <span class="b">고압가스·LPG·도시가스 시설 20m 이상</span>',
+        '특고압가공전선: 사용전압 7,000V 초과 ~ 35,000V 이하 <b>3m 이상</b> / 35,000V 초과 <b>5m 이상</b>',
+        '<b>안전거리 단축</b>: 불연재료로 된 방화상 유효한 담·벽을 설치하면 부표 기준으로 단축 — 제조소(취급량 10배 미만/10배 이상) 주거용 <b>6.5m / 7.0m</b>, 학교 등 <b>20m / 22m</b>, 문화재 <b>35m / 38m</b>',
+        '<b>보유공지</b>(제조소 건축물 주위): 취급 위험물 최대수량이 <span class="b">지정수량의 10배 이하 → 3m 이상</span>, <span class="b">10배 초과 → 5m 이상</span>',
+        '보유공지 면제: 방화상 유효한 <b>격벽</b>(방화벽 내화구조, 양단·상단이 외벽·지붕에서 50cm 이상 돌출, 개구부에 60분+ 방화문 등) 설치 시 면제 가능. 제6류 위험물 취급 건물은 방화벽을 불연재료로 가능',
+        '<b>표지·게시판</b>: “위험물 제조소” 표지(가로 0.3m×세로 0.6m 이상 직사각형, 백색 바탕·흑색 문자), 게시판(유별·품명, 저장·취급 최대수량, 지정수량 배수, 안전관리자 성명)',
+        '주의사항 게시판: <b>“물기엄금”</b>(청색 바탕·백색 문자) = 1류 알칼리금속 과산화물 및 이를 함유한 것, 3류 금수성물질 / <b>“화기주의”</b>(적색 바탕·백색) = 2류(인화성고체 제외) / <b>“화기엄금”</b>(적색 바탕·백색) = 2류 인화성고체, 3류 자연발화성물질, 4류, 5류',
+        '<b>예방규정 제출 대상</b>(시행령 제15조①): ① 지정수량 <b>10배 이상</b> 취급 제조소 ② <b>100배 이상</b> 옥외저장소 ③ <b>150배 이상</b> 옥내저장소 ④ <b>200배 이상</b> 옥외탱크저장소 ⑤ 암반탱크저장소 ⑥ 이송취급소 ⑦ 지정수량 <b>10배 이상</b> 일반취급소 → <b>사용을 시작하기 전</b>에 시·도지사(소방서장)에게 제출, 변경 시에도 제출',
+        '예방규정 이행실태 평가: 저장·취급 최대수량 합이 <b>지정수량 3천배 이상</b>인 제조소등이 대상. 최초 제출일부터 3년이 되는 해에 최초평가, 이후 4년마다 정기평가',
+        '<b>정기점검</b>(시행령 제16조 대상): ① 예방규정 대상 제조소등 ② 지하탱크저장소 ③ 이동탱크저장소 ④ 지하 매설 탱크가 있는 제조소·주유취급소·일반취급소 → 관계인이 <b>연 1회 이상</b> 실시(안전관리자·위험물운송자·대행기관 등), 점검기록 <b>3년</b> 보관, 점검한 날부터 <b>30일 이내</b> 시·도지사(소방서)에 제출',
+        '<b>정기검사</b>(시행령 제17조): 액체위험물을 저장·취급하는 <b>50만L 이상 옥외탱크저장소</b> → 중간정기검사 <b>4년마다</b>, 정밀정기검사 <b>11년마다</b>(설치 완공 후 12년 이내 첫 검사). 소방청장이 지정한 기술원이 실시',
+        '<b>벌칙</b>: 정기점검 미실시·점검기록 허위작성, 정기검사 미수검 → <b>1년 이하 징역 또는 1천만원 이하 벌금</b>'
+      ]},
+      { t: 'cmp', title: '안전거리·보유공지·예방규정 숫자 한눈에 표', head: ['구분', '대상', '기준'], rows: [
+        ['안전거리', '주거용 건축물', '<b>10m</b>'],
+        ['', '학교·병원·극장 등 다수인 시설', '<b>30m</b>'],
+        ['', '지정문화재', '<b>50m</b>'],
+        ['', '고압가스·LPG·도시가스 시설', '<b>20m</b>'],
+        ['', '특고압가공전선 (7,000~35,000V / 35,000V 초과)', '3m / 5m'],
+        ['보유공지', '지정수량 10배 이하 / 10배 초과', '<b>3m / 5m</b>'],
+        ['예방규정', '제조소 / 옥외저장소 / 옥내저장소 / 옥외탱크저장소 / 일반취급소', '<b>10배 / 100배 / 150배 / 200배 / 10배</b>'],
+        ['정기점검', '횟수 · 제출 · 보관', '연 1회 · 30일 이내 · 3년'],
+        ['정기검사', '옥외탱크저장소 50만L 이상', '중간 4년 / 정밀 11년']
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">보유공지 3m(10배 이하) vs 5m(10배 초과)</span> — “미만/이상”으로 기억하면 개정 기준과 어긋난다.',
+        '예방규정 배수 순서: <b>제조소 10 → 옥외저장소 100 → 옥내저장소 150 → 옥외탱크저장소 200</b> (숫자가 커지는 순서로 암기).',
+        '정기점검 <b>연 1회</b>, 점검 후 <b>30일 이내</b> 제출, 기록 <b>3년</b> 보관 — 소방시설법 자체점검(보고 15일·보관 2년)과 헷갈리지 않기!'
+      ]}
+    ]
+  },
+  {
+    id: 's3-11', title: '숫자 · 기간 · 벌칙 핵심 암기표 (시험 직전 총정리)', star: 3,
+    blocks: [
+      { t: 'cmp', title: '기간·의무 숫자 총정리', head: ['구분', '내용'], rows: [
+        ['소방시설법 자체점검', '작동점검 연 1회 / 종합점검 연 1회(특급 반기 1회) / 최초점검 사용 가능일부터 60일'],
+        ['자체점검 보고·게시', '관리업자→관계인 10일 / 관계인→소방서 15일 / 보고서 2년 보관 / 기록표 10일 내 게시'],
+        ['자체점검 이행계획', '수리·정비 10일 / 교체 20일 / 완료 후 10일 내 보고'],
+        ['소방시설공사', '착공 전 신고(접수 후 2일 내 통지) / 감리자 지정 시 착공신고일까지 신고 / 완공검사'],
+        ['하자보수보증', '경보·피난기구·유도등·비상조명등·무선통신보조 2년 / 나머지 소화·탐지·소화용수·소화활동 3년'],
+        ['위험물 예방규정', '사용 시작 전 제출 (제조소 10배·옥외저장 100배·옥내 150배·옥외탱크 200배)'],
+        ['위험물 정기점검', '연 1회 이상 · 30일 내 제출 · 기록 3년 보관'],
+        ['위험물 정기검사', '옥외탱크 50만L 이상 · 중간 4년 · 정밀 11년(설치 후 12년 이내 첫 검사)'],
+        ['화재경계지구', '시·도지사 지정 · 8개 지역']
+      ]},
+      { t: 'cmp', title: '벌칙·과태료 숫자 총정리', head: ['법 · 위반', '제재'], rows: [
+        ['소방기본법 — 소방활동 방해(폭행·협박·장비파손·출동방해)', '<b>5년 이하 징역 또는 5천만원 이하 벌금</b>'],
+        ['소방기본법 — 소방특별조사 등 처분 방해(제25조1항)', '3년 이하 징역 또는 3천만원 이하 벌금'],
+        ['소방기본법 — 관계인 소방활동 조치 위반·피난명령 위반', '100만원 이하 벌금'],
+        ['소방시설법 — 자체점검 미실시', '<b>1년 이하 징역 또는 1천만원 이하 벌금</b>'],
+        ['소방시설법 — 점검결과 미보고·거짓보고 / 소방시설 미설치·관리 / 기록표 미게시', '300만원 이하 과태료'],
+        ['소방시설법 — 공동주택 세대 점검 미이행(2025.12.1~)', '50만원 과태료'],
+        ['위험물안전관리법 — 정기점검 미실시·허위기록 / 정기검사 미수검', '<b>1년 이하 징역 또는 1천만원 이하 벌금</b>']
+      ]},
+      { t: 'trap', title: '⚠️ 법규 숫자 함정 Best 8', items: [
+        '화재경계지구 지정은 <b>시·도지사</b>, 화재경계지구 내 검사·명령은 <b>소방본부장·소방서장</b>.',
+        '자체점검 보고 <b>관리업자 10일 → 관계인 15일</b>, 보관 2년, 게시 10일.',
+        '하자보수 <b>무선통신보조설비만 2년</b>(소화활동설비인데도!).',
+        '예방규정 배수 <b>10·100·150·200</b>, 보유공지 <b>3m·5m</b>, 안전거리 <b>10·30·50·20m</b>.',
+        '소방안전관리자 <b>특급=10만㎡·30층/120m(일반), 50층/200m(아파트)</b> / 1급=1만5천㎡·11층.',
+        '성능위주설계 <b>20만㎡ / 30층·120m / 50층·200m(아파트) / 5,000m 터널</b>, 신축만.',
+        '정기점검 <b>연 1회·30일 제출·3년 보관</b> (소방시설법 자체점검과 구분).',
+        '소방활동 방해 <b>5년/5천만원</b>, 자체점검 미실시·위험물 정기점검 위반 <b>1년/1천만원</b>.'
+      ]}
+    ]
+  }
+);
+
+window.FE_DATA.push({
+  id: 's4', num: '4과목', name: '소방전기시설의 구조 및 원리',
+  desc: '경보설비(비상경보·자동화재탐지·비상방송·자동화재속보·누전경보·가스누설경보)와 피난구조설비(유도등·비상조명등), 소화활동설비(비상콘센트·무선통신보조)의 <b>화재안전기술기준(NFTC)</b> 숫자를 설비별로 정리. <b>설치 높이(0.8~1.5m)·거리(25m)·시간(60분+10분)</b>이 반복 출제됩니다.',
+  note: 'NFTC 숫자·기준 암기 중심',
+  sections: [
+    {
+      id: 's4-1', title: '소방전기시설 총론 — 분류 · NFTC 번호 · 설치대상 (시행령 별표4)', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>전기·전자 분야 소방시설</b>: ① <b>경보설비</b> — 단독경보형 감지기, 비상경보설비(비상벨설비·자동식사이렌설비), 시각경보장치, 자동화재탐지설비, 비상방송설비, 자동화재속보설비, 통합감시시설, 누전경보기, 가스누설경보기, 화재알림설비 ② <b>피난구조설비</b> — 유도등(피난구·통로·객석), 유도표지, 피난유도선, 비상조명등·휴대용비상조명등 ③ <b>소화활동설비</b> — 비상콘센트설비, 무선통신보조설비',
+          '<b>기준 체계</b>: 기존 「화재안전기준(NFSC)」 → 2022.12.1 제정으로 <span class="b">화재안전성능기준(NFPC, 소방청고시)</span> + <span class="b">화재안전기술기준(NFTC, 국립소방연구원공고)</span> 이원화. NFTC에 적합하면 NFPC를 충족하는 것으로 본다',
+          '시험은 <b>NFTC 번호와 명칭</b>을 그대로 묻는다 — 예: 자동화재탐지설비 및 시각경보장치 = NFTC 203, 비상경보설비 및 단독경보형감지기 = NFTC 201',
+          '<b>2026년 개정 포인트</b>: NFTC 203(2026.3.1 — 지하주차장 보 기준, 전기자동차 충전구역 연기감지기, 시각경보장치 설치장소), 시행령 별표4(2026.9.29 — 리튬1차 전지공장 시각경보기 등), NFTC 505(2026.12.24 — 누설동축케이블 난연성능)',
+          '<b>설치대상 숫자 암기 틀</b>: 비상경보 400㎡ / 자탐 600·1,000·2,000㎡·6층 / 비상방송 3,500㎡·11층·지하 3층 / 비상조명등 5층·3,000㎡ / 비상콘센트 11층·지하 3층·1,000㎡ / 무선통신보조 지하 3,000㎡·3층·1,000㎡·30층',
+          '모든 설치대상은 <b>「소방시설 설치 및 관리에 관한 법률 시행령」 별표4</b> 기준이며, 시행령 개정(2026.9.29, 시행 2026.10.2)으로 <em>리튬1차 전지공장(시각경보기), 지하 차고·주차장 200㎡ 기준</em> 등이 반영되었다'
+        ]},
+        { t: 'cmp', title: '설비별 화재안전기술기준(NFTC) 번호', head: ['설비', 'NFTC 번호', '시행일'], rows: [
+          ['비상경보설비 및 단독경보형감지기', 'NFTC 201', '2022.12.1'],
+          ['비상방송설비', 'NFTC 202', '2023.2.10'],
+          ['자동화재탐지설비 및 시각경보장치', '<b>NFTC 203</b>', '<b>2026.3.1</b>'],
+          ['자동화재속보설비', 'NFTC 204', '2022.12.1'],
+          ['누전경보기', 'NFTC 205', '2022.12.1'],
+          ['가스누설경보기', 'NFTC 206', '2022.12.1'],
+          ['화재알림설비', 'NFTC 207', '2023.12.12'],
+          ['피난기구', 'NFTC 301', '2026.2.27'],
+          ['유도등 및 유도표지', '<b>NFTC 303</b>', '2024.7.1'],
+          ['비상조명등', 'NFTC 304', '2022.12.1'],
+          ['비상콘센트설비', '<b>NFTC 504</b>', '2024.1.1'],
+          ['무선통신보조설비', 'NFTC 505', '2026.12.24'],
+          ['소방시설용 비상전원수전설비', 'NFTC 602', '2022.12.1'],
+          ['옥내소화전설비(배선 표 2.7.2 인용)', 'NFTC 102', '2026.7.1']
+        ], note: 'NFSC(화재안전기준) → NFTC(화재안전기술기준)로 번호는 거의 그대로 바뀌었다. 시행일만 최신 개정(2026)으로 바뀐 것이 함정.'},
+        { t: 'cmp', title: '경보설비 설치대상 (시행령 별표4 제2호, 2026.9.29 개정)', head: ['설비', '설치대상 핵심 숫자'], rows: [
+          ['단독경보형 감지기', '교육연구·수련시설 기숙사·합숙소 <b>2,000㎡ 미만</b> / 숙박시설 있는 수련시설 / <b>400㎡ 미만 유치원</b> / 연립·다세대주택(연동형) / 지하 차고·주차장 <b>200㎡ 미만</b> 부분'],
+          ['비상경보설비', '연면적 <b>400㎡ 이상</b> 모든 층 / 지하·무창층 바닥 <b>150㎡</b>(공연장 100㎡) 이상 모든 층 / 터널 <b>500m 이상</b> / <b>50명 이상</b> 근로자 옥내 작업장 / 지하 차고·주차장 200㎡ 미만인 건물 모든 층'],
+          ['자동화재탐지설비', '아파트등·기숙사·숙박시설 모든 층 / <b>6층 이상</b> 모든 층 / 근린생활(목욕장 제외)·의료(정신·요양 제외)·위락·장례·복합 <b>600㎡ 이상</b> / 목욕장·문화집회·종교·판매·운수·운동·업무·공장·창고·위험물·항공자동차·방송통신·발전·관광휴게·지하상가 <b>1,000㎡ 이상</b> / 교육연구·수련·동식물·자원순환·교정·묘지 <b>2,000㎡ 이상</b> / 노유자 생활시설, 노유자 400㎡ 이상, 수용 100명 이상 숙박 수련시설 / 정신의료·요양병원 / 전통시장 / 터널 1,000m / 지하구 / 특수가연물 500배 이상 공장·창고 / 발전시설 중 전기저장시설 / 지하 차고·주차장 200㎡ 이상'],
+          ['시각경보기', '자탐 대상 중 근린생활·문화집회·종교·판매·운수·의료·노유자 / 운동·업무·숙박·위락·창고 물류터미널·발전·장례 / 교육연구 도서관·방송국 / 지하상가 / <b>리튬1차 전지공장</b>'],
+          ['비상방송설비', '연면적 <b>3,500㎡ 이상</b> 모든 층 / <b>11층 이상</b> 모든 층 / <b>지하층 3층 이상</b> 모든 층'],
+          ['자동화재속보설비', '노유자 생활시설 / 노유자·숙박 수련시설 바닥 <b>500㎡ 이상</b> 층 / 보물·국보 목조건축물 / 입원실 있는 의원·치과의원·한의원 / 조산원·산후조리원 / 종합병원·병원·치과병원·한방병원·요양병원 / 정신병원·의료재활시설 500㎡ 이상 층 / 전통시장 (24시간 화재 감시자 있으면 생략)'],
+          ['누전경보기', '계약전류용량 <b>100A 초과</b> & 내화구조가 아닌 철망 건물 (위험물 가스시설·터널·지하구 제외)'],
+          ['가스누설경보기', '가스시설이 설치된 문화집회·종교·판매·운수·의료·노유자 / 수련·운동·숙박·창고 물류터미널·장례시설'],
+          ['통합감시시설', '지하구'],
+          ['화재알림설비', '판매시설 중 전통시장']
+        ]},
+        { t: 'cmp', title: '피난구조·소화활동설비 설치대상 (시행령 별표4 제3·5호)', head: ['설비', '설치대상 핵심 숫자'], rows: [
+          ['비상조명등', '지하층 포함 <b>5층 이상</b> & 연면적 <b>3,000㎡ 이상</b> → 모든 층 / 지하층·무창층 바닥 <b>450㎡ 이상</b> → 해당 층'],
+          ['비상콘센트설비', '<b>11층 이상</b> → 11층 이상의 층 / <b>지하 3층 이상</b> & 지하층 바닥 합계 <b>1,000㎡ 이상</b> → 지하 모든 층 / 터널 500m 이상'],
+          ['무선통신보조설비', '지하상가 연면적 <b>1,000㎡ 이상</b> / 지하층 바닥 합계 <b>3,000㎡ 이상</b> 또는 <b>지하 3층 이상 & 1,000㎡ 이상</b> → 지하 모든 층 / 터널 500m 이상 / 지하구 중 공동구 / <b>30층 이상 & 16층 이상</b> 부분 모든 층']
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">비상콘센트 “설치대상”(11층 이상, 지하 3층 이상·지하 1,000㎡)과 “비상전원 설치 기준”(7층 이상·연면적 2,000㎡, 지하 3,000㎡)은 다르다</span> — 서로 바꿔 출제.',
+          '시각경보기 설치대상에 <b>리튬1차 전지공장</b>이 2026.9.29 신설(리튬이온 배터리 공장이 아니라 충전 불가능한 1차 전지 공장).',
+          '자탐 설치대상 600㎡(근생·의료·위락·장례·복합) vs 1,000㎡(목욕장·문화집회·종교·판매·운수 등) vs 2,000㎡(교육연구·수련 등) — 숫자를 섞어 출제.',
+          '누전경보기 설치대상은 <b>계약전류용량 100A 초과</b> — 60A는 경계전로의 누전경보기 등급(1급·2급) 기준이다.',
+          '비상방송설비는 <b>3,500㎡·11층·지하 3층</b> — “3,000㎡”로 바꿔 놓는 보기 주의.'
+        ]}
+      ]
+    },
+    {
+      id: 's4-2', title: '비상경보설비 및 단독경보형감지기 (NFTC 201)', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>비상경보설비</b> = <b>비상벨설비</b>(경종으로 경보) 또는 <b>자동식사이렌설비</b>(사이렌으로 경보). 부식성가스·습기 등으로 부식 우려가 없는 장소에 설치',
+          '<b>지구음향장치</b>: 특정소방대상물의 <b>층마다</b> 설치, 해당 층 각 부분으로부터 하나의 음향장치까지 <b>수평거리 25m 이하</b>. 비상방송설비에 적합한 방송설비를 연동하면 지구음향장치 생략 가능',
+          '<b>음향장치</b>: 정격전압의 <b>80% 전압</b>에서도 음향을 발할 수 있어야 함 (건전지 주전원 음향장치는 제외). 음량은 부착된 음향장치 중심으로부터 <b>1m 떨어진 곳에서 90dB 이상</b>',
+          '<b>발신기</b>: 조작이 쉬운 장소, 조작스위치는 바닥으로부터 <b>0.8m 이상 1.5m 이하</b>. 층마다 설치, 각 부분으로부터 하나의 발신기까지 <b>수평거리 25m 이하</b>. 다만 복도 또는 별도 구획된 실로서 <b>보행거리 40m 이상</b>이면 추가 설치',
+          '<b>발신기 위치표시등</b>: 함의 상부에 설치, 부착면으로부터 <b>15° 이상</b>의 범위 안에서 부착지점으로부터 <b>10m 이내</b>의 어느 곳에서도 쉽게 식별할 수 있는 <b>적색등</b>',
+          '<b>상용전원</b>: 전기가 정상 공급되는 축전지설비, 전기저장장치 또는 교류전압의 옥내간선. 전원까지의 배선은 전용. 개폐기에 “비상벨설비 또는 자동식사이렌설비용” 표시',
+          '<b>비상전원</b>: 감시상태를 <b>60분간 지속한 후 유효하게 10분 이상 경보</b>할 수 있는 축전지설비(수신기 내장 포함) 또는 전기저장장치. 상용전원이 축전지설비이거나 건전지를 주전원으로 쓰는 무선식 설비는 제외',
+          '<b>배선</b>: 전원회로는 <b>내화배선</b>, 그 밖의 배선은 <b>내화배선 또는 내열배선</b>. 부속회로 절연저항은 1경계구역마다 <b>직류 250V 절연저항계로 0.1MΩ 이상</b>. 다른 전선과 별도의 관·덕트·몰드·풀박스에 설치 (60V 미만 약전류회로 동일전압 예외)',
+          '<b>단독경보형감지기</b>: <b>각 실마다</b> 설치하되 바닥면적이 <b>150㎡를 초과</b>하면 150㎡마다 1개 이상. 이웃하는 실의 바닥면적이 각각 <b>30㎡ 미만</b>이고 벽체 상부의 전부·일부가 개방되어 공기가 유통되면 1개의 실로 본다',
+          '<b>단독경보형감지기 계단실</b>: <b>최상층 계단실의 천장</b>에 설치 (외기가 상통하는 계단실은 제외)',
+          '<b>단독경보형감지기 전원</b>: 건전지를 주전원으로 쓰면 주기적으로 교환. 상용전원 주전원이면 2차전지는 제품검사에 합격한 것',
+          '<b>주택용 소방시설</b>: 단독주택·공동주택 세대에 소화기 1개 이상 + 단독경보형 감지기 1개 이상(세대별) 설치'
+        ]},
+        { t: 'cmp', title: 'NFTC 201 핵심 숫자 한눈에', head: ['항목', '기준'], rows: [
+          ['지구음향장치', '층마다 · 수평거리 <b>25m 이하</b>'],
+          ['음향장치 음량', '중심 1m에서 <b>90dB 이상</b> · 정격전압 <b>80%</b>에서 음향'],
+          ['발신기 설치 높이', '바닥으로부터 <b>0.8~1.5m</b>'],
+          ['발신기 거리', '수평거리 <b>25m 이하</b> · 복도·구획 실 보행거리 <b>40m 이상</b>이면 추가'],
+          ['발신기 위치표시등', '함 상부 · <b>15° 이상</b> 범위 · <b>10m 이내</b> 식별 · 적색등'],
+          ['비상전원', '감시 <b>60분</b> + 유효 경보 <b>10분 이상</b>'],
+          ['절연저항', 'DC 250V 절연저항계로 <b>0.1MΩ 이상</b> (1경계구역마다)'],
+          ['단독경보형감지기', '각 실마다 1개 이상 · <b>150㎡</b>마다 1개 이상 · 이웃 실 <b>30㎡</b>'],
+          ['단독경보형감지기 계단실', '<b>최상층 계단실 천장</b> (외기 상통 계단실 제외)']
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">비상전원 = “감시 60분 + 경보 10분”</span> — 자동화재탐지·비상방송·비상벨 모두 60분+10분으로 같다.',
+          '음향장치 음량은 <b>1m에서 90dB 이상</b> — “25m에서 90dB”로 바꿔 놓는 보기 주의 (25m는 설치 거리).',
+          '발신기 위치표시등은 <b>15° 이상·10m 이내·적색등</b> — 숫자와 색을 바꿔 출제.',
+          '단독경보형감지기 계단실은 <b>최상층</b> 계단실 천장 — “각 층 계단실마다”는 오답(외기 상통 계단실 제외).',
+          '단독경보형감지기의 이웃 실 기준은 <b>30㎡ 미만</b> — 150㎡(설치 면적)와 헷갈리지 말 것.'
+        ]}
+      ]
+    },
+    {
+      id: 's4-3', title: '자동화재탐지설비 ① 경계구역 · 수신기 · 중계기 · 발신기 (NFTC 203)', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>경계구역</b>: 하나의 경계구역이 <b>2 이상의 건축물</b>에 미치지 않도록, <b>2 이상의 층</b>에 미치지 않도록 (단 <b>500㎡ 이하</b> 범위에서는 2개 층을 하나의 경계구역으로 가능)',
+          '하나의 경계구역 면적은 <b>600㎡ 이하</b>, 한 변의 길이는 <b>50m 이하</b>. 단, 주된 출입구에서 그 내부 전체가 보이는 것은 한 변 50m 범위 내에서 <b>1,000㎡ 이하</b>',
+          '<b>계단·경사로(에스컬레이터 경사로 포함)·엘리베이터 승강로(권상기실)·린넨슈트·파이프피트·덕트</b> 등: 별도로 경계구역을 설정. 하나의 경계구역은 <b>높이 45m 이하</b>(계단·경사로에 한함), <b>지하층의 계단·경사로</b>는 별도 경계구역 (지하층이 1개 층이면 제외)',
+          '외기에 면하여 상시 개방된 부분이 있는 차고·주차장·창고 등: 외기에 면하는 각 부분으로부터 <b>5m 미만</b> 부분은 경계구역 면적에 산입하지 않는다',
+          '스프링클러설비·물분무등소화설비·제연설비의 화재감지기: 해당 설비의 <b>방호구역·제연구역과 동일</b>하게 경계구역 설정 가능',
+          '<b>수신기</b>: 해당 특정소방대상물의 경계구역을 각각 표시할 수 있는 회선 수 이상. 가스누설탐지설비가 있으면 가스누설신호를 수신해 가스누설경보 할 수 있는 수신기(수신부 별도 설치 제외)',
+          '<b>축적기능 수신기</b>: 지하층·무창층 등 환기가 잘 안 되거나 실내면적 <b>40㎡ 미만</b>인 장소, 감지기 부착면과 바닥 거리가 <b>2.3m 이하</b>인 장소로서 일시적 열·연기·먼지로 화재신호를 발할 우려가 있을 때 (단, 2.4.1 단서 감지기를 설치한 장소 제외)',
+          '<b>수신기 설치</b>: 수위실 등 상시 사람이 근무하는 장소(없으면 관계인이 쉽게 접근·관리 용이한 장소). 경계구역 일람도 비치(주수신기 제외). 조작 스위치 높이 <b>0.8m 이상 1.5m 이하</b>',
+          '수신기는 감지기·중계기·발신기가 작동하는 경계구역을 표시할 수 있어야 하고, 하나의 경계구역은 하나의 표시등 또는 하나의 문자로 표시. 2 이상 수신기는 <b>상호 연동</b>',
+          '화재로 인해 하나의 층 지구음향장치 배선이 단락되어도 <b>다른 층의 화재통보에 지장이 없도록</b> 각 층 배선상에 유효한 조치(경종 단락보호장치·중계기·선로 증설 등)',
+          '<b>중계기</b>: 수신기에서 직접 감지기회로의 도통시험을 하지 않는 경우 <b>수신기와 감지기 사이</b>에 설치. 조작·점검에 편리하고 화재·침수 피해 우려가 없는 곳. 수신기에 따라 감시되지 않는 배선으로 전력을 공급받으면 전원입력측에 과전류차단기 + 정전 표시 + 상용·예비전원 시험 가능',
+          '<b>발신기</b>: 조작이 쉬운 장소, 스위치는 바닥으로부터 <b>0.8~1.5m</b>. 층마다 설치, 각 부분으로부터 하나의 발신기까지 <b>수평거리 25m 이하</b>. 복도·별도 구획 실로서 <b>보행거리 40m 이상</b>이면 추가',
+          '<b>발신기 위치표시등</b>: 함의 상부, 부착면으로부터 <b>15° 이상</b> 범위 안에서 부착지점으로부터 <b>10m 이내</b>에서 식별 가능한 <b>적색등</b>'
+        ]},
+        { t: 'fx', title: '경계구역·수신기 숫자', items: [
+          '경계구역 면적 <span class="eq">600㎡ 이하</span>, 한 변 <span class="eq">50m 이하</span> (내부 전체 보이면 <span class="eq">1,000㎡ 이하</span>)',
+          '2개 층 하나의 경계구역 <span class="eq">500㎡ 이하</span> / 계단 경계구역 높이 <span class="eq">45m 이하</span>',
+          '외기 면한 부분 <span class="eq">5m 미만</span>은 면적 제외',
+          '축적기능 수신기 <span class="eq">40㎡ 미만 · 2.3m 이하</span>',
+          '수신기·발신기 조작 스위치 <span class="eq">0.8~1.5m</span>, 발신기 수평 <span class="eq">25m</span>·보행 <span class="eq">40m</span>'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">600㎡·50m / 1,000㎡(내부 전체 보임) / 500㎡(2개 층) / 45m(계단) / 5m(외기 면함)</span> — 숫자를 바꿔 출제하는 단골.',
+          '경계구역은 원칙적으로 <b>2개 층에 걸치지 않는다</b> — “500㎡ 이하이면 2개 층 가능”이라는 단서가 핵심.',
+          '수신기 조작 스위치와 발신기 조작 스위치는 모두 <b>0.8~1.5m</b>. 발신기 위치표시등은 <b>15°·10m·적색</b>.',
+          '중계기는 “수신기에서 직접 도통시험을 하지 않는 경우” 수신기와 감지기 사이에 설치.',
+          '지하층 계단·경사로는 별도 경계구역 — 단 지하층이 1개 층이면 제외.'
+        ]}
+      ]
+    },
+    {
+      id: 's4-4', title: '자동화재탐지설비 ② 감지기 — 종류 · 부착높이 · 설치면적 · 설치 제외 (NFTC 203)', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>감지기 구분</b>: <b>열감지기</b> — 차동식(스포트형·분포형 — 공기관식·열전대식·열반도체식), 정온식(스포트형·감지선형) / <b>연기감지기</b> — 이온화식·광전식(스포트형·분리형·공기흡입형) / <b>불꽃감지기</b> / 복합형(열복합·연기복합·열연기복합)',
+          '<b>신호 처리 방식</b>: 아날로그방식(온도·농도를 아날로그로 전송), 다신호방식, 축적방식(일정 시간 이상 지속 신호로 판정)',
+          '<b>부착 높이별 감지기</b>(표 2.4.1): 4m 미만은 대부분 가능, 4~8m 미만은 정온식 특종·1종과 연기감지기 1·2종, <b>8~15m 미만은 차동식 분포형·연기감지기 1·2종·불꽃</b>, 15~20m 미만은 연기감지기 1종·불꽃, 20m 이상은 불꽃감지기·아날로그방식 광전식(분리형·공기흡입형)',
+          '<b>연기감지기를 반드시 설치해야 하는 장소</b>(2.4.2): ① 계단·경사로·에스컬레이터 경사로 ② 복도(<b>30m 미만 제외</b>) ③ 엘리베이터 승강로·린넨슈트·파이프피트·덕트 ④ 천장·반자 높이 <b>15m 이상 20m 미만</b> ⑤ 취침·숙박·입원 등 거실(공동주택·오피스텔·숙박시설·노유자시설·수련시설, 교육연구시설 중 합숙소, 의료시설·입원실 있는 의원·조산원, 교정·군사시설, 고시원) ⑥ <b>전기자동차 충전구역(지하주차장, 아날로그 방식)</b> ★2026.3.1',
+          '<b>감지기 공통 설치</b>: (차동식분포형 제외) 실내로의 공기유입구로부터 <b>1.5m 이상</b> 떨어진 위치. 천장 또는 반자의 옥내에 면하는 부분. <b>지하주차장</b>은 보의 깊이 <b>30cm 이상</b>이고 보와 보 사이 내측면 거리가 바닥부터 보 설치 천장까지 수직 높이의 <b>40% 이상</b>이면 보로 구획된 부분마다 1개 이상 ★2026.3.1',
+          '보상식 스포트형감지기는 정온점이 평상시 최고온도보다 <b>20℃ 이상</b> 높게. 정온식감지기는 주방·보일러실 등 다량 화기 취급 장소에 설치하되 공칭작동온도가 최고주위온도보다 <b>20℃ 이상</b> 높게. 스포트형은 <b>45° 이상 경사되지 않도록</b> 부착',
+          '<b>연기감지기 추가 기준</b>: 복도·통로는 보행거리 <b>30m(3종은 20m)마다</b>, 계단·경사로는 수직거리 <b>15m(3종은 10m)마다</b> 1개 이상. 천장·반자 낮은 실내·좁은 실내는 출입구 가까운 부분. 배기구 부근. 벽 또는 보로부터 <b>0.6m 이상</b> 떨어진 곳',
+          '<b>공기관식 차동식분포형</b>: 공기관 노출 부분은 감지구역마다 <b>20m 이상</b>. 공기관과 감지구역 각 변의 수평거리 <b>1.5m 이하</b>, 공기관 상호 거리 <b>6m(내화구조 9m) 이하</b>. 공기관 분기 금지, 검출부 접속 공기관 길이 <b>100m 이하</b>. 검출부 5° 이상 경사 금지, 바닥부터 <b>0.8~1.5m</b>',
+          '<b>열전대식 차동식분포형</b>: 열전대부는 바닥면적 <b>18㎡(내화구조 22㎡)마다</b> 1개 이상. 바닥면적이 72㎡(내화 88㎡) 이하이면 4개 이상. 검출부에 접속하는 열전대부는 <b>20개 이하</b>(주소형은 성능인정 범위)',
+          '<b>열반도체식 차동식분포형</b>: 표 2.4.3.9.1에 따른 바닥면적마다 1개. 면적의 2배 이하이면 2개(부착높이 8m 미만이고 면적 이하이면 1개). 검출부 접속 감지부는 <b>2개 이상 15개 이하</b>',
+          '<b>정온식감지선형</b>: 단자부와 마감 고정금구 간격 <b>10cm 이내</b>, 굴곡반경 <b>5cm 이상</b>. 감지구역 각 부분과 수평거리 — 내화구조 1종 <b>4.5m</b>·2종 3m, 기타 구조 1종 3m·2종 1m 이하',
+          '<b>광전식분리형</b>: 수광면이 햇빛을 직접 받지 않게. 광축은 나란한 벽으로부터 <b>0.6m 이상</b>, 송광부·수광부는 뒷벽으로부터 <b>1m 이내</b>. 광축 높이는 천장 높이의 <b>80% 이상</b>. 광축 길이는 공칭감시거리 이내',
+          '<b>장소별 특수 감지기</b>: 화학공장·격납고·제련소 → 광전식분리형 또는 불꽃감지기 / 전산실·반도체공장 → 광전식공기흡입형감지기',
+          '<b>감지기 설치 제외(2.4.5)</b>: ① 천장·반자 높이 <b>20m 이상</b>(단서 감지기 제외) ② 헛간 등 외부 기류가 통하는 곳으로 유효 감지 불가 장소 ③ 부식성가스 체류 장소 ④ 고온·저온으로 기능 정지·유지관리 어려운 장소 ⑤ 목욕실·욕조·샤워시설 있는 화장실 등 ⑥ 파이프덕트 등 <b>2개 층마다 방화구획</b>된 것 또는 수평단면적 <b>5㎡ 이하</b> ⑦ 먼지·가루·수증기 다량 체류·주방 등 평상시 연기 발생 장소(<b>연기감지기에 한함</b>) ⑧ 프레스·주조공장 등 화재 위험이 적고 유지관리 어려운 장소',
+          '<b>비화재보의 원인과 대책</b>: 원인 — 전기적(접촉불량·단선·누전), 기계적(진동·충격), 환경적(온도·습도 급변, 먼지·연기·증기), 설치장소 부적합. 대책 — 적응성 있는 감지기 선정, 축적기능 수신기·축적형 감지기, 설치 위치 조정, 정기 점검·청소'
+        ]},
+        { t: 'cmp', title: '부착 높이에 따른 감지기 종류 (표 2.4.1)', head: ['부착 높이', '설치할 수 있는 감지기'], rows: [
+          ['<b>4m 미만</b>', '차동식(스포트형·분포형), 보상식 스포트형, 정온식(스포트형·감지선형), 이온화식·광전식(스포트형·분리형·공기흡입형), 열복합형·연기복합형·열연기복합형, 불꽃감지기'],
+          ['<b>4m 이상 8m 미만</b>', '위와 같으나 정온식은 <b>특종·1종만</b>, 연기감지기(이온화식·광전식)는 1종·2종'],
+          ['<b>8m 이상 15m 미만</b>', '차동식 <b>분포형</b>, 연기감지기 1종·2종, 연기복합형, 불꽃감지기 (스포트형 열감지기 불가)'],
+          ['<b>15m 이상 20m 미만</b>', '연기감지기 <b>1종</b>, 연기복합형, 불꽃감지기'],
+          ['<b>20m 이상</b>', '불꽃감지기, 광전식(분리형·공기흡입형) 중 <b>아날로그방식</b> (감광율 5%/m 미만)']
+        ], note: '부착 높이 등에 대해 별도 형식승인을 받은 감지기는 성능인정 범위에서 사용할 수 있다.'},
+        { t: 'cmp', title: '스포트형 열감지기 1개당 바닥면적 (표 2.4.3.5, 단위 ㎡)', head: ['부착 높이', '구조', '차동식 1종', '차동식 2종', '보상식 1종', '보상식 2종', '정온식 특종', '정온식 1종', '정온식 2종'], rows: [
+          ['4m 미만', '내화구조', '90', '70', '90', '70', '70', '60', '20'],
+          ['4m 미만', '기타 구조', '50', '40', '50', '40', '40', '30', '15'],
+          ['4m 이상 8m 미만', '내화구조', '45', '35', '45', '35', '35', '30', '–'],
+          ['4m 이상 8m 미만', '기타 구조', '30', '25', '30', '25', '25', '15', '–']
+        ], note: '암기: 차동식·보상식은 숫자가 같고, 4m 이상이면 절반(90→45, 70→35). 정온식 2종은 4m 미만에서만.'},
+        { t: 'cmp', title: '연기감지기 1개당 바닥면적 (표 2.4.3.10.1, 단위 ㎡)', head: ['부착 높이', '1종·2종', '3종'], rows: [
+          ['4m 미만', '<b>150</b>', '<b>50</b>'],
+          ['4m 이상 20m 미만', '<b>75</b>', '–']
+        ], note: '연기감지기는 내화구조 구분이 없다. 복도·통로는 보행거리 30m(3종 20m)마다, 계단·경사로는 수직거리 15m(3종 10m)마다.'},
+        { t: 'trap', items: [
+          '<span class="mark">부착 높이 8m 이상은 스포트형 열감지기 불가</span> — 차동식 분포형·연기감지기·불꽃감지기만 가능.',
+          '연기감지기 3종은 <b>4m 미만</b>에서만 · 면적 50㎡ · 보행거리 20m · 수직거리 10m.',
+          '15m 이상 20m 미만은 <b>연기감지기 1종</b>만. “20m 이상은 감지기 설치 제외”이지만 <b>불꽃감지기·아날로그 광전식(분리형·공기흡입형)은 설치 가능</b>.',
+          '2026.3.1 신설: <b>지하주차장 보 깊이 30cm 이상 + 보 사이 거리 40% 이상 → 보 구획마다 1개</b>, <b>전기자동차 충전구역(지하주차장)은 연기감지기(아날로그)</b>.',
+          '가장 빈출: 차동식 2종 4m 미만 내화구조 <b>70㎡</b> / 기타 구조 <b>40㎡</b>. 벽·보로부터 0.6m, 공기유입구로부터 1.5m.',
+          '연기감지기 설치 제외의 “주방 등 평상시 연기 발생 장소”는 <b>연기감지기에 한한다</b> — 열감지기는 설치 가능.'
+        ]}
+      ]
+    },
+    {
+      id: 's4-5', title: '자동화재탐지설비 ③ 음향장치 · 시각경보장치 · 전원 · 배선 (NFTC 203)', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>주음향장치</b>: 수신기의 내부 또는 그 직근에 설치',
+          '<b>우선경보(11층 이상, 공동주택은 16층 이상)</b>: 2층 이상의 층에서 발화 → <b>발화층 및 그 직상 4개 층</b> / 1층 발화 → 발화층·직상 4개 층 및 <b>지하층</b> / 지하층 발화 → 발화층·직상층 및 <b>기타의 지하층</b>',
+          '<b>지구음향장치</b>: 층마다 설치, 해당 층 각 부분으로부터 하나의 음향장치까지 <b>수평거리 25m 이하</b>. 비상방송설비에 적합한 방송설비를 감지기와 연동하여 작동하도록 설치하면 생략 가능',
+          '<b>음향장치</b>: 정격전압의 <b>80% 전압</b>에서 음향을 발할 수 있는 것(건전지 주전원 제외). 음량은 부착된 음향장치 중심으로부터 <b>1m 떨어진 위치에서 90dB 이상</b>. 감지기·발신기 작동과 연동',
+          '<b>시각경보장치</b>: 복도·통로·청각장애인용 객실 및 공용으로 사용하는 거실(로비, 회의실, 강의실, 식당, 휴게실, 오락실, 대기실, 체력단련실, 접객실, 안내실, 전시실, <b>리튬배터리 공장의 작업실·보관실·충전실</b>) 등에 설치 ★2026.3.1',
+          '시각경보장치 <b>공연장·집회장·관람장</b>은 시선이 집중되는 <b>무대부 부분</b> 등에 설치. 설치 높이는 바닥으로부터 <b>2m 이상 2.5m 이하</b> (천장 높이가 2m 이하이면 천장으로부터 <b>0.15m 이내</b>)',
+          '시각경보장치의 <b>광원</b>은 전용의 축전지설비 또는 전기저장장치에 의하여 점등 (시각경보기에 작동전원을 공급할 수 있도록 형식승인을 받은 수신기를 설치한 경우 예외). 점멸은 분당 <b>60~120회</b>·점멸시간 0.5초 이상(성능인증 기준)',
+          '2 이상의 수신기가 설치된 경우 <b>어느 수신기에서도</b> 지구음향장치·시각경보장치를 작동할 수 있어야 한다',
+          '<b>상용전원</b>: 전기가 정상 공급되는 축전지설비, 전기저장장치 또는 교류전압의 옥내간선, 전원까지의 배선은 전용. 개폐기에 “자동화재탐지설비용” 표시',
+          '<b>비상전원</b>: 감시상태를 <b>60분간 지속한 후 유효하게 10분 이상 경보</b>할 수 있는 축전지설비(수신기 내장 포함) 또는 전기저장장치. 상용전원이 축전지설비이거나 건전지 주전원 무선식 설비는 제외',
+          '<b>배선</b>: 전원회로는 <b>내화배선</b>. 그 밖의 배선(감지기회로 제외)은 <b>내화배선 또는 내열배선</b>',
+          '<b>감지기회로 배선</b>: 아날로그식·다신호식 감지기나 <b>R형 수신기</b>용은 전자파 방해를 받지 않는 <b>실드선</b> 등 사용 (광케이블은 전자파 방해를 받지 않고 내열성능이 있으면 사용 가능). 그 외 일반배선은 내화배선 또는 내열배선',
+          '<b>종단저항</b>: 점검·관리하기 쉬운 장소. 전용함을 설치하면 높이 <b>1.5m 이내</b>. 감지기 회로의 끝부분에 설치하며 종단감지기에 설치하는 경우 별도 표시',
+          '<b>감지기 회로</b>: <b>송배선식</b>. 절연저항은 1경계구역마다 <b>직류 250V 절연저항계로 0.1MΩ 이상</b>. 다른 전선과 별도의 관·덕트·몰드·풀박스 (60V 미만 약전류회로 동일전압 예외)',
+          '<b>P형·G.P형 수신기</b> 감지기 회로 배선에서 하나의 공통선에 접속할 수 있는 경계구역은 <b>7개 이하</b>',
+          '<b>감지기회로 전로저항</b>은 <b>50Ω 이하</b>가 되도록 하고, 수신기 각 회로별 종단에 설치되는 감지기에 접속되는 배선 전압은 감지기 <b>정격전압의 80% 이상</b>'
+        ]},
+        { t: 'fx', title: 'NFTC 203 전원·배선 숫자', items: [
+          '비상전원 <span class="eq">감시 60분 + 경보 10분</span>',
+          '음향장치 <span class="eq">정격전압 80% · 1m에서 90dB 이상</span>',
+          '지구음향장치 수평거리 <span class="eq">25m 이하</span>',
+          '우선경보 <span class="eq">11층(공동주택 16층) 이상 · 발화층+직상 4개 층</span>',
+          '시각경보장치 높이 <span class="eq">2~2.5m</span> (천장 2m 이하 → <span class="eq">0.15m 이내</span>)',
+          '절연저항 <span class="eq">DC 250V · 0.1MΩ 이상</span> / 전로저항 <span class="eq">50Ω 이하</span> / 공통선 경계구역 <span class="eq">7개 이하</span>'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">우선경보 11층(공동주택 16층) 이상</span> — “5층”·“15층”으로 바꿔 출제. 발화층 + <b>직상 4개 층</b>.',
+          '시각경보장치 설치 높이는 <b>2~2.5m</b> — 수신기·발신기(0.8~1.5m)와 헷갈리지 말 것. 천장 2m 이하에는 천장으로부터 0.15m 이내.',
+          '종단저항 전용함은 <b>바닥으로부터 1.5m 이내</b> (0.8~1.5m가 아님).',
+          'P형·G.P형 공통선 접속 경계구역은 <b>7개 이하</b>, 감지기회로 전로저항은 <b>50Ω 이하</b>, 종단 감지기 전압은 정격전압의 <b>80% 이상</b>.',
+          '배선·절연저항 기준은 자동화재탐지·비상방송·비상벨 모두 <b>DC 250V·0.1MΩ 이상(1경계구역마다)</b>로 같다.'
+        ]}
+      ]
+    },
+    {
+      id: 's4-6', title: '비상방송설비 (NFTC 202)', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>확성기</b>: 각 층마다 설치, 그 층 각 부분으로부터 하나의 확성기까지 <b>수평거리 25m 이하</b>. 유효하게 경보를 발할 수 있도록 설치. 엘리베이터 내부에는 별도 음향장치 설치 가능',
+          '<b>음성입력</b>: 확성기의 음성입력은 <b>3W 이상</b> (실내에 설치하는 것은 <b>1W 이상</b>)',
+          '<b>음량조정기</b>를 설치하는 경우 음량조정기의 배선은 <b>3선식</b>',
+          '<b>조작부</b>: 조작스위치는 바닥으로부터 <b>0.8m 이상 1.5m 이하</b>. 조작부는 기동장치의 작동과 연동하여 그 기동장치가 작동한 층·구역을 표시할 수 있는 것',
+          '<b>증폭기·조작부</b>는 수위실 등 상시 사람이 근무하는 장소로서 점검이 편리하고 방화상 유효한 곳에 설치',
+          '<b>우선경보(11층 이상, 공동주택 16층 이상)</b>: 2층 이상 발화 → 발화층 및 직상 4개 층 / 1층 발화 → 발화층·직상 4개 층 및 지하층 / 지하층 발화 → 발화층·직상층 및 기타의 지하층',
+          '다른 방송설비와 공용하는 경우 화재 시 비상경보 외의 방송을 <b>차단</b>할 수 있는 구조. 다른 전기회로에 따라 유도장애가 생기지 않도록',
+          '하나의 특정소방대상물에 2 이상의 조작부가 있으면 <b>상호 동시통화</b>가 가능하고 어느 조작부에서도 <b>전 구역에 방송</b>할 수 있도록 할 것',
+          '<b>자동 방송 개시 시간</b>: 기동장치에 따른 화재신호를 수신한 후 필요한 음량으로 화재발생상황 및 피난에 유효한 방송이 자동으로 개시될 때까지 <b>10초 이내</b>',
+          '<b>음향장치</b>: 정격전압의 <b>80% 전압</b>에서 음향을 발할 수 있고, 자동화재탐지설비의 작동과 연동하여 작동할 수 있는 것',
+          '<b>배선</b>: 전원회로는 내화배선, 그 밖의 배선은 내화배선 또는 내열배선. 화재로 하나의 층 확성기·배선이 단락·단선되어도 다른 층의 화재 통보에 지장이 없도록. 부속회로 절연저항은 1경계구역마다 <b>DC 250V 절연저항계로 0.1MΩ 이상</b>',
+          '<b>전원</b>: 상용전원은 축전지설비·전기저장장치 또는 교류전압 옥내간선, 전용배선. 비상전원은 <b>감시 60분 + 유효하게 10분 이상 경보</b>할 수 있는 축전지설비 또는 전기저장장치'
+        ]},
+        { t: 'cmp', title: 'NFTC 202 핵심 숫자', head: ['항목', '기준'], rows: [
+          ['확성기 음성입력', '<b>3W 이상</b> (실내 <b>1W 이상</b>)'],
+          ['확성기 거리', '각 층마다 · 수평거리 <b>25m 이하</b>'],
+          ['음량조정기 배선', '<b>3선식</b>'],
+          ['조작부 조작스위치', '바닥으로부터 <b>0.8~1.5m</b>'],
+          ['우선경보', '<b>11층(공동주택 16층) 이상</b> · 발화층 + 직상 4개 층'],
+          ['자동 방송 개시', '화재신호 수신 후 <b>10초 이내</b>'],
+          ['음향장치', '정격전압 <b>80%</b> · 자동화재탐지설비와 연동'],
+          ['비상전원', '감시 <b>60분</b> + 경보 <b>10분 이상</b>'],
+          ['절연저항', 'DC 250V 절연저항계로 <b>0.1MΩ 이상</b>']
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">확성기 음성입력 3W(실내 1W)</span> — 실내외 숫자를 바꿔 출제.',
+          '음량조정기 배선은 <b>3선식</b> — “2선식”은 오답.',
+          '자동 방송 개시 시간은 <b>10초 이내</b> (자동화재속보 20초 이내와 헷갈리지 말 것).',
+          '비상방송의 비상전원도 <b>60분 + 10분</b> — 30분으로 바꿔 놓는 보기 주의. (일부 시방서에 30분으로 적힌 경우가 있지만 NFTC 202 원문은 10분)'
+        ]}
+      ]
+    },
+    {
+      id: 's4-7', title: '자동화재속보설비 (NFTC 204)', star: 2,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>자동화재속보설비</b>: 화재신호를 통신망을 통하여 <b>소방관서에 자동으로</b> 전달하는 설비. 핵심 장치는 <b>속보기</b>',
+          '<b>설치대상</b>(시행령 별표4 제2호 사목): 노유자 생활시설 / 노유자·숙박 수련시설 바닥면적 <b>500㎡ 이상</b> 층 / 보물·국보로 지정된 목조건축물 / 입원실 있는 의원·치과의원·한의원 / 조산원·산후조리원 / 종합병원·병원·치과병원·한방병원·요양병원 / 정신병원·의료재활시설 500㎡ 이상 층 / 전통시장. <em>다만 방재실 등 화재수신기가 설치된 장소에 24시간 화재를 감시할 수 있는 사람이 근무하면 설치하지 않을 수 있다</em>',
+          '<b>설치기준</b>: 자동화재탐지설비와 <b>연동</b>으로 작동하여 자동적으로 화재신호를 소방관서에 전달 (부가적으로 관계인에게 전달할 수 있음)',
+          '<b>조작스위치</b> 높이: 바닥으로부터 <b>0.8m 이상 1.5m 이하</b>',
+          '<b>속보기</b>: 통신망으로 소방관서에 통보하며 <b>데이터전송방식·코드전송방식</b>을 부가적으로 설치할 수 있다. 속보기는 성능인증 기술기준에 적합한 것',
+          '<b>문화재(국가유산)</b>에 설치하는 자동화재속보설비는 속보기에 감지기를 직접 연결하는 방식(<b>자동화재탐지설비 1개 경계구역에 한함</b>)으로 할 수 있다',
+          '<b>속보기 성능(성능인증 기준)</b>: 작동신호를 받으면 <b>20초 이내</b> 소방관서에 자동 통보, <b>3회 이상</b> 속보. 접속 실패 시 반복 다이얼링, 정격전압 <b>80%·120%</b>에서 정상 기능',
+          '<b>예비전원</b>: 감시상태를 <b>60분</b> 지속한 후 <b>10분 이상</b> 동작할 수 있는 용량(자동 충전·과충전 방지 장치)'
+        ]},
+        { t: 'fx', title: 'NFTC 204 핵심 숫자', items: [
+          '조작스위치 높이 <span class="eq">0.8~1.5m</span>',
+          '속보 <span class="eq">20초 이내 · 3회 이상</span>',
+          '예비전원 <span class="eq">감시 60분 + 통보 10분</span>',
+          '설치대상 <span class="eq">노유자·수련·병원·보물/국보 목조건축물·전통시장</span> (바닥 500㎡ 이상 층)'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">자동화재속보설비 = 소방관서로 자동 통보</span> — “관계인에게만 알린다”는 오답(관계인은 부가적).',
+          '24시간 화재 감시자가 근무하면 <b>설치하지 않을 수 있다</b> — “반드시 설치”는 오답.',
+          '속보 시간은 <b>20초 이내</b>, 자동 방송 개시는 10초 이내 — 숫자를 바꿔 출제.',
+          '문화재는 감지기를 속보기에 <b>직접 연결</b>(1개 경계구역 한함) 가능.'
+        ]}
+      ]
+    },
+    {
+      id: 's4-8', title: '누전경보기 (NFTC 205) — 변류기 · 수신부 · 전원', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>누전경보기</b>: 내화구조가 아닌 건축물로서 벽·바닥·천장의 전부나 일부를 불연재료·준불연재료가 아닌 재료에 철망을 넣어 만든 건물의 전기설비로부터 <b>누설전류를 탐지하여 경보</b>하는 기기. <b>변류기 + 수신부</b>로 구성',
+          '<b>설치대상</b>: 계약전류용량이 <b>100A를 초과</b>하는 특정소방대상물(내화구조가 아닌 건축물로서 철망을 넣어 만든 것만 해당). 단, 위험물 저장·처리 시설 중 가스시설, 터널, 지하구는 제외',
+          '<b>등급</b>: 경계전로의 정격전류가 <b>60A 초과</b> → <b>1급</b> 누전경보기 / <b>60A 이하</b> → 1급 또는 <b>2급</b>. 60A 초과 경계전로가 분기되어 각 분기회로 정격전류가 60A 이하로 되는 경우 분기회로마다 2급을 설치하면 1급을 설치한 것으로 본다',
+          '<b>변류기</b>: 옥외 인입선의 <b>제1지점의 부하 측</b> 또는 <b>제2종 접지선 측</b>의 점검이 쉬운 위치에 설치 (인입선 형태·구조상 부득이한 경우 인입구에 근접한 옥내 가능). 옥외 전로에 설치하면 <b>옥외형</b>',
+          '<b>수신부</b>: 옥내의 점검에 편리한 장소. 가연성 증기·먼지 등이 체류할 우려가 있는 장소의 전기회로에는 <b>차단기구를 가진 수신부</b>(차단기구 부분은 해당 장소 외의 안전한 장소)',
+          '<b>수신부 설치 금지 장소</b>(방폭·방습 등 방호조치 제외): 가연성·부식성 증기·먼지·가스가 다량 체류하는 장소 / 화약류를 제조·저장·취급하는 장소 / 습도가 높은 장소 / 온도 변화가 급격한 장소 / 대전류회로·고주파 발생회로의 영향을 받을 우려가 있는 장소',
+          '<b>음향장치</b>: 수위실 등 상시 사람이 근무하는 장소. 음량·음색이 다른 기기의 소음과 명확히 구별될 것',
+          '<b>전원</b>: 분전반으로부터 <b>전용회로</b>. 각 극에 개폐기 및 <b>15A 이하의 과전류차단기</b>(배선용 차단기는 20A 이하로서 각 극을 개폐할 수 있는 것). 전원을 분기할 때는 다른 차단기에 따라 전원이 차단되지 않도록. 개폐기에 “누전경보기용” 표시',
+          '<b>성능(성능기준)</b>: 공칭작동전류치 <b>200mA 이하</b>, 감도조정장치 조정범위 <b>1A 이하</b>. 경계전로 전압은 <b>600V 이하</b>. 수신부는 공칭작동전류치에 대응하는 변류기 설계출력 전압의 <b>2.5배 이하</b> 전압을 입력단자에 가할 수 있는 시험장치, 1급은 외부배선 단선유무 시험장치'
+        ]},
+        { t: 'cmp', title: '누전경보기 핵심 숫자', head: ['구분', '기준'], rows: [
+          ['설치대상', '계약전류용량 <b>100A 초과</b> & 내화구조 아닌 철망 건물 (위험물 가스시설·터널·지하구 제외)'],
+          ['경계전로 <b>60A 초과</b>', '<b>1급</b> 누전경보기'],
+          ['경계전로 <b>60A 이하</b>', '1급 또는 <b>2급</b>'],
+          ['변류기 설치', '옥외 인입선 <b>제1지점의 부하 측</b> 또는 <b>제2종 접지선 측</b> · 옥외면 옥외형'],
+          ['전원', '분전반 전용회로 · <b>15A 이하</b> 과전류차단기(배선용 차단기 <b>20A 이하</b>) · “누전경보기용” 표시'],
+          ['공칭작동전류치', '<b>200mA 이하</b> · 감도조정범위 <b>1A 이하</b>'],
+          ['경계전로 전압', '<b>600V 이하</b>'],
+          ['수신부 음향장치', '수위실 등 상시 사람 근무 장소']
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">설치대상 100A 초과(계약전류용량) vs 등급 기준 60A 초과(경계전로 정격전류)</span> — 100A와 60A를 서로 바꿔 출제.',
+          '변류기는 <b>옥외 인입선의 제1지점 부하 측</b> 또는 <b>제2종 접지선 측</b> — “제1지점 전원 측”은 오답.',
+          '전원 개폐기는 <b>15A 이하</b>(배선용 차단기 20A 이하) — 30A로 바꿔 놓는다.',
+          '공칭작동전류치 200mA 이하, 감도조정범위 1A 이하, 경계전로 전압 600V 이하.',
+          '수신부 설치 금지 장소에 “습도가 높은 장소”, “온도 변화가 급격한 장소”가 들어간다.'
+        ]}
+      ]
+    }
+  ]
+});
+
+window.FE_DATA[3].sections.push(
+  {
+    id: 's4-9', title: '가스누설경보기 (NFTC 206) — 가연성가스 · 일산화탄소 경보기', star: 2,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>가스누설경보기</b>: 가스연소기에서 가연성가스(LPG·LNG 등)나 일산화탄소가 새는 것을 탐지하여 관계자·이용자에게 경보. <b>가연성가스 경보기</b>와 <b>일산화탄소 경보기</b>로 구분',
+        '<b>형태</b>: <b>분리형</b> = 탐지부 + 수신부(음향 경보) / <b>단독형</b> = 탐지부와 수신부가 일체',
+        '<b>가연성가스 경보기</b>: 가연성가스를 사용하는 가스연소기가 있으면 가스 종류에 적합한 경보기를 가스연소기 주변에 설치. (액화석유가스·도시가스 법령에 적합하게 가스누출자동차단장치·가스누출경보기를 설치한 경우 이 기준에 적합한 것으로 봄)',
+        '<b>탐지부 위치</b>: 가스연소기의 중심으로부터 <b>직선거리 8m 이내</b> 1개 이상. 단, <b>공기보다 무거운 가스(LPG)</b>는 <b>4m 이내</b>',
+        '<b>탐지부 높이</b>: 천장으로부터 탐지부 <b>하단까지 0.3m 이하</b>. 단, 공기보다 무거운 가스는 <b>바닥면으로부터 탐지부 상단까지 0.3m 이하</b>',
+        '<b>수신부 위치·음량</b>: 가스연소기 주위의 상태 확인·유지관리에 용이한 위치. 가스누설 경보음향은 수신부로부터 <b>1m 떨어진 위치에서 음압 70dB 이상</b>, 다른 기기 소음과 명확히 구별',
+        '<b>수신부 조작 스위치</b>: 바닥으로부터 <b>0.8m 이상 1.5m 이하</b>. 수신부가 설치된 장소에는 <b>비상연락번호</b>를 기재한 표를 비치',
+        '<b>설치 장소 제외</b>: ① 출입구 부근 등 외부 기류가 통하는 곳 ② 환기구 등 공기가 들어오는 곳으로부터 <b>1.5m 이내</b> ③ 연소기 폐가스에 접촉하기 쉬운 곳 ④ 가구·보·설비에 가려 누설가스 유통이 원활하지 못한 곳 ⑤ 수증기·기름 섞인 연기 등이 직접 접촉할 우려가 있는 곳',
+        '<b>일산화탄소 경보기</b>: 가스연소기 주변(타 법령에 따라 설치하는 경우 지정 장소)에 설치할 수 있음. 수신부·단독형 음량 70dB 이상, 조작스위치 0.8~1.5m, 탐지부·단독형은 천장으로부터 하단 0.3m 이하',
+        '<b>전원</b>: 건전지 또는 교류전압 옥내간선으로 <b>상시 전원</b> 공급'
+      ]},
+      { t: 'cmp', title: '가스누설경보기 핵심 숫자', head: ['항목', '기준'], rows: [
+        ['탐지부 거리', '가스연소기 중심에서 <b>8m 이내</b> (공기보다 무거운 가스 <b>4m 이내</b>)'],
+        ['탐지부 높이', '천장으로부터 하단 <b>0.3m 이하</b> (무거운 가스는 바닥부터 상단 0.3m 이하)'],
+        ['수신부 음량', '<b>70dB 이상</b> (1m에서)'],
+        ['조작 스위치 높이', '<b>0.8~1.5m</b>'],
+        ['환기구 인근 제외', '공기가 들어오는 곳으로부터 <b>1.5m 이내</b>'],
+        ['비치물', '<b>비상연락번호</b>를 기재한 표']
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">공기보다 무거운 가스(LPG)는 4m·바닥 쪽 / 가벼운 가스(LNG)는 8m·천장 쪽</span> — 거리·높이를 서로 바꿔 출제.',
+        '가스누설경보기 음량은 <b>70dB 이상</b> — 비상경보·자동화재탐지설비의 90dB와 헷갈리지 말 것.',
+        '탐지부 거리는 “직선거리” 8m(4m) — “수평거리”가 아니다.',
+        '설치 제외 장소에 “환기구 등 공기가 들어오는 곳으로부터 1.5m 이내”가 들어간다.'
+      ]}
+    ]
+  },
+  {
+    id: 's4-10', title: '유도등 및 유도표지 (NFTC 303) — 종류 · 설치기준 · 전원 · 설치 제외', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>유도등</b>: 화재 시 피난을 유도하는 등. 정상상태에서는 상용전원으로 켜지고, 상용전원이 정전되면 <b>비상전원으로 자동 전환</b>되어 켜진다',
+        '<b>종류</b>: <b>피난구유도등</b>(피난구·출입구 표시), <b>통로유도등</b>(복도·거실·계단통로유도등), <b>객석유도등</b>, <b>유도표지</b>(피난구유도표지·통로유도표지), <b>피난유도선</b>(축광방식·광원점등방식)',
+        '<b>피난구유도등 설치 장소</b>: ① 옥내로부터 직접 지상으로 통하는 출입구 및 그 부속실 출입구 ② 직통계단·직통계단의 계단실 및 부속실 출입구 ③ 이들 출입구에 이르는 복도·통로 출입구 ④ 안전구획된 거실 출입구',
+        '<b>피난구유도등 높이</b>: 피난구의 <b>바닥으로부터 1.5m 이상</b>으로 출입구에 인접하도록. 피난층으로 향하는 피난구 위치를 안내하도록 출입구 인근 천장에 <b>면과 수직이 되도록 추가 설치</b>(입체형 예외), 추가 유도등은 피난구 방향 <b>화살표</b>를 함께 표시 ★2024.7.1',
+        '<b>복도통로유도등</b>: 복도에 설치, 피난구유도등이 설치된 출입구 맞은편 복도에는 <b>입체형 또는 바닥 설치</b>. 구부러진 모퉁이 및 보행거리 <b>20m마다</b>. 바닥으로부터 높이 <b>1m 이하</b>(지하층·무창층의 도매·소매시장, 여객자동차터미널, 지하역사, 지하상가는 복도·통로 중앙 바닥)',
+        '<b>거실통로유도등</b>: 거실의 통로에 설치(벽체 등으로 구획된 경우 복도통로유도등). 구부러진 모퉁이 및 보행거리 <b>20m마다</b>. 높이 <b>1.5m 이상</b>(기둥이 있으면 기둥 부분 1.5m 이하 가능)',
+        '<b>계단통로유도등</b>: 각 층의 경사로 참 또는 계단참마다(1개 층에 2 이상이면 2개의 계단참마다) 설치. 높이 <b>1m 이하</b>',
+        '<b>객석유도등</b>: 객석의 통로·바닥·벽에 설치. 경사로·수평로 부분은 식 (2.4.2)에 따른 개수(소수점 이하 1로 봄). 옥외 통로는 해당 통로 전체에 미칠 수 있는 개수',
+        '<b>유도표지</b>: 계단 설치를 제외하고 각 층 복도·통로 각 부분으로부터 하나의 유도표지까지 <b>보행거리 15m 이하</b>가 되는 곳과 구부러진 모퉁이 벽에 설치. 피난구유도표지는 <b>출입구 상단</b>, 통로유도표지는 <b>바닥으로부터 1m 이하</b>',
+        '<b>피난유도선</b>: 축광방식 — 바닥으로부터 높이 <b>50cm 이하</b> 또는 바닥 면, 표시부 <b>50cm 이내</b> 간격. 광원점등방식 — 높이 <b>1m 이하</b> 또는 바닥, 표시부 50cm 이내(곤란 시 1m 이내), 수신기 화재신호·수동조작으로 점등, 제어부 <b>0.8~1.5m</b>',
+        '<b>상용전원</b>: 축전지설비, 전기저장장치 또는 교류전압의 옥내간선, 전원까지의 배선은 전용',
+        '<b>비상전원</b>: <b>축전지</b>로 하며 유도등을 <b>20분 이상</b> 유효하게 작동시킬 수 있는 용량. 단 <b>11층 이상(지하층 제외), 지하층·무창층의 도매·소매시장·여객자동차터미널·지하역사·지하상가</b>는 피난층에 이르는 부분의 유도등을 <b>60분 이상</b>',
+        '<b>배선</b>: 인입선과 옥내배선은 <b>직접 연결</b>. 유도등은 점멸기를 설치하지 않고 <b>항상 점등</b>. 단 사람이 없거나 외부 빛으로 식별 가능한 곳, 공연장·암실, 관계인·종사원이 주로 사용하는 곳으로서 <b>3선식 배선</b>에 따라 상시 충전되는 구조면 예외',
+        '<b>3선식 배선</b>: 평상시 소등·비상전원 충전, 화재 신호 등으로 자동 점등. 내화배선 또는 내열배선. 점멸기를 설치한 경우 감지기·발신기 작동, 비상경보 발신기 작동, 정전·단선, 수동 점등, 자동소화설비 작동 시 자동 점등',
+        '<b>피난구유도등 설치 제외</b>: ① 바닥면적 <b>1,000㎡ 미만</b> 층으로서 옥내로부터 직접 지상으로 통하는 출입구(외부 식별이 용이한 경우) ② 대각선 길이 <b>15m 이내</b>인 구획된 실의 출입구 ③ 보행거리 <b>20m 이하</b>이고 비상조명등과 유도표지가 설치된 거실 출입구 ④ 출입구 <b>3개소 이상</b> 있는 거실로서 보행거리 <b>30m 이하</b>인 경우 주된 출입구 2개소 외의 출입구(유도표지 부착, 공연장·집회장·관람장·전시장·판매시설·운수시설·숙박시설·노유자시설·의료시설·장례식장 제외)',
+        '<b>통로유도등 설치 제외</b>: 구부러지지 않은 복도·통로로서 <b>길이 30m 미만</b>인 것, 또는 보행거리 <b>20m 미만</b>이고 연결된 출입구에 피난구유도등이 설치된 것',
+        '<b>객석유도등 설치 제외</b>: 주간에만 사용하고 채광이 충분한 객석 / 거실 각 부분에서 거실 출입구까지 보행거리 <b>20m 이하</b>이고 통로에 통로유도등이 설치된 객석',
+        '<b>유도표지 설치 제외</b>: 유도등이 적합하게 설치된 출입구·복도·계단 및 통로 / 설치 제외 대상 출입구·복도·계단 및 통로'
+      ]},
+      { t: 'cmp', title: '유도등 종류별 설치 높이·거리 한눈에', head: ['종류', '설치 위치·거리', '높이'], rows: [
+        ['피난구유도등', '출입구에 인접 · 추가로 출입구 인근 천장에 수직 설치', '<b>1.5m 이상</b>'],
+        ['복도통로유도등', '구부러진 모퉁이 및 보행거리 <b>20m마다</b>', '<b>1m 이하</b> (지경·무창 도매소매·터미널·지하역사·지하상가 → 바닥)'],
+        ['거실통로유도등', '구부러진 모퉁이 및 보행거리 <b>20m마다</b>', '<b>1.5m 이상</b> (기둥 1.5m 이하 가능)'],
+        ['계단통로유도등', '각 층 계단참마다(2개 이상이면 2개마다)', '<b>1m 이하</b>'],
+        ['유도표지', '보행거리 <b>15m 이하</b> · 구부러진 모퉁이 벽', '피난구유도표지 출입구 상단 · 통로유도표지 <b>1m 이하</b>'],
+        ['피난유도선(축광)', '바닥·50cm 이내 간격', '<b>50cm 이하</b>'],
+        ['피난유도선(광원점등)', '바닥·50cm(곤란 시 1m) 이내 간격 · 제어부 0.8~1.5m', '<b>1m 이하</b>']
+      ]},
+      { t: 'cmp', title: '유도등 전원·설치 제외 숫자', head: ['구분', '기준'], rows: [
+        ['비상전원 용량', '축전지 · <b>20분 이상</b> / 11층 이상(지하 제외)·지하·무창 도매소매·터미널·지하역사·지하상가 → <b>60분 이상</b>'],
+        ['상시 점등·3선식', '원칙 항상 점등 · 3선식은 상시 충전 후 자동 점등'],
+        ['피난구유도등 제외', '바닥 <b>1,000㎡ 미만</b> 층 직접 지상 출입구 / 대각선 <b>15m 이내</b> 실 / 보행 <b>20m 이하</b>+비상조명·유도표지 / 출입구 3개↑·보행 30m 이하 → 주된 2개 외'],
+        ['통로유도등 제외', '길이 <b>30m 미만</b> 곧은 복도·통로 / 보행 <b>20m 미만</b>+피난구유도등'],
+        ['객석유도등 제외', '주간 전용·채광 충분 / 보행 <b>20m 이하</b>+통로유도등']
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">피난구 1.5m 이상 / 복도·계단통로 1m 이하 / 거실통로 1.5m 이상</span> — 높이를 서로 바꿔 출제.',
+        '유도등 비상전원은 <b>20분</b>, 11층 이상(지하 제외)·지하·무창층 도매소매·터미널·지하역사·지하상가는 <b>60분</b> — 비상조명등도 같은 20분/60분.',
+        '유도표지는 보행거리 <b>15m 이하</b>, 통로유도등은 <b>20m마다</b> — 15와 20을 바꿔 놓는다.',
+        '피난구유도등 제외의 “바닥면적 1,000㎡ 미만·대각선 15m 이내·보행 20m 이하·출입구 3개소 이상·보행 30m 이하” 숫자 조합.',
+        '유도등은 원칙적으로 <b>점멸기 없이 항상 점등</b> — 3선식은 예외(평상시 소등·충전).'
+      ]}
+    ]
+  },
+  {
+    id: 's4-11', title: '비상조명등 · 휴대용비상조명등 (NFTC 304)', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>비상조명등</b>: 화재발생 등에 따른 정전 시 안전하고 원활한 피난활동을 할 수 있도록 거실·피난통로 등에 설치되어 <b>자동 점등</b>되는 조명등. <b>휴대용비상조명등</b>은 피난자가 <b>휴대할 수 있는</b> 조명등',
+        '<b>설치 장소</b>: 특정소방대상물의 <b>각 거실과 그로부터 지상에 이르는 복도·계단 및 그 밖의 통로</b>',
+        '<b>조도</b>: 비상조명등이 설치된 장소의 각 부분의 <b>바닥에서 1 lx 이상</b>',
+        '<b>예비전원 내장형</b>: 평상시 점등 여부를 확인할 수 있는 <b>점검스위치</b>를 설치하고, 유효하게 작동시킬 수 있는 용량의 축전지와 예비전원 충전장치를 내장',
+        '<b>예비전원 미내장형의 비상전원</b>: 자가발전설비, 축전지설비 또는 전기저장장치. ① 점검에 편리하고 화재·침수 피해 우려가 없는 곳 ② 상용전원 중단 시 <b>자동 전환</b> ③ 비상전원 설치장소는 다른 장소와 <b>방화구획</b> ④ 실내에 설치하면 그 실내에 비상조명등을 설치',
+        '<b>비상전원 용량</b>: 비상조명등을 <b>20분 이상</b> 유효하게 작동시킬 수 있는 용량. 단 <b>11층 이상(지하층 제외)</b>과 <b>지하층·무창층의 도매·소매시장, 여객자동차터미널, 지하역사, 지하상가</b>는 피난층에 이르는 부분의 비상조명등을 <b>60분 이상</b>',
+        '<b>휴대용비상조명등 설치 장소</b>: ① 숙박시설·다중이용업소 — 객실·영업장 안의 구획된 실마다 잘 보이는 곳(외부 설치 시 출입문 손잡이로부터 <b>1m 이내</b>)에 <b>1개 이상</b> ② 대규모점포·영화상영관 — 보행거리 <b>50m 이내마다 3개 이상</b> ③ 지하상가·지하역사 — 보행거리 <b>25m 이내마다 3개 이상</b>',
+        '<b>휴대용비상조명등 기준</b>: 설치 높이 바닥으로부터 <b>0.8m 이상 1.5m 이하</b>. 어둠속에서 위치 확인 가능. 사용 시 <b>자동 점등</b>. 외함은 <b>난연성능</b>. 건전지는 방전 방지조치, 충전식 배터리는 상시 충전. 용량은 <b>20분 이상</b>',
+        '<b>비상조명등 설치 제외</b>: ① 거실 각 부분으로부터 하나의 출입구에 이르는 <b>보행거리 15m 이내</b>인 부분 ② <b>의원·경기장·공동주택·의료시설·학교</b>의 거실',
+        '<b>휴대용비상조명등 설치 제외</b>: 지상 1층 또는 피난층으로서 복도·통로·창문 등 개구부를 통하여 피난이 용이한 경우, 숙박시설로서 복도에 비상조명등을 설치한 경우'
+      ]},
+      { t: 'cmp', title: 'NFTC 304 핵심 숫자', head: ['항목', '기준'], rows: [
+        ['조도', '바닥에서 <b>1 lx 이상</b>'],
+        ['비상전원 용량', '<b>20분 이상</b> / 11층 이상(지하 제외)·지하·무창 도매소매·터미널·지하역사·지하상가 → <b>60분 이상</b>'],
+        ['휴대용 — 숙박·다중이용업소', '구획된 실마다 <b>1개 이상</b> (외부는 손잡이 1m 이내)'],
+        ['휴대용 — 대규모점포·영화관', '보행거리 <b>50m 이내마다 3개 이상</b>'],
+        ['휴대용 — 지하상가·지하역사', '보행거리 <b>25m 이내마다 3개 이상</b>'],
+        ['휴대용 설치 높이', '<b>0.8~1.5m</b> · 사용 시 자동 점등 · 용량 20분 이상'],
+        ['설치 제외', '보행거리 <b>15m 이내</b> 부분 · 의원·경기장·공동주택·의료시설·학교의 거실']
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">비상조명등 조도는 바닥에서 1 lx 이상</span> — 10 lx·5 lx로 바꿔 출제.',
+        '휴대용비상조명등 3개 이상 기준: 대규모점포·영화관 <b>50m</b>, 지하상가·지하역사 <b>25m</b> — 숫자를 바꿔 놓는다.',
+        '비상조명등 설치 제외 “보행거리 15m 이내” — 유도등의 20m·30m와 헷갈리지 말 것.',
+        '비상전원 20분/60분 대상은 유도등(NFTC 303)과 <b>같다</b>.'
+      ]}
+    ]
+  },
+  {
+    id: 's4-12', title: '비상콘센트설비 (NFTC 504) — 전원 · 설치기준 · 보호함 · 절연', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>비상콘센트설비</b>: 화재 시 소화활동 등에 필요한 전원을 <b>전용회선</b>으로 공급하는 설비. “비상전원”은 상용전원 중단 시 자동으로 공급되는 전원',
+        '<b>전압 구분</b>: 저압 = 직류 1.5kV 이하·교류 1kV 이하 / 고압 = 직류 1.5kV 초과·교류 1kV 초과 7kV 이하 / 특고압 = 7kV 초과',
+        '<b>상용전원회로 배선</b>: 저압수전이면 <b>인입개폐기 직후</b>에서 분기, 고압·특고압수전이면 <b>전력용변압기 2차 측의 주차단기 1차 측 또는 2차 측</b>에서 분기하여 전용배선',
+        '<b>비상전원 설치 기준</b>: 지하층을 제외한 층수가 <b>7층 이상</b>으로서 연면적 <b>2,000㎡ 이상</b>이거나, 지하층 바닥면적 합계가 <b>3,000㎡ 이상</b>인 특정소방대상물 → 자가발전설비·비상전원수전설비·축전지설비·전기저장장치 (2 이상 변전소에서 공급받거나 자동 전환되는 상용전원이면 생략 가능)',
+        '<b>비상전원 용량</b>: 비상콘센트설비를 유효하게 <b>20분 이상</b> 작동시킬 수 있는 용량. 점검 편리·재해 우려 없는 곳, 상용전원 중단 시 자동 전환, 방화구획, 실내 설치 시 비상조명등 설치',
+        '<b>전원회로</b>: <b>단상교류 220V</b>, 공급용량 <b>1.5kVA 이상</b>. 전원회로는 <b>각 층에 2 이상</b>(설치해야 할 층의 비상콘센트가 1개면 1회로 가능). 주배전반에서 <b>전용회로</b>',
+        '<b>차단기·보호함</b>: 각 층 분기부에 분기배선용 차단기를 <b>보호함 안</b>에 설치. 콘센트마다 배선용 차단기 설치, 충전부 노출 금지. 개폐기에 “비상콘센트” 표시. 풀박스 등은 방청도장, 두께 <b>1.6mm 이상</b> 철판',
+        '<b>전용회로당 비상콘센트</b>: <b>10개 이하</b>. 전선 용량은 각 비상콘센트(3개 이상이면 <b>3개</b>)의 공급용량을 합한 용량 이상',
+        '<b>플러그접속기</b>: <b>접지형 2극</b> 플러그접속기(KS C 8305)를 사용하고, 칼받이 접지극에는 접지공사',
+        '<b>설치 높이</b>: 바닥으로부터 <b>0.8m 이상 1.5m 이하</b>',
+        '<b>설치 위치</b>: 바닥면적 <b>1,000㎡ 미만</b> 층은 계단의 출입구(계단 2 이상이면 그중 1개)로부터 <b>5m 이내</b> / 바닥면적 <b>1,000㎡ 이상</b> 층은 각 계단 출입구 또는 계단부속실 출입구(계단 3 이상이면 그중 2개)로부터 <b>5m 이내</b>. 비상콘센트로부터 층 각 부분까지의 거리가 기준을 넘으면 추가 설치',
+        '<b>층 각 부분까지의 거리</b>: 지하상가 또는 지하층 바닥면적 합계가 <b>3,000㎡ 이상</b>인 것은 수평거리 <b>25m</b> / 그 밖은 <b>50m</b>',
+        '<b>절연</b>: 전원부와 외함 사이 절연저항은 <b>500V 절연저항계로 20MΩ 이상</b>. 절연내력은 정격전압 150V 이하이면 1,000V, 150V 초과이면 (정격전압×2 + 1,000)V의 실효전압을 <b>1분 이상</b> 견딜 것',
+        '<b>보호함</b>: 쉽게 개폐할 수 있는 문, 표면에 “비상콘센트” 표지, 상부에 <b>적색 표시등</b>(옥내소화전함 등과 겸용 가능)',
+        '<b>배선</b>: 전원회로는 <b>내화배선</b>, 그 밖의 배선은 내화배선 또는 내열배선'
+      ]},
+      { t: 'cmp', title: 'NFTC 504 핵심 숫자', head: ['항목', '기준'], rows: [
+        ['비상전원 설치 기준', '지하 제외 <b>7층 이상 & 연면적 2,000㎡ 이상</b> / 지하층 바닥 합계 <b>3,000㎡ 이상</b>'],
+        ['비상전원 용량', '<b>20분 이상</b>'],
+        ['전원회로', '단상교류 <b>220V</b> · <b>1.5kVA 이상</b> · 각 층 2 이상'],
+        ['전용회로당 비상콘센트', '<b>10개 이하</b> (전선 용량: 3개 이상이면 3개분 합 이상)'],
+        ['설치 높이', '<b>0.8~1.5m</b>'],
+        ['계단 출입구로부터', '<b>5m 이내</b> (1,000㎡ 미만 층: 계단 1개 / 1,000㎡ 이상 층: 계단 1개·3개 이상이면 2개)'],
+        ['층 각 부분까지 거리', '지하상가·지하층 바닥 3,000㎡ 이상 → <b>25m</b> / 그 외 <b>50m</b>'],
+        ['절연저항', '500V 절연저항계로 <b>20MΩ 이상</b>'],
+        ['절연내력', '150V 이하 1,000V / 150V 초과 2V+1,000V · <b>1분 이상</b>']
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">비상콘센트 설치대상(11층 이상·지하 3층 이상·지하 1,000㎡)과 비상전원 기준(7층·2,000㎡·지하 3,000㎡)을 바꿔 출제</span> — 문제가 “설치대상”인지 “비상전원”인지 먼저 확인.',
+        '전원회로는 <b>단상교류 220V·1.5kVA 이상</b> — “3상 380V”로 바꿔 놓는다.',
+        '전용회로당 비상콘센트는 <b>10개 이하</b>, 전선 용량은 <b>3개</b>분 합 이상.',
+        '층 각 부분까지 거리: 지하상가·지하층 바닥 3,000㎡ 이상은 <b>25m</b>, 나머지 <b>50m</b>.',
+        '절연저항 <b>20MΩ 이상</b>(500V 메거) — 감지기회로 0.1MΩ와 헷갈리지 말 것.'
+      ]}
+    ]
+  },
+  {
+    id: 's4-13', title: '무선통신보조설비 (NFTC 505) — 누설동축케이블 · 옥외안테나 · 증폭기', star: 2,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>무선통신보조설비</b>: 화재 시 소방대의 무선통신이 음영지역에서도 원활하도록 돕는 소화활동설비. 구성: 누설동축케이블, 안테나, 분배기, 분파기, 혼합기, 증폭기, 무선중계기, 옥외안테나',
+        '<b>설치대상</b>(시행령 별표4 제5호 마목): 지하상가 <b>1,000㎡ 이상</b> / 지하층 바닥면적 합계 <b>3,000㎡ 이상</b> 또는 지하층 <b>3층 이상 & 지하층 바닥면적 합계 1,000㎡ 이상</b> → 지하층 모든 층 / 터널 <b>500m 이상</b> / 지하구 중 <b>공동구</b> / <b>30층 이상</b>으로서 16층 이상 부분의 모든 층',
+        '<b>설치 제외</b>: 지하층으로서 특정소방대상물의 바닥부분 <b>2면 이상이 지표면과 동일</b>하거나 지표면으로부터의 깊이가 <b>1m 이하</b>인 경우 → 해당 층에 한해 설치하지 않을 수 있다',
+        '<b>누설동축케이블</b>: 동축케이블 외부도체에 가느다란 홈을 만들어 전파가 새어나가도록 한 케이블. <b>소방전용주파수대</b>에 적합한 소방전용(소방대 상호 연락에 지장 없는 경우 다른 용도와 겸용 가능)',
+        '누설동축케이블·동축케이블은 <b>난연성 또는 이와 동등 이상</b>(2026.12.24 개정, 구: 불연 또는 난연성), 습기 등에 특성이 변질되지 않는 것. 노출 설치 시 피난·통행에 장애 없도록',
+        '케이블은 피복이 소실되어도 본체가 떨어지지 않도록 <b>4m 이내마다</b> 금속제·자기제 지지금구로 고정(불연재료로 구획된 반자 안 제외). 고압 전로로부터 <b>1.5m 이상</b> 떨어진 위치(정전기 차폐장치 유효 설치 시 예외)',
+        '누설동축케이블 끝부분에는 <b>무반사 종단저항</b>을 견고하게. 누설동축케이블·동축케이블 임피던스는 <b>50Ω</b>, 이에 접속하는 안테나·분배기 등도 50Ω',
+        '<b>옥외안테나</b>: 건축물·지하가·터널·공동구의 <b>출입구 및 출입구 인근</b>에서 통신이 가능한 장소. 견고하고 파손 우려 없는 곳에 설치, 가까운 보기 쉬운 곳에 “무선통신보조설비 안테나” 표시와 <b>통신 가능거리</b> 표지. 상시 근무 장소에 <b>옥외안테나 위치표시도</b> 비치',
+        '<b>분배기·분파기·혼합기</b>: 먼지·습기·부식에 이상 없고, <b>임피던스 50Ω</b>, 점검 편리하고 화재 피해 우려 없는 곳',
+        '<b>증폭기·무선중계기</b>: 상용전원은 축전지설비·전기저장장치 또는 교류전압 옥내간선, 전용배선. 증폭기 전면에 전원 정상 여부 표시장치. <b>증폭기 비상전원 용량 = 무선통신보조설비를 유효하게 30분 이상 작동</b>. 전파법 적합성평가 제품, 디지털 무전기에 지장 없도록',
+        '<b>통신 가능 범위</b>: 누설동축케이블·안테나가 설치된 층은 모든 부분(계단실·승강기·별도 구획된 실 포함)에서 유효하게 통신 가능. 옥외안테나와 건물 내부 무전기, 내부 무전기 상호 간, 방재실 간 통신 가능'
+      ]},
+      { t: 'cmp', title: 'NFTC 505 핵심 숫자', head: ['항목', '기준'], rows: [
+        ['케이블 지지금구 고정', '<b>4m 이내마다</b> (불연재료 구획 반자 안 제외)'],
+        ['고압 전로 이격', '<b>1.5m 이상</b>'],
+        ['임피던스', '케이블·안테나·분배기·분파기·혼합기 모두 <b>50Ω</b>'],
+        ['설치 제외', '지하층 바닥 2면 이상이 지표면 동일 또는 깊이 <b>1m 이하</b>'],
+        ['증폭기 비상전원', '<b>30분 이상</b>'],
+        ['케이블 난연성', '<b>난연성 또는 동등 이상</b> (2026.12.24 개정)'],
+        ['설치대상', '지하상가 1,000㎡↑ / 지하 3,000㎡↑ or 지하 3층↑ & 1,000㎡↑ / 터널 500m↑ / 공동구 / 30층↑ 중 16층↑']
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">증폭기 비상전원은 30분 이상</span> — 다른 설비(60분+10분, 20분)와 다른 유일한 30분.',
+        '케이블 지지금구는 <b>4m 이내마다</b>, 고압 전로로부터 <b>1.5m 이상</b> — 숫자를 바꿔 출제.',
+        '임피던스는 전부 <b>50Ω</b> — 75Ω으로 바꿔 놓는 보기 주의.',
+        '설치 제외: 지하층 바닥 <b>2면 이상</b>이 지표면과 같거나 깊이 <b>1m 이하</b>.',
+        '2026.12.24 개정으로 케이블은 “불연 또는 난연성” → <b>“난연성 또는 이와 동등 이상”</b>.'
+      ]}
+    ]
+  },
+  {
+    id: 's4-14', title: '비상전원설비 · 축전지 · 비상전원수전설비 (NFTC 602 등)', star: 2,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>비상전원의 종류</b>: 자가발전설비, 축전지설비, 전기저장장치, <b>비상전원수전설비</b>. 소방시설별 NFTC에서 요구하는 용량·시간이 따로 정해져 있다',
+        '<b>비상전원수전설비(NFTC 602)</b>: 화재 시 상용전원이 공급되는 시점까지만 비상전원으로 적용할 수 있는 설비로서, 상용전원의 <b>안전성과 내화성능을 향상</b>시킨 설비',
+        '<b>인입선·인입구 배선</b>: 인입선은 화재가 발생할 경우에도 화재로 인한 손상을 받지 않도록 설치. <b>인입구 배선은 내화배선</b>',
+        '<b>고압·특고압 수전</b>: <b>방화구획형·옥외개방형·큐비클형</b>. ① 전용의 방화구획 내 설치 ② 소방회로배선은 일반회로배선과 불연성 격벽으로 구획(15cm 이상 떨어져 설치하면 예외) ③ 일반회로 사고에도 소방회로에 계속 전원 공급 ④ 소방회로용 개폐기·과전류차단기에 “소방시설용” 표시',
+        '<b>큐비클형</b>: 전용·공용 큐비클식. 외함은 두께 <b>2.3mm 이상</b> 강판, 개구부에는 <b>60분+·60분·30분 방화문</b>. 외함 바닥에서 <b>10cm(충전부 15cm) 이상</b> 높이, 외함·프레임에 견고히 고정. 자연환기구 개구부 면적 합계는 외함 한 면 해당 면적의 3분의 1 이하',
+        '<b>저압 수전</b>: <b>전용배전반(1·2종)·전용분전반(1·2종)·공용분전반(1·2종)</b>. 1종 배전반·분전반 외함 <b>1.6mm(전면판·문 2.3mm) 이상</b> 강판 + 내열·단열재. 2종은 외함 <b>1.0mm</b>(전면 면적 1,000~2,000㎠ 1.2mm, 2,000㎠ 초과 1.6mm), 120℃에서 이상 없는 전압계·전류계 노출 가능, 배선용 불연전용실 내 설치',
+        '<b>공용 배전반·분전반</b>: 소방회로와 일반회로의 배선·배선용 기기를 불연재료로 구획. 일반회로 과부하·지락·단락에도 소방회로에 계속 전원 공급. 소방회로용 개폐기·과전류차단기에 “소방시설용” 표시',
+        '<b>축전지</b>: 연축전지·알칼리축전지. 충전 시 전기에너지를 화학에너지로, 방전 시 화학에너지를 전기에너지로. 과충전·과방전을 피하고 환기가 잘 되는 곳에 설치',
+        '<b>축전지 용량</b>: <span class="b">C = (1/L) × K × I</span> [Ah] (L: 보수율, 보통 0.8 / K: 용량환산시간 [h] / I: 방전전류 [A]). 초기 용량 = 방전전류 × 방전시간으로 검산',
+        '<b>자가발전설비</b>: 상용전원 정전 시 자동으로 기동해 소방시설에 전원 공급. 유류 저장탱크·냉각수·기동용 축전지는 정기 점검. 비상전원으로 쓸 때는 각 설비의 NFTC 용량 기준을 충족해야 한다'
+      ]},
+      { t: 'cmp', title: '비상전원수전설비(NFTC 602) 숫자 한눈에', head: ['구분', '기준'], rows: [
+        ['인입구 배선', '<b>내화배선</b>'],
+        ['고압·특고압 수전', '방화구획형·옥외개방형·<b>큐비클형</b>'],
+        ['큐비클 외함 두께', '<b>2.3mm 이상</b> 강판 · 방화문 60분+·60분·30분'],
+        ['큐비클 내부 높이', '외함 바닥에서 <b>10cm(충전부 15cm) 이상</b>'],
+        ['저압 수전 (1종)', '외함 <b>1.6mm</b> (전면판·문 <b>2.3mm</b>)'],
+        ['저압 수전 (2종)', '외함 <b>1.0mm</b> (1,000~2,000㎠ 1.2mm, 2,000㎠ 초과 1.6mm) · 120℃ 전압계·전류계'],
+        ['공통 표시', '소방회로용 개폐기·과전류차단기에 <b>“소방시설용”</b>'],
+        ['축전지 용량', '<b>C = (1/L)·K·I [Ah]</b> (L: 보수율 0.8, K: 용량환산시간, I: 방전전류)']
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">큐비클 외함 2.3mm / 1종 1.6mm(문 2.3mm) / 2종 1.0mm</span> — 숫자를 서로 바꿔 출제.',
+        '고압·특고압 수전은 방화구획형·옥외개방형·큐비클형, 저압 수전은 전용·공용 배전반·분전반(1·2종).',
+        '“소방시설용” 표시는 소방회로용 <b>개폐기·과전류차단기</b>에 한다.',
+        '축전지 용량식 <b>C = (1/L)×K×I</b>에서 L은 보수율(0.8) — 나누기가 아니라 곱하기로 바꿔 놓는 보기 주의.'
+      ]}
+    ]
+  },
+  {
+    id: 's4-15', title: '배선 기준 — 내화배선 · 내열배선 · 절연저항 · 가닥수 기초', star: 2,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>공통 원칙</b>: 소방전기시설의 <b>전원회로 배선은 내화배선</b>, 그 밖의 배선은 <b>내화배선 또는 내열배선</b> (비상방송·비상경보·자동화재탐지·비상콘센트 모두 같음). 유도등 3선식 배선도 내화 또는 내열배선',
+        '<b>내화배선</b>: 내화전선(예: 450/750V 저독성 난연 가교 폴리올레핀 절연전선 HFIX, 0.6/1kV 가교 폴리에틸렌 절연 저독성 난연 폴리올레핀 시스 전력 케이블, 내열성 실리콘 고무 절연전선 180℃, 버스덕트 등)을 <b>금속관·2종 금속제 가요전선관·합성수지관</b>에 수납하여 내화구조 벽·바닥에 표면으로부터 <b>25mm 이상</b> 깊이로 매설하거나, 케이블트레이·배선전용실 등에 설치',
+        '<b>내화전선의 성능</b>: KS C IEC 60331-1(온도 <b>830℃</b> / 가열시간 <b>120분</b>) 이상 + 난연성능 KS C IEC 60332-3-24 이상',
+        '<b>내열배선</b>: 같은 전선을 <b>금속관·금속제 가요전선관·금속덕트 또는 불연성 덕트</b>에 설치하는 공사 방법 등. 내화배선보다 완화된 기준',
+        '<b>절연저항</b>: 감지기회로·부속회로의 전로와 대지 사이 및 배선 상호 간 절연저항은 1경계구역마다 <b>직류 250V 절연저항계</b>로 <b>0.1MΩ 이상</b>. 전원회로는 전기설비기술기준에 따른다',
+        '<b>다른 전선과의 이격</b>: 소방전기시설 배선은 다른 전선과 별도의 관·덕트·몰드·풀박스에 설치. 단 <b>60V 미만</b>의 약전류회로에 쓰는 전선으로 각각의 전압이 같을 때는 예외',
+        '<b>전원과 표시</b>: 상용전원은 축전지설비·전기저장장치·교류전압 옥내간선에서 전용배선으로. 개폐기에는 설비 이름을 표시(“자동화재탐지설비용”, “비상방송설비용”, “비상콘센트” 등)',
+        '<b>감지기 회로 배선</b>: <b>송배선식</b>. 아날로그식·다신호식·R형은 실드선 등 전자파 방해를 받지 않는 선. P형·G.P형은 하나의 공통선에 접속하는 경계구역 <b>7개 이하</b>',
+        '<b>전로저항·전압</b>: 감지기회로 전로저항 <b>50Ω 이하</b>, 종단 감지기 배선 전압은 감지기 정격전압의 <b>80% 이상</b>',
+        '<b>가닥수 기초(실기 연계 개념)</b>: 자동화재탐지설비 <b>P형 기본 6가닥</b> = 회로공통·경종표시등 공통·표시등·발신기·경종·회로. <b>R형 기본 4가닥</b> = 전원 2 + 신호(통신) 2',
+        '<b>가닥수 증감</b>: 회로선(지구선·경계구역·종단저항·발신기 세트)마다 1가닥씩 추가, 회로공통선은 회로선 <b>7개 초과 시마다</b> 1가닥 추가. 우선경보방식은 경종선이 지상층은 층마다 1가닥, 지하층은 1가닥',
+        '<b>감지기 가닥수(지선)</b>: 송배선식 2가닥(루프식 2가닥, 기타 4가닥), 교차회로방식 4가닥(루프식 4가닥, 기타 8가닥)'
+      ]},
+      { t: 'cmp', title: '내화배선 · 내열배선 비교', head: ['구분', '내화배선', '내열배선'], rows: [
+        ['쓰이는 곳', '전원회로 (필수)', '그 밖의 배선 (내화 대신 가능)'],
+        ['전선', 'HFIX, 가교폴리에틸렌 절연 저독성 난연 폴리올레핀 시스 케이블, 내열성 실리콘 고무 절연전선(180℃), 버스덕트 등', '같은 전선 사용'],
+        ['공사방법', '금속관·2종 금속제 가요전선관·합성수지관에 수납, 내화구조 벽·바닥에 <b>25mm 이상</b> 매설 또는 케이블트레이 등', '금속관·금속제 가요전선관·금속덕트·불연성 덕트 공사 등'],
+        ['성능(내화전선)', 'KS C IEC 60331-1 <b>830℃ / 120분</b> + 난연 KS C IEC 60332-3-24', '내열 성능 이상'],
+        ['절연저항', 'DC 250V 절연저항계로 <b>0.1MΩ 이상</b> (1경계구역마다)', '동일']
+      ]},
+      { t: 'cmp', title: '가닥수 기초 (실기 연계)', head: ['구분', '기본 가닥수', '구성'], rows: [
+        ['자탐 P형 수신기 ↔ 발신기', '<b>6가닥</b>', '회로공통·경종표시등 공통·표시등·발신기·경종·회로'],
+        ['자탐 R형 수신기 ↔ 중계기', '<b>4가닥</b>', '전원 2 + 신호(통신) 2'],
+        ['감지기 회로 (송배선식)', '2가닥', '루프식 2가닥 / 기타 4가닥'],
+        ['감지기 회로 (교차회로방식)', '4가닥', '루프식 4가닥 / 기타 8가닥'],
+        ['옥내소화전 (수압개폐·자동)', '2가닥', '공통 + 기동표시등'],
+        ['옥내소화전 (ON-OFF·수동)', '4가닥', '공통 + ON + OFF + 기동표시등']
+      ], note: '가닥수는 주로 실기(필답·도면)에서 계산하지만, 필기에서도 감지기 회로 송배선·공통선 경계구역 7개 이하 기준과 함께 자주 나온다.'},
+      { t: 'trap', items: [
+        '<span class="mark">전원회로 = 내화배선, 그 밖의 배선 = 내화 또는 내열배선</span> — “모든 배선 내화배선”은 오답(완화 기준 확인).',
+        '내화전선 성능은 <b>830℃·120분</b>(KS C IEC 60331-1), 매설 깊이는 <b>25mm 이상</b>.',
+        '절연저항은 <b>DC 250V 절연저항계·0.1MΩ 이상</b>(1경계구역마다) — 500V 메거(비상콘센트 20MΩ)와 구분.',
+        'P형·G.P형 공통선 접속 경계구역 <b>7개 이하</b>, 감지기회로 전로저항 <b>50Ω 이하</b>, 종단 감지기 전압 <b>정격의 80% 이상</b>.',
+        '60V 미만 약전류회로는 동일 전압이면 다른 전선과 같은 관에 넣을 수 있다(예외).'
+      ]}
+    ]
+  },
+  {
+    id: 's4-16', title: '4과목 핵심 숫자 총정리 — 설비별 비교표 (시험 직전 5분)', star: 3,
+    blocks: [
+      { t: 'cmp', title: '설비별 음향·거리·높이 총정리', head: ['설비', '음향·표시', '거리', '높이'], rows: [
+        ['비상경보설비 (NFTC 201)', '90dB 이상(1m) · 정격전압 80%', '지구음향장치·발신기 수평 25m / 복도 보행 40m', '발신기 0.8~1.5m · 표시등 15°·10m·적색'],
+        ['자동화재탐지설비 (NFTC 203)', '90dB 이상(1m) · 정격전압 80% · 시각경보장치', '지구음향장치 25m · 발신기 수평 25m·보행 40m · 벽·보 0.6m · 공기유입구 1.5m', '수신기·발신기 0.8~1.5m · 시각경보장치 2~2.5m(천장 2m 이하 0.15m)'],
+        ['비상방송설비 (NFTC 202)', '확성기 3W(실내 1W) 이상 · 정격전압 80% · 자동개시 10초 이내', '확성기 수평 25m', '조작부 0.8~1.5m'],
+        ['자동화재속보설비 (NFTC 204)', '소방관서 통보 20초 이내·3회 이상', '—', '조작스위치 0.8~1.5m'],
+        ['누전경보기 (NFTC 205)', '음향장치 수위실 등 상시 근무 장소', '변류기 옥외 인입선 제1지점 부하 측·제2종 접지선 측', '—'],
+        ['가스누설경보기 (NFTC 206)', '70dB 이상(1m)', '가스연소기 중심 8m(무거운 가스 4m)', '탐지부 천장 0.3m 이하(무거운 가스 바닥 0.3m 이하) · 수신부 0.8~1.5m'],
+        ['유도등·유도표지 (NFTC 303)', '정전 시 비상전원 자동 전환', '통로유도등 20m마다 · 유도표지 15m 이하', '피난구 1.5m↑ · 복도·계단 1m↓ · 거실 1.5m↑'],
+        ['비상조명등 (NFTC 304)', '바닥 조도 1 lx 이상', '휴대용: 대규모점포·영화관 50m·지하상가 25m마다 3개', '휴대용 0.8~1.5m'],
+        ['비상콘센트 (NFTC 504)', '220V·1.5kVA 이상·전용회로 10개 이하', '계단 출입구 5m 이내 · 층 각 부분 25m(지하 3,000㎡↑)/50m', '0.8~1.5m'],
+        ['무선통신보조 (NFTC 505)', '증폭기 비상전원 30분', '케이블 4m마다 고정 · 고압 전로 1.5m 이격', '—']
+      ]},
+      { t: 'cmp', title: '설비별 비상전원 용량 한눈에', head: ['설비', '비상전원 용량'], rows: [
+        ['비상경보설비 (NFTC 201)', '감시 <b>60분</b> + 경보 <b>10분 이상</b>'],
+        ['자동화재탐지설비 (NFTC 203)', '감시 <b>60분</b> + 경보 <b>10분 이상</b>'],
+        ['비상방송설비 (NFTC 202)', '감시 <b>60분</b> + 경보 <b>10분 이상</b>'],
+        ['자동화재속보설비 (NFTC 204)', '감시 <b>60분</b> + 통보 <b>10분 이상</b> (성능인증)'],
+        ['유도등 (NFTC 303)', '축전지 · <b>20분 이상</b> / 11층↑(지하 제외)·지하·무창 도매소매·터미널·지하역사·지하상가 → <b>60분</b>'],
+        ['비상조명등 (NFTC 304)', '<b>20분 이상</b> / 11층↑·지하·무창 도매소매·터미널·지하역사·지하상가 → <b>60분</b>'],
+        ['비상콘센트 (NFTC 504)', '<b>20분 이상</b>'],
+        ['무선통신보조설비 증폭기 (NFTC 505)', '<b>30분 이상</b>']
+      ]},
+      { t: 'cmp', title: '“0.8~1.5m” 설치 높이 일람', head: ['설비', '대상'], rows: [
+        ['자동화재탐지설비', '수신기 조작 스위치, 발신기 조작 스위치'],
+        ['비상경보설비', '발신기 조작 스위치'],
+        ['비상방송설비', '조작부 조작 스위치'],
+        ['자동화재속보설비', '조작 스위치'],
+        ['가스누설경보기', '수신부 조작 스위치'],
+        ['비상콘센트설비', '비상콘센트 본체'],
+        ['비상조명등', '휴대용비상조명등'],
+        ['유도등', '피난유도선 제어부 (광원점등방식)'],
+        ['참고', '종단저항 전용함은 <b>1.5m 이내</b>(0.8m 이상 아님)']
+      ]},
+      { t: 'trap', title: '⚠️ 4과목 함정 Best 12', items: [
+        '비상콘센트 <b>설치대상(11층·지하 3층·1,000㎡)</b> vs <b>비상전원 기준(7층·2,000㎡·지하 3,000㎡)</b> — 구분.',
+        '경계구역 <b>600㎡·50m / 1,000㎡ / 500㎡(2층) / 45m(계단)</b> — 숫자 조합.',
+        '감지기 부착높이 <b>4·8·15·20m</b> — 8m 이상은 스포트형 열감지기 불가, 3종 연기감지기는 4m 미만 전용.',
+        '지하주차장 보 <b>30cm·40%</b>, 전기자동차 충전구역 연기감지기(아날로그) — 2026.3.1 신설.',
+        '우선경보 <b>11층(공동주택 16층)</b>, 발화층+직상 <b>4개 층</b>. 비상방송 자동개시 <b>10초</b>, 속보 <b>20초</b>.',
+        '음향장치 <b>90dB(1m)</b>, 가스누설경보기 <b>70dB(1m)</b>, 시각경보장치 높이 <b>2~2.5m</b>.',
+        '유도등 <b>20분/60분</b>, 11층 이상(지하 제외)·지하·무창 도매소매·터미널·지하역사·지하상가가 60분.',
+        '유도표지 <b>15m 이하</b>, 통로유도등 <b>20m마다</b>, 비상조명등 제외 <b>15m 이내</b>.',
+        '비상콘센트 <b>220V·1.5kVA·10개 이하·5m 이내·25m/50m·20MΩ</b>.',
+        '누전경보기 설치대상 <b>100A 초과</b>, 등급 <b>60A 초과=1급</b>, 전원 <b>15A 이하</b>, 공칭작동전류 <b>200mA 이하</b>.',
+        '무선통신보조설비 <b>50Ω·4m·1.5m·30분</b>, 전부 불연 또는 난연성 → <b>난연성 또는 동등 이상</b>(2026.12.24).',
+        '배선: 전원회로 <b>내화배선</b>, 그 밖은 내화 또는 내열배선 · 절연저항 <b>DC 250V·0.1MΩ 이상</b> · 전로저항 <b>50Ω 이하</b> · 공통선 경계구역 <b>7개 이하</b>.'
+      ]}
+    ]
+  }
+);
+
+</script>
+<script>
+(function(){
+  'use strict';
+  var DATA = window.FE_DATA || [];
+  var LS_KEY = 'feConceptsLearned_v1';
+  var SUBJECTS = {};
+  DATA.forEach(function(s){ SUBJECTS[s.id] = s; });
+  var learned = {};
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if(raw){ JSON.parse(raw).forEach(function(id){ learned[id] = 1; }); }
+  }catch(e){ learned = {}; }
+
+  var state = { tab: 'all', q: '', hideDone: false };
+  var uid = 0;
+  var allItems = []; // {cid, subject, li, input}
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function norm(s){ return String(s).toLowerCase().replace(/\s+/g,''); }
+
+  function renderBlock(b, subjId, sec){
+    if(b.t === 'ul'){
+      var h = '<ul class="cl">';
+      b.items.forEach(function(html){
+        var cid = subjId + '-' + (++uid);
+        var done = !!learned[cid];
+        h += '<li class="ci'+(done?' done':'')+'" data-cid="'+cid+'">'+
+             '<label><input type="checkbox" data-cid="'+cid+'" data-subj="'+subjId+'"'+(done?' checked':'')+'>'+
+             '<span class="box"></span><span class="txt">'+html+'</span></label></li>';
+      });
+      return h + '</ul>';
+    }
+    if(b.t === 'p'){ return '<p class="blk-p">'+b.html+'</p>'; }
+    if(b.t === 'fx'){
+      var s = '<div class="fx"><div class="fx-t">'+(b.title||'핵심 공식·숫자')+'</div><ul>';
+      b.items.forEach(function(it){ s += '<li>'+it+'</li>'; });
+      return s + '</ul></div>';
+    }
+    if(b.t === 'trap'){
+      var t = '<div class="trap"><div class="trap-t">'+(b.title||'⚠️ 기출문제 자주 나오는 함정')+'</div><ul>';
+      b.items.forEach(function(it){ t += '<li>'+it+'</li>'; });
+      return t + '</ul></div>';
+    }
+    if(b.t === 'table' || b.t === 'cmp'){
+      var cls = b.t === 'cmp' ? 'tblwrap cmp' : 'tblwrap';
+      var title = b.t === 'cmp' ? (b.title || '📊 한눈에 비교표') : (b.title || '표');
+      var icon = b.t === 'cmp' ? '' : '📋 ';
+      var o = '<div class="'+cls+'"><div class="tbl-h">'+(b.t==='cmp'?'':'📋 ')+title+'<span class="tbl-hint">옆으로 밀면 전체 표 →</span></div><div class="tbl-scroll"><table>';
+      if(b.head){
+        o += '<thead><tr>';
+        b.head.forEach(function(c){ o += '<th>'+c+'</th>'; });
+        o += '</tr></thead>';
+      }
+      o += '<tbody>';
+      b.rows.forEach(function(r){
+        o += '<tr>';
+        r.forEach(function(c){ o += '<td>'+c+'</td>'; });
+        o += '</tr>';
+      });
+      o += '</tbody></table></div>';
+      if(b.note){ o += '<div class="tbl-note">'+b.note+'</div>'; }
+      return o + '</div>';
+    }
+    return '';
+  }
+
+  function render(){
+    var app = document.getElementById('app');
+    var html = '';
+    DATA.forEach(function(subj){
+      html += '<section class="intro '+subj.id+'" data-intro="'+subj.id+'" id="intro-'+subj.id+'">'+
+        '<div class="intro-top"><span class="sb">'+subj.num+'</span><h2>'+subj.name+'</h2></div>'+
+        '<p class="desc">'+subj.desc+'</p>'+
+        '<div class="prog big"><div class="prog-fill" data-bar="'+subj.id+'"></div></div>'+
+        '<div class="stat"><span>암기 <b data-cnt="'+subj.id+'">0 / 0</b></span><span>·</span><span>'+subj.sections.length+'개 섹션</span><span>·</span><span>'+subj.note+'</span></div>'+
+        '</section>';
+      subj.sections.forEach(function(sec, i){
+        var cidStart = uid + 1;
+        var body = '';
+        if(sec.lead){ body += '<div class="sec-lead">'+sec.lead+'</div>'; }
+        sec.blocks.forEach(function(b){ body += renderBlock(b, subj.id, sec); });
+        var n = uid - cidStart + 1;
+        var stars = sec.star ? '★'.repeat(sec.star) + '<span style="opacity:.25">' + '★'.repeat(3-sec.star) + '</span>' : '';
+        html += '<article class="sec open" data-subject="'+subj.id+'" data-sec="'+sec.id+'" id="sec-'+sec.id+'">'+
+          '<button class="sec-h" aria-expanded="true" type="button">'+
+            '<span class="sec-num">'+String(i+1).padStart(2,'0')+'</span>'+
+            '<span class="sec-t">'+sec.title+'</span>'+
+            '<span class="stars">'+stars+'</span>'+
+            '<span class="sec-meta"><span class="sec-cnt" data-seccnt="'+sec.id+'">0/'+n+'</span><span class="chev">▾</span></span>'+
+          '</button>'+
+          '<div class="sec-b">'+body+'</div>'+
+        '</article>';
+      });
+    });
+    html += '<div class="empty" id="empty"><span class="big">🔍</span>검색 결과가 없어요. 다른 키워드로 찾아보세요.<br><span class="small">예: 분말 · 레이놀즈 · NPSH · 지정수량 · 스프링클러</span></div>';
+    app.innerHTML = html;
+
+    // collect inputs & cache normalized text
+    document.querySelectorAll('li.ci').forEach(function(li){
+      var inp = li.querySelector('input');
+      allItems.push({ cid: inp.dataset.cid, subj: inp.dataset.subj, li: li, input: inp });
+    });
+    document.querySelectorAll('.sec').forEach(function(card){
+      card.dataset.q = norm(card.textContent);
+      var subj = SUBJECTS[card.dataset.subject];
+      card.dataset.subjName = subj.num + ' ' + subj.name;
+    });
+  }
+
+  function readQuery(){
+    return document.getElementById('q').value.trim();
+  }
+
+  function clearMarks(card){
+    card.querySelectorAll('mark.hl').forEach(function(m){
+      var p = m.parentNode;
+      p.replaceChild(document.createTextNode(m.textContent), m);
+      p.normalize();
+    });
+  }
+
+  function markText(card, qRaw){
+    if(!qRaw) return;
+    var q = qRaw.toLowerCase();
+    var walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(node){
+        if(!node.nodeValue || node.nodeValue.toLowerCase().indexOf(q) === -1) return NodeFilter.FILTER_REJECT;
+        var p = node.parentNode;
+        if(!p || /^(SCRIPT|STYLE|MARK|TEXTAREA)$/.test(p.nodeName)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      var text = node.nodeValue;
+      var low = text.toLowerCase();
+      var frag = document.createDocumentFragment();
+      var pos = 0, idx;
+      while((idx = low.indexOf(q, pos)) !== -1){
+        if(idx > pos) frag.appendChild(document.createTextNode(text.slice(pos, idx)));
+        var mk = document.createElement('mark');
+        mk.className = 'hl';
+        mk.textContent = text.slice(idx, idx + q.length);
+        frag.appendChild(mk);
+        pos = idx + q.length;
+      }
+      if(pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  function applyFilters(){
+    var qRaw = readQuery();
+    var q = norm(qRaw);
+    state.q = qRaw;
+    var cards = document.querySelectorAll('.sec');
+    var intros = document.querySelectorAll('.intro');
+    var visibleSections = 0, visibleItems = 0, matchedItems = 0;
+
+    intros.forEach(function(el){
+      var show = !q && (state.tab === 'all' || state.tab === el.dataset.intro);
+      el.style.display = show ? '' : 'none';
+    });
+
+    cards.forEach(function(card){
+      var okTab = (state.tab === 'all' || card.dataset.subject === state.tab);
+      var okQ = !q || card.dataset.q.indexOf(q) !== -1;
+      var show = okTab && okQ;
+      var itemLis = card.querySelectorAll('li.ci');
+      var anyItemVisible = false;
+
+      itemLis.forEach(function(li){
+        var hiddenByDone = state.hideDone && li.classList.contains('done');
+        li.hidden = hiddenByDone;
+        if(!hiddenByDone && show) anyItemVisible = true;
+      });
+
+      if(itemLis.length > 0 && state.hideDone && !anyItemVisible){ show = false; }
+
+      card.hidden = !show;
+      clearMarks(card);
+
+      if(show){
+        visibleSections++;
+        visibleItems += card.querySelectorAll('li.ci:not([hidden])').length;
+        if(q){
+          itemLis.forEach(function(li){
+            if(!li.hidden && norm(li.textContent).indexOf(q) !== -1) matchedItems++;
+          });
+        }
+        if(q){
+          if(!card.classList.contains('open')){
+            card.dataset.forced = '1';
+            card.classList.add('open');
+            card.querySelector('.sec-h').setAttribute('aria-expanded','true');
+          }
+          markText(card, qRaw);
+        } else if(card.dataset.forced === '1'){
+          card.classList.remove('open');
+          card.querySelector('.sec-h').setAttribute('aria-expanded','false');
+          delete card.dataset.forced;
+        }
+      } else if(card.dataset.forced === '1' && q){
+        card.classList.remove('open');
+        delete card.dataset.forced;
+      }
+    });
+
+    var info = document.getElementById('searchinfo');
+    if(q){
+      info.innerHTML = '<b>'+esc(qRaw)+'</b> 검색 결과 · 섹션 <b>'+visibleSections+'</b>개 · 문장 일치 <b>'+matchedItems+'</b>개 <span class="small">(일치하는 섹션을 펼쳐 노란색으로 표시)</span>';
+    } else if(state.hideDone){
+      info.textContent = '아직 안 외운 항목만 표시 중 · ' + visibleSections + '개 섹션';
+    } else {
+      info.textContent = '';
+    }
+    document.getElementById('empty').classList.toggle('on', q !== '' && visibleSections === 0);
+  }
+
+  function updateProgress(){
+    var totals = {}, dones = {};
+    DATA.forEach(function(s){ totals[s.id] = 0; dones[s.id] = 0; });
+    var totalAll = 0, doneAll = 0;
+
+    allItems.forEach(function(it){
+      totals[it.subj]++;
+      totalAll++;
+      if(it.input.checked){ dones[it.subj]++; doneAll++; }
+    });
+
+    DATA.forEach(function(s){
+      var t = totals[s.id] || 0, d = dones[s.id] || 0;
+      var pct = t ? Math.round(d / t * 100) : 0;
+      document.querySelectorAll('[data-bar="'+s.id+'"]').forEach(function(el){ el.style.width = pct + '%'; });
+      document.querySelectorAll('[data-cnt="'+s.id+'"]').forEach(function(el){ el.textContent = d + ' / ' + t + ' (' + pct + '%)'; });
+    });
+
+    document.querySelectorAll('.sec').forEach(function(card){
+      var lis = card.querySelectorAll('li.ci');
+      var d = 0;
+      lis.forEach(function(li){ if(li.querySelector('input').checked) d++; });
+      var el = card.querySelector('[data-seccnt]');
+      if(el){
+        el.textContent = d + '/' + lis.length;
+        el.classList.toggle('full', lis.length > 0 && d === lis.length);
+      }
+    });
+
+    var allPct = totalAll ? Math.round(doneAll / totalAll * 100) : 0;
+    document.getElementById('overallBar').style.width = allPct + '%';
+    document.getElementById('overallPct').textContent = allPct + '%';
+    document.getElementById('overallCnt').textContent = doneAll + '/' + totalAll + ' 외웠음';
+  }
+
+  function save(){
+    try{
+      var ids = Object.keys(learned).filter(function(k){ return learned[k]; });
+      localStorage.setItem(LS_KEY, JSON.stringify(ids));
+    }catch(e){}
+  }
+
+  function bind(){
+    // accordion
+    document.getElementById('app').addEventListener('click', function(e){
+      var h = e.target.closest('.sec-h');
+      if(!h) return;
+      var card = h.closest('.sec');
+      var open = card.classList.toggle('open');
+      h.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(!open) delete card.dataset.forced;
+    });
+
+    // checkbox
+    document.getElementById('app').addEventListener('change', function(e){
+      var inp = e.target;
+      if(!inp.matches || !inp.matches('input[type=checkbox][data-cid]')) return;
+      var li = inp.closest('li.ci');
+      if(inp.checked){ learned[inp.dataset.cid] = 1; li.classList.add('done'); }
+      else { delete learned[inp.dataset.cid]; li.classList.remove('done'); }
+      save();
+      updateProgress();
+      if(state.hideDone){ applyFilters(); }
+    });
+
+    // search
+    var qi = document.getElementById('q');
+    var xb = document.getElementById('clearQ');
+    qi.addEventListener('input', function(){
+      xb.classList.toggle('on', qi.value.length > 0);
+      applyFilters();
+    });
+    xb.addEventListener('click', function(){
+      qi.value = '';
+      xb.classList.remove('on');
+      applyFilters();
+      qi.focus();
+    });
+
+    // tabs
+    document.getElementById('tabs').addEventListener('click', function(e){
+      var b = e.target.closest('.tab');
+      if(!b) return;
+      state.tab = b.dataset.tab;
+      document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on', t === b); });
+      applyFilters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // controls
+    document.getElementById('expandAll').addEventListener('click', function(){
+      document.querySelectorAll('.sec:not([hidden])').forEach(function(c){
+        c.classList.add('open'); delete c.dataset.forced;
+        c.querySelector('.sec-h').setAttribute('aria-expanded','true');
+      });
+    });
+    document.getElementById('collapseAll').addEventListener('click', function(){
+      document.querySelectorAll('.sec:not([hidden])').forEach(function(c){
+        c.classList.remove('open'); delete c.dataset.forced;
+        c.querySelector('.sec-h').setAttribute('aria-expanded','false');
+      });
+    });
+    document.getElementById('onlyTodo').addEventListener('click', function(){
+      state.hideDone = !state.hideDone;
+      this.classList.toggle('on', state.hideDone);
+      this.setAttribute('aria-pressed', state.hideDone ? 'true' : 'false');
+      applyFilters();
+    });
+    var resetBtn = document.getElementById('resetAll');
+    var resetTimer = null;
+    resetBtn.addEventListener('click', function(){
+      if(!resetBtn.dataset.armed){
+        resetBtn.dataset.armed = '1';
+        resetBtn.dataset.origLabel = resetBtn.textContent;
+        resetBtn.textContent = '한 번 더 탭하면 초기화';
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function(){
+          delete resetBtn.dataset.armed;
+          resetBtn.textContent = resetBtn.dataset.origLabel || '체크 초기화';
+        }, 4000);
+        return;
+      }
+      clearTimeout(resetTimer);
+      delete resetBtn.dataset.armed;
+      resetBtn.textContent = resetBtn.dataset.origLabel || '체크 초기화';
+      learned = {};
+      allItems.forEach(function(it){ it.input.checked = false; it.li.classList.remove('done'); });
+      save(); updateProgress(); applyFilters();
+    });
+  }
+
+  render();
+  bind();
+  updateProgress();
+  applyFilters();
+
+  // header summary numbers
+  var totalItems = allItems.length;
+  var totalSecs = document.querySelectorAll('.sec').length;
+  var hs = document.getElementById('heroStat');
+  if(hs){ hs.textContent = totalSecs + '개 섹션 · ' + totalItems + '개 암기항목 · 4과목'; }
+})();
+
+</script>
+</body>
+</html>
