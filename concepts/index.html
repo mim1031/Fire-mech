@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F6FB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>소방설비기사(기계) 필기 핵심개념 정리</title>
+<style>
+:root{
+  --bg:#F3F6FB;
+  --card:#FFFFFF;
+  --blue:#3B82F6;
+  --blue-d:#2563EB;
+  --blue-l:#DBEAFE;
+  --ink:#0F172A;
+  --ink2:#334155;
+  --muted:#64748B;
+  --line:#E2E8F0;
+  --line2:#EDF2F9;
+  --amber:#F59E0B;
+  --red:#EF4444;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 6px 18px rgba(30,64,175,.06);
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:15px;line-height:1.62;letter-spacing:-.01em;
+  -webkit-text-size-adjust:100%;
+}
+button{font:inherit;color:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:0 12px 60px}
+
+/* ===== Header ===== */
+.top{position:sticky;top:0;z-index:50;background:rgba(243,246,251,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,232,240,.9)}
+.top-in{max-width:820px;margin:0 auto;padding:10px 12px 8px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,#60A5FA,#2563EB);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 12px rgba(37,99,235,.35);flex:0 0 auto}
+.brand h1{font-size:17px;line-height:1.25;margin:0;font-weight:800;letter-spacing:-.03em}
+.brand h1 span{color:var(--blue-d)}
+.brand .sub{margin:1px 0 0;font-size:11.5px;color:var(--muted);line-height:1.3}
+.searchrow{display:flex;gap:8px;margin-top:9px}
+.searchbox{flex:1;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:0 10px;height:42px;box-shadow:0 1px 2px rgba(15,23,42,.03);transition:border-color .15s, box-shadow .15s}
+.searchbox:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.searchbox .ic{font-size:15px;opacity:.65}
+.searchbox input{flex:1;border:0;outline:0;background:transparent;font-size:15px;color:var(--ink);min-width:0;height:100%}
+.searchbox input::placeholder{color:#94A3B8;font-size:13.5px}
+.searchbox .x{border:0;background:#EEF2F7;color:#64748B;width:24px;height:24px;border-radius:50%;font-size:12px;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
+.searchbox .x.on{display:flex}
+.tabs{display:flex;gap:5px;margin-top:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--ink2);font-size:12.5px;font-weight:700;padding:7px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s;line-height:1.2;letter-spacing:-.02em}
+.tab small{font-weight:600;color:var(--muted);font-size:10.5px;margin-left:3px}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 10px rgba(59,130,246,.3)}
+.tab.on small{color:#DBEAFE}
+.topbar{display:flex;align-items:center;gap:8px;margin-top:8px}
+.topbar .prog{flex:1}
+.topbar .pct{font-size:12px;font-weight:800;color:var(--blue-d);min-width:34px;text-align:right}
+.topbar .cnt{font-size:11px;color:var(--muted);white-space:nowrap}
+
+/* ===== Progress ===== */
+.prog{height:7px;border-radius:99px;background:#E3EAF4;overflow:hidden}
+.prog-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#60A5FA,#2563EB);transition:width .35s ease}
+.prog.big{height:9px}
+
+/* ===== Controls ===== */
+.controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 6px}
+.ctl{border:1.5px solid var(--line);background:#fff;color:var(--ink2);font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:10px;cursor:pointer;transition:all .15s}
+.ctl:hover{border-color:#CBD5E1}
+.ctl.on{background:var(--blue-l);border-color:#93C5FD;color:var(--blue-d)}
+.ctl.danger{color:#B91C1C}
+.searchinfo{font-size:12px;color:var(--muted);margin:2px 2px 0;min-height:17px}
+.searchinfo b{color:var(--blue-d)}
+
+/* ===== Subject intro ===== */
+.intro{background:linear-gradient(135deg,#FFFFFF 0%,#EEF5FF 100%);border:1px solid #DCE7F7;border-radius:var(--r);padding:14px 16px;margin:14px 0 10px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.intro::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.14),transparent 70%)}
+.intro-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sb{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--blue);color:#fff;letter-spacing:.01em}
+.intro h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.03em}
+.intro .desc{margin:6px 0 10px;font-size:13px;color:var(--ink2)}
+.intro .stat{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:6px}
+.intro .stat b{color:var(--blue-d);font-weight:800}
+.intro.s2 .sb{background:#0284C7}.intro.s3 .sb{background:#4F46E5}.intro.s4 .sb{background:#D97706}
+
+/* ===== Section card ===== */
+.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);margin:10px 0;overflow:hidden}
+.sec[hidden]{display:none}
+.sec-h{width:100%;display:flex;align-items:center;gap:8px;background:none;border:0;padding:13px 13px 13px 12px;text-align:left;cursor:pointer}
+.sec-h:active{background:#F8FAFD}
+.sec-num{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--blue-d);background:var(--blue-l);border-radius:8px;padding:3px 6px;min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.sec-t{flex:1;font-size:15.5px;font-weight:800;letter-spacing:-.025em;line-height:1.35}
+.stars{flex:0 0 auto;font-size:10.5px;color:#F59E0B;letter-spacing:-1px}
+.sec-meta{flex:0 0 auto;display:flex;align-items:center;gap:6px}
+.sec-cnt{font-size:10.5px;font-weight:700;color:var(--muted);background:#F1F5F9;padding:2px 6px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sec-cnt.full{background:#DCFCE7;color:#15803D}
+.chev{font-size:11px;color:#94A3B8;transition:transform .2s;display:inline-block}
+.sec.open .chev{transform:rotate(180deg)}
+.sec-b{display:none;padding:0 13px 14px;border-top:1px solid var(--line2)}
+.sec.open .sec-b{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.sec-lead{font-size:13px;color:var(--ink2);margin:10px 0 2px;padding:8px 10px;background:#F8FAFD;border-radius:10px;border:1px solid var(--line2)}
+
+/* ===== Checkable list ===== */
+ul.cl{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+li.ci{margin:0}
+li.ci label{display:flex;align-items:flex-start;gap:9px;cursor:pointer;padding:8px 10px 8px 8px;border-radius:11px;border:1px solid transparent;transition:background .12s,border-color .12s}
+li.ci label:hover{background:#F8FAFD}
+li.ci input{position:absolute;opacity:0;width:0;height:0}
+.box{flex:0 0 auto;width:20px;height:20px;border-radius:6px;border:2px solid #CBD5E1;background:#fff;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .15s;font-size:12px;color:transparent;font-weight:900}
+.box::after{content:"✓"}
+li.ci input:checked + .box{background:var(--blue);border-color:var(--blue);color:#fff}
+li.ci input:focus-visible + .box{box-shadow:0 0 0 3px rgba(59,130,246,.25)}
+.txt{flex:1;font-size:14.5px;line-height:1.62;color:var(--ink)}
+li.ci.done{background:#F3F8FF}
+li.ci.done .txt{color:#64748B}
+li.ci.done .box{border-color:var(--blue)}
+li.ci[hidden]{display:none}
+
+/* ===== Inline badges ===== */
+.b{display:inline-block;background:var(--blue-l);color:var(--blue-d);font-weight:800;padding:0 5px;border-radius:5px;font-size:.94em;line-height:1.45;white-space:normal;overflow-wrap:anywhere;border:1px solid #BFDBFE}
+.b.a{background:#FEF3C7;color:#B45309;border-color:#FDE68A}
+.b.r{background:#FEE2E2;color:#B91C1C;border-color:#FECACA}
+.b.g{background:#DCFCE7;color:#15803D;border-color:#BBF7D0}
+em{font-style:normal;color:var(--blue-d);font-weight:700}
+.small{font-size:12px;color:var(--muted)}
+
+/* ===== Blocks ===== */
+.blk-p{margin:10px 0 0;font-size:14px;color:var(--ink2)}
+.fx{margin:10px 0 0;background:linear-gradient(135deg,#EFF6FF,#F8FAFF);border:1px solid #BFDBFE;border-left:4px solid var(--blue);border-radius:12px;padding:10px 12px}
+.fx-t{font-size:12px;font-weight:800;color:var(--blue-d);margin-bottom:4px;letter-spacing:.01em}
+.fx ul{margin:0;padding-left:16px}
+.fx li{font-size:13.5px;line-height:1.6;margin:3px 0;color:#1E3A8A}
+.fx .eq{display:inline-block;font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-weight:700;background:#fff;border:1px solid #DBEAFE;border-radius:6px;padding:0 5px;font-size:.95em;color:#1D4ED8;white-space:normal;overflow-wrap:anywhere}
+.trap{margin:11px 0 0;background:#FFFBEB;border:1px solid #FDE68A;border-left:4px solid var(--amber);border-radius:12px;padding:10px 12px}
+.trap-t{font-size:12px;font-weight:800;color:#B45309;margin-bottom:4px}
+.trap ul{margin:0;padding-left:17px}
+.trap li{font-size:13.5px;line-height:1.58;margin:3px 0;color:#78350F}
+.trap .mark{background:#FEF08A;padding:0 3px;border-radius:4px;font-weight:700}
+
+.tblwrap{margin:10px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tblwrap.cmp{border-color:#BFDBFE}
+.tbl-h{display:flex;align-items:center;gap:6px;padding:8px 11px;font-size:12.5px;font-weight:800;background:#F8FAFD;color:var(--ink2);border-bottom:1px solid var(--line)}
+.tblwrap.cmp .tbl-h{background:linear-gradient(90deg,#EFF6FF,#F8FAFF);color:var(--blue-d);border-color:#DBEAFE}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:13px;line-height:1.5}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line2);vertical-align:top}
+th{background:#F1F5F9;color:#334155;font-weight:800;white-space:nowrap;font-size:12.5px;position:sticky;top:0}
+td:first-child{font-weight:800;color:var(--ink);white-space:nowrap;background:#FAFBFE}
+tr:last-child td{border-bottom:0}
+td em{font-weight:800}
+.tbl-note{padding:7px 11px;font-size:11.5px;color:var(--muted);background:#FAFBFE;border-top:1px solid var(--line2)}
+.tbl-hint{font-size:10px;font-weight:600;color:#94A3B8;margin-left:auto;white-space:nowrap}
+
+mark.hl{background:#FDE68A;color:inherit;border-radius:3px;padding:0 1px}
+
+/* ===== Empty / footer ===== */
+.empty{display:none;text-align:center;padding:38px 14px;color:var(--muted);font-size:14px}
+.empty.on{display:block}
+.empty .big{font-size:30px;display:block;margin-bottom:6px}
+footer{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.disc{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:12px 14px;font-size:12.5px;color:var(--ink2);line-height:1.6}
+.disc b{color:var(--blue-d)}
+.disc a{color:var(--blue-d);font-weight:700;text-decoration:none}
+.src{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px;font-size:12px;color:var(--muted)}
+.src summary{padding:11px 0;cursor:pointer;font-weight:800;color:var(--ink2);font-size:12.5px}
+.src ul{margin:0 0 10px;padding-left:17px;line-height:1.65}
+.src li{margin:3px 0}
+.src code{font-size:11px;background:#F1F5F9;padding:1px 4px;border-radius:4px;color:#475569}
+
+@media (max-width:420px){
+  body{font-size:14.5px}
+  .brand h1{font-size:15.5px}
+  .brand .sub{font-size:10.5px}
+  .tab{font-size:11.5px;padding:6px 8px}
+  .sec-t{font-size:14.5px}
+  .txt{font-size:14px}
+  .sec-cnt{display:none}
+  table{font-size:12.5px;min-width:480px}
+  th,td{padding:7px 8px}
+}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="logo">🔥</div>
+      <div>
+        <h1>소방설비기사(기계) 필기 <span>핵심개념 정리</span></h1>
+        <p class="sub">2026.1.1~2027.12.31 Q-Net 출제기준 · 현행 법령·화재안전기준 반영</p>
+      </div>
+    </div>
+    <div class="searchrow">
+      <div class="searchbox">
+        <span class="ic">🔎</span>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="검색: 분말, 레이놀즈, NPSH, 지정수량, 스프링클러…" aria-label="개념 검색">
+        <button class="x" id="clearQ" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="과목 선택">
+      <button class="tab on" data-tab="all" type="button">전체</button>
+      <button class="tab" data-tab="s1" type="button">1 소방원론</button>
+      <button class="tab" data-tab="s2" type="button">2 유체역학</button>
+      <button class="tab" data-tab="s3" type="button">3 관계법규</button>
+      <button class="tab" data-tab="s4" type="button">4 기계시설</button>
+    </nav>
+    <div class="topbar">
+      <div class="prog"><div class="prog-fill" id="overallBar"></div></div>
+      <span class="pct" id="overallPct">0%</span>
+      <span class="cnt" id="overallCnt">0/0 외웠음</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro" style="background:linear-gradient(135deg,#EFF6FF,#FFFFFF);border-color:#BFDBFE">
+    <div class="intro-top"><span class="sb" style="background:#0F172A">시험 정보</span><h2 style="font-size:16px">필기 4과목 · 과목당 20문항 / 30분</h2></div>
+    <p class="desc" style="margin-bottom:4px">100점 만점, <b>과목당 40점 이상</b> &amp; <b>전 과목 평균 60점 이상</b>이면 합격(과락 방지 주의). 아래 <b id="heroStat">4개 섹션</b>을 탭으로 나눠 보거나, 상단 검색창에 키워드를 넣어 바로 찾아보세요.</p>
+  </section>
+
+  <div class="controls">
+    <button class="ctl" id="expandAll" type="button">전체 펼치기</button>
+    <button class="ctl" id="collapseAll" type="button">전체 접기</button>
+    <button class="ctl" id="onlyTodo" type="button" aria-pressed="false">안 외운 항목만</button>
+    <button class="ctl danger" id="resetAll" type="button">체크 초기화</button>
+  </div>
+  <div class="searchinfo" id="searchinfo"></div>
+
+  <div id="app"></div>
+
+  <footer>
+    <div class="disc">
+      ⚖️ <b>법규·기준 안내</b> — 이 페이지의 법령 수치·화재안전기준은 <b>2026-12-29</b> 기준으로 국가법령정보센터·소방청 자료를 확인해 정리했습니다.
+      법규와 화재안전기준은 개정될 수 있으니 시험 직전 최신 내용은 <b>국가법령정보센터(law.go.kr)</b>에서 최종 확인하세요.
+      특히 <b>자체점검 용어(2025.12.1 개정: 작동점검·종합점검)</b>, <b>옥외소화전 방수량(2026.3.1 기준 350 L/min)</b>, <b>위험물 제5류 지정수량(2024.4.30 개정)</b>은 구 교재와 숫자가 다를 수 있습니다.
+    </div>
+    <details class="src">
+      <summary>📚 출처 · 검증 메모 (눌러서 펼치기)</summary>
+      <ul>
+        <li>Q-Net 국가자격 종목별 상세정보 — 소방설비기사(기계분야) 시험과목·검정방법·합격기준, 출제기준(2026.1.1~2027.12.31, 2025.06.25 게시) <code>q-net.or.kr</code></li>
+        <li>소방기본법 [시행 2026.9.3., 법률 제21731호] — 제1·2·13·20·50·51·52·54조 <code>law.go.kr</code></li>
+        <li>소방시설 설치 및 관리에 관한 법률 [시행 2024.12.1., 법률 제18522호] 및 시행령·시행규칙(2025.12.1·2026.12.4 개정) — 별표1 소방시설 분류, 제9조 성능위주설계, 시행규칙 별표3 자체점검, 제23조 보고 <code>law.go.kr</code></li>
+        <li>화재의 예방 및 안전관리에 관한 법률 시행령 별표4 — 소방안전관리대상물 범위·자격(2026.7.1 시행) <code>law.go.kr</code></li>
+        <li>소방시설공사업법 [시행 2025.1.31.] 및 시행령 별표1(등록기준, 2025.1.21 개정)·제6조(하자보수보증기간, 2025.1.21 개정) <code>law.go.kr</code></li>
+        <li>위험물안전관리법 시행령 별표1(지정수량, 2024.4.30 개정)·제15~17조, 시행규칙 별표4(안전거리·보유공지, 2024.5.20 개정)·제64조 정기점검 <code>law.go.kr</code></li>
+        <li>옥내소화전설비 화재안전기술기준(NFTC 102, 2026.7.1) / 옥외소화전설비(NFTC 109, 2026.3.1) / 스프링클러설비(NFTC 103, NFPC 103, 2026.3.1) / 물분무(NFTC 104) / 포(NFTC 105) / 이산화탄소(NFTC 106) / 할로겐화합물 및 불활성기체(NFTC 107A) / 분말(NFTC 108, NFPC 108 2026.5.4) / 제연(NFTC 501) / 특별피난계단 제연(NFTC 501A) / 연결송수관(NFTC 502, 2026.7.1) / 연결살수(NFTC 503) / 비상콘센트(NFTC 504) / 피난기구(NFTC 301, 2026.3.1) / 유도등(NFTC 303) <code>law.go.kr</code></li>
+        <li>표시하지 못한 일부 벌칙·세부 수치는 기출 빈도가 낮아 생략했습니다. 모의고사에서 틀린 숫자는 해당 법령 원문으로 확인하세요.</li>
+      </ul>
+    </details>
+  </footer>
+</main>
+
+<script>
+window.FM_DATA = window.FM_DATA || [];
+window.FM_DATA.push({
+  id: 's1', num: '1과목', name: '소방원론',
+  desc: '연소·폭발·열전달 이론부터 화재 분류, 소화약제(분말 4종 열분해!), 위험물 유별 특성까지. 계산보다 <b>정의·색상·반응식·숫자</b> 암기가 점수를 가릅니다.',
+  note: '암기 위주 과목',
+  sections: [
+    {
+      id: 's1-1', title: '연소의 3요소 · 4요소', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>연소</b>란 가연물이 산소와 <em>산화결합</em>을 하며 <b>열과 빛</b>을 발하는 현상. 불꽃을 동반하면 <b>화염연소</b>, 동반하지 않으면 <b>적열(휴염)연소</b>.',
+          '<b>연소의 3요소</b> = <span class="b">가연물</span> + <span class="b">산소공급원</span> + <span class="b">점화원</span>',
+          '<b>연소의 4요소</b> = 3요소 + <span class="b a">연쇄반응</span> → <em>4요소 중 어느 하나만 제거해도 소화</em>된다.',
+          '<b>가연물의 조건</b>: ① 산소와 친화력이 클 것 ② 활성화에너지가 작을 것 ③ 열전도율이 작을 것 ④ 표면적이 클 것(분진·목재 등) ⑤ 연쇄반응을 계속할 것',
+          '<b>산소공급원</b>: 공기(산소 약 <span class="b">21%</span>), 산화제(질산염·과산화물·염소산염 등 산소를 품은 물질). 공기 중 산소농도가 약 <span class="b a">15~16% 이하</span>가 되면 일반 연소가 어려움(질식소화의 근거).',
+          '<b>점화원</b>: 화염, 전기불꽃·아크, 정전기, 마찰·충격, 자연발열, 고온표면, 방사열, 낙뢰 등',
+          '<b>소화 방법과 연소 요소의 관계</b>: 가연물 제거=제거소화 / 산소공급원 차단=질식소화 / 열(점화원) 제거=냉각소화 / 연쇄반응 차단=억제(부촉매)소화'
+        ]},
+        { t: 'fx', title: '한 줄 정리', items: [
+          '연소 4요소 = 가연물 · 산소공급원 · 점화원 · <b>연쇄반응</b>',
+          '부촉매 소화(억제)는 <b>연쇄반응</b>을 끊는 소화 — 할론·분말소화약제·고농도 CO₂'
+        ]},
+        { t: 'trap', items: [
+          '보기에 <span class="mark">“산소”</span>만 쓰고 <b>산소공급원</b>이 아니라고 하면 오답 — 연소의 3·4요소는 “산소공급원”이다.',
+          '연소의 4요소에 <span class="mark">“가연물의 발화점”</span>은 들어가지 않는다. (3요소+연쇄반응)'
+        ]}
+      ]
+    },
+    {
+      id: 's1-2', title: '인화점 · 연소점 · 발화점 · 연소범위 · 최소산소농도', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>인화점(Flash Point)</b>: 가연성 액체 표면의 증기와 공기가 혼합된 가스에 <b>점화원(불꽃)을 가했을 때</b> 순간적으로 불꽃을 내는(인화하는) <b>최저온도</b>. 인화 후 <em>불꽃은 계속 유지되지 않음</em>.',
+          '<b>연소점(Fire Point, 연소하한온도)</b>: 인화 후 <b>계속 연소를 유지</b>할 수 있는 최저온도. 인화점보다 보통 <span class="b">1~10℃(5~30℃)</span> 정도 높다.',
+          '<b>발화점(착화점, Ignition Point)</b>: <b>점화원 없이</b> 물질 스스로 산화·발열하여 불이 붙는 최저온도. 인화점·연소점보다 훨씬 높다(예: 휘발유 인화점 −43℃ vs 발화점 300℃ 안팎).',
+          '대소 관계: <span class="b">인화점 &lt; 연소점 &lt; 발화점</span> (발화점이 가장 높다)',
+          '<b>연소범위(폭발범위)</b>: 공기 중 가연성 가스·증기가 연소할 수 있는 농도 범위. 하한값(LEL)~상한값(UEL).',
+          '<b>연소범위에 영향을 주는 인자</b>: 온도↑ → 범위 넓어짐(하한↓·상한↑) / 압력↑ → 넓어짐 / 불활성가스(CO₂·N₂) 증가 → 좁아짐(산소농도↓) / 연소열이 클수록 넓음',
+          '<b>최소산소농도(MOC)</b>: 연소를 계속할 수 있는 최저 산소농도. 일반 가연물은 약 <span class="b a">15~16%</span>, 이보다 낮추면 질식소화. 질소·CO₂ 등 불활성가스의 소화 농도 설계에 이용.',
+          '<b>위험도</b>는 연소범위의 폭이 넓을수록, 연소하한값이 낮을수록 커진다. 수소(4~75%)는 위험도가 가장 큰 대표 물질.'
+        ]},
+        { t: 'fx', title: '자주 쓰는 공식', items: [
+          '<span class="eq">위험도(%) = (연소상한 − 연소하한) ÷ 연소하한 × 100</span>',
+          '예) 수소 4~75% → (75−4)/4×100 = <b>1,775%</b> / 아세틸렌 2.5~81% → 3,140%'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">“발화점은 점화원이 있어야 분해된다”</span> → 오답. 발화점은 <b>점화원 없이 스스로 발화</b>하는 온도다.',
+          '인화점은 <b>순간 인화</b>, 연소점은 <b>지속 연소</b>의 최저온도 — 둘을 바꿔 쓰는 보기에 주의.',
+          '연소범위는 온도·압력이 <b>높을수록 넓어지고</b>, 불활성가스가 많아지면 <b>좁아진다</b>.'
+        ]}
+      ]
+    },
+    {
+      id: 's1-3', title: '연소의 형태와 이상연소 현상 (플래시오버·백드래프트·BLEVE·보일오버)', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>증발연소</b>: 유류·알코올 등 액체 표면에서 증발한 증기가 연소 (액체의 연소).',
+          '<b>분해연소</b>: 가열로 열분해된 가스가 연소 (목재·석탄·합성수지 등 고체).',
+          '<b>표면연소</b>: 고체 표면이 산소와 직접 반응 (숯·코크스·금속분).',
+          '<b>자기연소</b>: 물질 자체가 산화제(산소공급원)를 품어 공기 없이도 연소 (셀룰로이드·나이트로셀룰로오스·성냥·무연화약).',
+          '<b>내부연소</b>: 가연성 고체 내부에 산화제가 침투해 내부에서 연소 (질산염·액체산소 혼합물).',
+          '<b>확산연소</b>: 가연성 가스가 공기 중으로 확산하며 연소 (가스버너의 화염).',
+          '<b>분진폭발의 5요소(조건)</b>: ① 가연성 미분(분진) ② 산소 ③ 점화원 ④ <em>분진의 확산(부유)</em> ⑤ <em>밀폐공간</em> — 1차 폭발 후 침강 분진이 비산해 일으키는 <b>2차 폭발</b>이 더 위험.',
+          '<b>플래시오버(Flashover)</b>: 실내의 가연물이 모두 착화되어 화재가 실 전체로 급격히 확대되는 현상(약 500~600℃).',
+          '<b>백드래프트(Backdraft)</b>: <em>산소가 부족한 밀폐 공간</em>에 불완전연소로 가연성 가스가 쌓인 상태에서 <em>공기(산소)가 갑자기 유입</em>되어 폭발적으로 연소하는 현상.',
+          '<b>BLEVE(비등액체팽창증기폭발)</b>: 밀폐 용기 안 가압 액화가스(LPG·프로판 등)가 외부 열로 가열 → 내압 상승 → 용기 파열 → 순간적으로 증기 폭발·화구(Fireball) 형성.',
+          '<b>보일오버(Boilover)</b>: 유류 탱크 화재 시 탱크 바닥의 <b>물·수분층</b>이 가열되어 수증기 폭발과 함께 유류가 넘쳐 흐르는 현상(중질유 탱크).',
+          '<b>슬롭오버(Slopover)</b>: 유류 탱크 화재에서 끓는 연료가 탱크 개구부 밖으로 넘쳐 흐르는 현상(바닥 수분층과 무관한 표면 비등).',
+          '<b>블로바이트(Blowby)</b>: 유류 탱크 화재 시 오일이 끓어 가스·유체가 탱크 밖으로 비산·연소하는 현상.',
+          '<b>역화(Flashback)</b>: 가스의 분출속도가 연소속도보다 느릴 때 화염이 버너·노즐 안쪽으로 역류하는 현상 → 분출속도를 연소속도보다 크게 하여 방지.',
+          '<b>불완전연소 생성물</b>: 일산화탄소(CO, 무색·무취·독성), 그을음(탄소), 알데히드류 → 산소 부족 시 CO 중독 위험.'
+        ]},
+        { t: 'cmp', title: '이상연소 현상 한눈에 비교', head: ['현상', '핵심 조건·원인', '한 줄 암기'], rows: [
+          ['플래시오버', '실내 가연물 전면 착화 (500~600℃)', '“실 전체가 한꺼번에 불탄다”'],
+          ['백드래프트', '산소 부족 밀폐공간 + <b>공기 유입</b>', '“문 열면 폭발”'],
+          ['BLEVE', '가압 액화가스 용기 가열 → 용기 파열', '“용기 터지며 증기폭발”'],
+          ['보일오버', '탱크 바닥 <b>물·수분층</b> 비등 → 유류 넘침', '“물이 끓어 기름이 넘친다”'],
+          ['역화', '분출속도 &lt; 연소속도', '“불이 버너 안으로 들어간다”']
+        ]},
+        { t: 'trap', items: [
+          '백드래프트는 <span class="mark">산소가 풍부할 때</span>가 아니라 <b>산소가 부족한 밀폐공간에 공기가 유입</b>될 때 일어난다.',
+          '보일오버의 원인은 <span class="mark">“표면 비등”이 아니라 “바닥 수분층의 수증기 폭발”</span>이다. (표면 비등은 슬롭오버)',
+          '분진폭발 조건에 <span class="mark">“밀폐공간”과 “분진의 부유(확산)”</span>를 빠뜨린 보기가 자주 나온다.'
+        ]}
+      ]
+    },
+    {
+      id: 's1-4', title: '폭발의 분류와 특성 (폭연·폭굉·분진폭발·UVCE)', star: 2,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>폭발의 형태 분류</b>: 기상폭발(가스폭발), 응상폭발(액상·고상 폭발), 분진폭발, 증기운폭발(UVCE), BLEVE, 증기폭발 등',
+          '<b>물리적 폭발</b>: 화학반응 없이 <b>압력 상승</b>으로 발생 (용기 내 압력 폭발, 수증기 폭발, BLEVE, 액화가스 폭발)',
+          '<b>화학적 폭발</b>: 연소·산화 등 <b>화학반응</b>에 의한 폭발 (가스폭발, 분진폭발, 화약류·TNT 폭발)',
+          '<b>폭연(Deflagration)</b>: 화염(연소면)이 <em>아음속</em>으로 전파. <b>폭굉(Detonation)</b>: 충격파를 동반하고 <em>음속보다 빠른 초음속</em>으로 전파 → 폭발 위력이 훨씬 크다.',
+          '<b>폭발한계(폭발범위)</b>: 가연성 가스가 공기와 혼합해 폭발하는 농도 범위 — 연소범위와 같은 개념. 온도·압력↑ → 범위 넓어짐, 불활성가스 첨가 → 좁아짐.',
+          '<b>분진폭발에 영향을 주는 인자</b>: 입자경(작을수록 ↑), 비표면적(클수록 ↑), 부유성(잘 뜰수록 ↑), 함수율(수분↑ → 위험↓), 휘발성분·분진농도, 산소농도',
+          '<b>증기운 폭발(UVCE)</b>: 대기 중에 확산된 연료 증기운이 <span class="b">비밀폐 공간</span>에서 점화되어 화염이 가속·폭발하는 현상.',
+          '<b>폭발지수 Kst</b>: 분진폭발 강도를 나타내는 값(폭발등급 St-1·2·3으로 구분). <span class="eq">Kst = (dP/dt)max × V^(1/3)</span>',
+          '<b>TNT 당량</b>: 폭발에너지를 TNT 폭발에너지로 환산한 값으로 폭발 위력 비교에 사용.',
+          '<b>피해 방지</b>: 사방격리(불연성·불활성 물질로 차단), 불활성가스 봉입(질소 등), 냉각·환기, 정전기 제거, 개방공간 유지'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">폭굉=초음속, 폭연=아음속</span> — 이 둘을 바꾼 보기가 단골.',
+          '진공(밀폐) 공간 폭발 = 폭연, 비밀폐(개방) 공간의 증기운 폭발 = 폭굉으로 가속될 수 있음(UVCE).',
+          '분진폭발은 <b>1차보다 2차 폭발이 더 위험</b>하다.'
+        ]}
+      ]
+    },
+    {
+      id: 's1-5', title: '열전달 (전도 · 대류 · 복사)과 화재의 열이동', star: 2,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>전도(Conduction)</b>: 고체 내부(또는 접촉한 물질 사이)에서 온도차에 의해 열이 이동. <b>분자·전자의 운동</b>으로 전달. 스토브·철판·건축물 구조체로 화재 확산.',
+          '<b>대류(Convection)</b>: 액체·기체 등 <b>유체의 흐름</b>에 의해 열이 이동. 가열된 유체가 팽창해 상승하고 차가운 유체가 내려오는 자연대류, 펌프·송풍기 등 강제대류.',
+          '<b>복사(Radiation)</b>: 물체가 내는 <b>전자파(적외선)</b>에 의한 열 이동. <em>매질(중간 물질)이 필요 없어 진공에서도 전달</em>. 화재 규모가 커지면 <b>열전달의 주된 형태</b>가 된다. 거리의 제곱에 반비례.',
+          '열전달 속도를 좌우하는 것: 전도는 열전도율(k)·면적·두께, 대류는 대류열전달계수(h), 복사는 표면온도(절대온도의 4제곱)·방사율.'
+        ]},
+        { t: 'fx', title: '열전달 3공식', items: [
+          '전도(Fourier): <span class="eq">q = kA·ΔT/L</span>  (L: 벽 두께, k: 열전도율)',
+          '대류(Newton): <span class="eq">q = hA(T_s − T_∞)</span>',
+          '복사(Stefan-Boltzmann): <span class="eq">q = εσA(T₁⁴ − T₂⁴)</span>, σ = 5.67×10⁻⁸ W/(m²·K⁴)',
+          '화재 현장 비중: 대규모 화재일수록 <b>복사 &gt; 대류 &gt; 전도</b>'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">“복사는 공기(매질)가 있어야 전달된다”</span> → 오답. 복사는 진공에서도 전달된다.',
+          '액체·기체의 열 이동은 <b>대류</b>, 고체 내부는 <b>전도</b> — “물의 가열은 전도?”라고 하면 틀림.',
+          '복사열은 거리가 2배 멀어지면 1/4로 줄어든다(거리 제곱 반비례).'
+        ]}
+      ]
+    }
+  ]
+});
+
+window.FM_DATA[0].sections.push(
+  {
+    id: 's1-6', title: '화재의 분류 (A·B·C·D·K급)와 적응 소화약제', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>A급 화재(일반화재)</b>: 나무·종이·섬유·고무 등 일반 가연물의 화재 → <b>물, 포, 분말(제3종)</b>',
+        '<b>B급 화재(유류화재)</b>: 가솔린·등유·경유 등 인화성·가연성 액체, 가스의 화재 → <b>포, 분말(제1~4종), CO₂, 할론, 물분무(무상수)</b>',
+        '<b>C급 화재(전기화재)</b>: 통전 중인 전기설비의 화재 → <b>CO₂, 분말, 할론(불활성기체)</b>. <em>물·포는 감전 위험으로 부적합</em>',
+        '<b>D급 화재(금속화재)</b>: 마그네슘·알루미늄·나트륨 등 활성금속 화재 → <b>마른모래(건조사), 팽창질석, 금속화재용 분말</b>. <em>물을 뿌리면 수소 발생·폭발</em>',
+        '<b>K급 화재(주방화재)</b>: 식용유 등 동·식물유 화재 → <b>K급 소화기(초산칼륨 등 알칼리염계)·강화액, 제1종 분말(비누화 반응)</b>. 물을 뿌리면 튀어 위험',
+        '소화약제 적응 요약: 물=냉각(A급) / 포=질식·냉각(A·B) / CO₂=질식·냉각(B·C) / 할론=억제(B·C) / 분말 제3종=억제·질식(A·B·C)',
+        'K급 화재는 소화 후에도 뜨거운 기름이 재발화하기 쉬우므로 <b>충분히 냉각</b>할 때까지 주의.'
+      ]},
+      { t: 'cmp', title: '화재 분류 · 적응 소화약제 한눈에 표', head: ['구분', '대상', '적응 소화약제', '부적합'], rows: [
+        ['A급 (일반)', '목재·종이·섬유·고무', '물, 포, 분말 제3종', '—'],
+        ['B급 (유류)', '가솔린·등유·경유 등 유류·가스', '포, 분말 1~4종, CO₂, 할론, 물분무(무상)', '비수용성 유류에 주수'],
+        ['C급 (전기)', '통전 중 전기설비', 'CO₂, 분말(제3종 등), 할론·불활성기체', '물, 포(감전)'],
+        ['D급 (금속)', 'Mg·Al·Na 등 활성금속', '마른모래, 팽창질석, 금속용 분말', '물(수소 폭발)'],
+        ['K급 (주방)', '식용유 등 동·식물유', 'K급 소화기·강화액, 제1종 분말', '물(기름 튀어 확대)']
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">C급 화재에 물·포는 적합하지 않다</span> — 단, 전원을 차단한 상태(정전)라면 물 사용 가능.',
+        '<span class="mark">제3종 분말만 A·B·C급 전부 적응</span>(ABC분말). 제1·2·4종은 B·C급.',
+        'K급 화재 소화 후 <span class="mark">“물로 냉각”</span>은 오답 — 물이 기름과 만나 튄다.'
+      ]}
+    ]
+  },
+  {
+    id: 's1-7', title: '소화 이론과 소화약제별 특성 (물·포·CO₂·할론·분말 1~4종)', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>제거소화</b>: 가연물 자체를 제거 (가스 밸브 차단, 산불 확산 지역 가연물 제거).',
+        '<b>질식소화</b>: 산소 공급 차단·농도 저하 (포·CO₂·불연성 가스).',
+        '<b>냉각소화</b>: 온도를 인화점·발화점 이하로 낮춤 (물의 비열·기화열 이용).',
+        '<b>억제(부촉매)소화</b>: 연쇄반응을 화학적으로 차단 (할론·분말소화약제, 고농도 CO₂).',
+        '<b>물의 소화 특성</b>: 비열 <span class="b">1 kcal/(kg·℃)</span>, 기화열 약 <span class="b">539 kcal/kg</span>(100℃) → 냉각 효과가 주. <em>알칼리금속·탄화칼슘·황화인·과산화물 등 물과 반응하는 위험물에는 사용 금지</em>. 비수용성 유류에는 주수 시 기름이 떠서 확대 → 무상수(미세 물방울) 사용.',
+        '<b>포(폼) 소화약제</b>: 질식·냉각(수성막포는 유막 차단). <b>화학포</b>(A제 탄산수소나트륨+거품제, B제 황산알루미늄의 화학반응으로 CO₂ 포 생성)와 <b>공기포</b>(단백포·불화단백포·수성막포 AFFF·알코올포 등)로 구분.',
+        '포의 팽창비: <b>저팽창포 20배 미만, 중팽창포 20~200배, 고팽창포 200~1,000배</b>.',
+        '<b>이산화탄소(CO₂)</b>: 질식+냉각, 전기 비전도성, 잔류물 없음. 기화 시 <b>정전기</b> 발생 위험, 밀폐공간에서 질식 위험. 저장용기 충전비 <b>고압식 1.5~1.9, 저압식 1.1~1.4</b>.',
+        '<b>할론(Halon)</b>: 부촉매(억제) 소화 중심, 전기 비전도성. <b>할론 1301 = CBrF₃</b>, 1211 = CBrClF₂, 2402 = C₂F₄Br₂. 오존층 파괴로 신규 설치 제한 → <b>할로겐화합물 및 불활성기체</b>로 대체.',
+        '<b>할로겐화합물</b>: 할론 1301·1211·2402를 제외한, 불소·염소·브롬·요오드 중 하나 이상 포함한 유기화합물(HFC-125·HFC-23·HFC-227ea 등). <b>불활성기체</b>: 헬륨·네온·아르곤·질소 중 하나 이상(IG-541=질소 52%+아르곤 40%+CO₂ 8%).',
+        '<b>강화액</b>: 탄산칼륨 등 알칼리금속염 수용액 — 냉각·질식·억제, K급 주방화재에 적합.',
+        '<b>분말 소화약제 저장용기 내용적</b>: 소화약제 1kg당 제1종 <span class="b">0.8L</span>, 제2·3종 <span class="b">1.0L</span>, 제4종 <span class="b">1.25L</span> / 저장용기 충전비 <span class="b">0.8 이상</span>.'
+      ]},
+      { t: 'cmp', title: '분말 소화약제 1~4종 총정리 (화학식·색상·반응식)', head: ['종별', '주성분 · 화학식', '색상', '적응', '열분해 반응식'], rows: [
+        ['제1종', '탄산수소나트륨 <b>NaHCO₃</b>', '<b>백색</b>', 'B·C급', '270℃: 2NaHCO₃ → Na₂CO₃ + CO₂ + H₂O<br>850℃: 2NaHCO₃ → Na₂O + H₂O + 2CO₂'],
+        ['제2종', '탄산수소칼륨 <b>KHCO₃</b>', '<b>담자색</b>(담회색)', 'B·C급', '2KHCO₃ → K₂CO₃ + CO₂ + H₂O (890℃↑: K₂O)'],
+        ['제3종', '제1인산암모늄 <b>NH₄H₂PO₄</b>', '<b>담홍색</b>', '<b>A·B·C급</b>', '190℃: NH₄H₂PO₄ → H₃PO₄ + NH₃<br>→ 피로인산 → 300℃↑ 메타인산(HPO₃) → P₂O₅'],
+        ['제4종', '탄산수소칼륨+요소 <b>KHCO₃+(NH₂)₂CO</b>', '<b>회색</b>', 'B·C급', '2KHCO₃+(NH₂)₂CO → K₂CO₃ + 2NH₃ + 2CO₂<br>(<b>H₂O 생성 없음</b>)']
+      ], note: '암기: 색상 “백·담자·담홍·회” / 제1종은 식용유와 <b>비누화 반응</b>, 제3종만 ABC(메타인산 유리막으로 산소 차단·부촉매). 제4종은 소화력 최고·요소 결합형이며 <b>열분해 시 물(H₂O)을 생성하지 않는다</b>.'},
+      { t: 'fx', title: '분말 반응식 암기 포인트', items: [
+        '제1·2종은 같은 형태: <span class="eq">2MHCO₃ → M₂CO₃ + CO₂ + H₂O</span> (M=Na 또는 K)',
+        '제3종: <span class="eq">NH₄H₂PO₄ → H₃PO₄ + NH₃</span> → 최종 <b>메타인산(HPO₃)</b>이 가연물 표면에 유리상 피막',
+        '제4종: <span class="eq">2KHCO₃ + (NH₂)₂CO → K₂CO₃ + 2NH₃ + 2CO₂</span> (CO₂·NH₃ 생성, H₂O 없음)'
+      ]},
+      { t: 'trap', items: [
+        '제3종 분말은 차고·주차장에 설치하는 분말소화설비의 소화약제로 <b>반드시 제3종</b>을 써야 한다.',
+        '제1종의 비누화 반응은 <span class="mark">동·식물유(주방)에만</span> 해당 — 제2·3종은 비누화 반응을 하지 않는다.',
+        '할론은 <span class="mark">“냉각소화”가 아니라 “억제(부촉매)소화”</span>가 주된 원리.',
+        'CO₂는 질식+냉각, <span class="mark">잔류물이 없고 전기 비전도성</span>이라 C급에 적합하나 고농도에서 질식 위험.'
+      ]}
+    ]
+  },
+  {
+    id: 's1-8', title: '건축물 방화 · 피난 · 내화구조 · 방염', star: 2,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>내화구조</b>: 건축물의 주요구조부(내력벽·기둥·보·바닥·지붕틀)를 불연재료로 구성해 화재 시 일정 시간(1·2·3시간 등) 구조를 유지하도록 한 구조(건축법 시행령 제2조·제56조).',
+        '<b>방화구획</b>: 화재 확산을 막기 위해 바닥·벽·문 등으로 구획(건축법 시행령 제46조·건축물방화구조규칙 제14조) — 10층 이하 층은 바닥면적 <span class="b">1,000㎡ 이내</span>마다(스프링클러 등 자동식 소화설비 설치 시 <span class="b">3,000㎡</span>), 11층 이상 층은 <span class="b">200㎡ 이내</span>마다(스프링클러 설치 시 <span class="b">600㎡</span>, 불연 마감 시 500㎡·스프링클러 시 1,500㎡). 매층마다 구획.',
+        '<b>방화벽</b>: 내화구조의 벽. 외벽·지붕을 관통할 때는 돌출시켜 화재가 넘어가지 않도록 함.',
+        '<b>방화문</b>: 차열·차연 성능을 갖춘 문 — 현행 <b>60분+ 방화문 / 60분 방화문 / 30분 방화문</b>(구 갑종·을종 방화문).',
+        '<b>방염</b>: 실내장식물·커튼·카펫 등 방염대상물품을 방염성능 이상으로 처리하는 것. 소방시설법에서 방염성능검사·방염업을 규정.',
+        '<b>피난시설</b>: 직통계단, 피난계단, <b>특별피난계단</b>(계단실+부속실로 구성, 고층 건물의 피난·제연 대비), 옥외피난계단, 배연설비·배연창, 옥상광장, 헬리포트 등.',
+        '<b>배연설비·배연창</b>: 화재 시 연기를 배출해 피난·소화 활동을 돕는다. <b>드렌처설비</b>는 연소 우려 개구부에 물막(수막)을 만들어 화염·열의 확산을 막는다.',
+        '<b>특수가연물</b>(화재예방법 시행령 별표2): 면화류, 나무껍질·톱밥, 곡물깍지, 목재·목탄, 석탄·코크스, 고무류·가죽, 종이부스러기, 짚·건초, 목화, 필름류, 합성수지류(스티로폼 등) 등 불꽃 없이도 발화·연소하기 쉬운 물품.',
+        '<b>연소 확대 방지 대책</b>: 방화구획·방화문·방화벽, 배연설비, 드렌처, 스프링클러설비, 불연·준불연 마감재 사용.'
+      ]},
+      { t: 'trap', items: [
+        '<b>특별피난계단 = 계단실 + 부속실</b> (직통계단·일반 피난계단과 구분).',
+        '<span class="mark">방화구획은 건축법</span>, <span class="mark">방염·유도등·소화설비는 소방시설법</span> 소관 — 법 구분 문제 주의.',
+        '<span class="mark">내화구조는 “주요구조부”의 불연재료 사용</span>이 핵심. 마감재만 불연인 것은 내화구조 아님.'
+      ]}
+    ]
+  },
+  {
+    id: 's1-9', title: '위험물 유별(1~6류) 핵심 특성 · 지정수량 · 소화방법', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>1류(산화성 고체)</b>: 스스로 산소를 공급해 조연성 — <b>물로 냉각소화</b>(다량의 물). 알칼리금속의 과산화물은 <em>물기엄금</em>(마른모래). 가연물·산·환원성 물질과 격리.',
+        '<b>2류(가연성 고체)</b>: 화염에 의해 발화·인화 — <b>물, CO₂, 할론, 마른모래</b>(금속분·마그네슘은 물 주의).',
+        '<b>3류(자연발화성·금수성)</b>: 공기 중 자연발화 또는 물과 반응해 수소·열 발생 — <b>금수성은 마른모래·건조사에 의한 질식소화</b>(물 엄금). 황린은 물 속 저장, 화재 시 다량의 물.',
+        '<b>4류(인화성 액체)</b>: 증기가 인화 — <b>포·분말·CO₂·할론·물분무(무상수)·스프링클러</b>. 비수용성 유류는 주수 엄금(수용성은 무상수 사용 가능).',
+        '<b>5류(자기반응성 물질)</b>: 가열·충격으로 분해 폭발 — <b>다량의 물로 냉각소화</b>, 사방격리. 산화제·가연물과 격리.',
+        '<b>6류(산화성 액체)</b>: 과염소산·과산화수소(36% 이상)·질산(비중 1.49 이상) — <b>다량의 물로 희석·냉각</b>, 마른모래, CO₂·할론(분무상 물은 가능).',
+        '<b>4류 품명 구분</b>: 특수인화물(이황화탄소·디에틸에테르·아세트알데히드·산화프로필렌) / 제1석유류(인화점 21℃ 미만: 휘발유·아세톤) / 제2석유류(21℃ 이상 70℃ 미만: 등유·경유) / 제3석유류(70℃ 이상 200℃ 미만: 중유) / 제4석유류(200℃ 이상: 아스팔트·실린더유 등) / 동식물유류.',
+        '<b>지정수량 판정</b>: 같은 장소에 둘 이상 위험물이 있으면 각 수량을 지정수량으로 나눈 값의 <b>합계 1 이상</b>이면 지정수량 이상으로 본다.',
+        '<b>제조소등 표지의 주의사항</b>: “물기엄금”(청색 바탕·백색 글자) = 1류 알칼리금속 과산화물, 3류 금수성 / “화기주의”(적색·백색) = 2류(인화성고체 제외) / “화기엄금”(적색·백색) = 2류 인화성고체·3류 자연발화성·4류·5류.'
+      ]},
+      { t: 'cmp', title: '위험물 1~6류 지정수량 · 소화방법 핵심 표', head: ['유별', '성질 · 대표 품명', '지정수량(대표)', '소화방법'], rows: [
+        ['1류', '산화성 고체 — 아염소산염·염소산염·과염소산염·무기과산화물<br>브롬산염·질산염·요오드산염 / 과망간산염·중크롬산염', '<b>50kg</b> / 300kg / 1,000kg', '다량의 물(냉각). 알칼리금속 과산화물은 <b>물기엄금</b>→마른모래'],
+        ['2류', '가연성 고체 — 황화린·적린·유황<br>철분·금속분·마그네슘 / 인화성고체', '<b>100kg</b> / 500kg / 1,000kg', '물·CO₂·할론·마른모래(금속분은 물 주의)'],
+        ['3류', '자연발화성·금수성 — 칼륨·나트륨·알킬알루미늄·알킬리튬 / 황린 / 그 외 알칼리·알칼리토금속 / 금속수소화물·인화물·탄화물', '<b>10kg</b> / 20kg / 50kg / 300kg', '금수성=<b>마른모래·건조사</b>(물 엄금). 자연발화성=다량의 물·마른모래'],
+        ['4류', '인화성 액체 — 특수인화물 / 제1석유류(비수용성·수용성) / 알코올류 / 제2석유류 / 제3석유류 / 제4석유류 / 동식물유류', '<b>50L</b> / 200·400L / 400L / 1,000·2,000L / 2,000·4,000L / 6,000L / 10,000L', '포·분말·CO₂·할론·물분무(무상). 비수용성은 주수 금지'],
+        ['5류', '자기반응성 — 유기과산화물·질산에스테르류 등(제1종 / 제2종)', '<b>제1종 10kg / 제2종 100kg</b>', '다량의 물(냉각소화), 사방격리'],
+        ['6류', '산화성 액체 — 과염소산, 과산화수소(36%↑), 질산(비중 1.49↑), 할로겐간화합물', '<b>300kg</b>', '다량의 물(희석·냉각), 마른모래']
+      ], note: '5류 지정수량은 2024.4.30 개정으로 “제1종 10kg / 제2종 100kg”으로 바뀌었습니다(구 교재: 유기과산화물·질산에스테르류 10kg, 니트로화합물 등 200kg, 히드록실아민류 100kg). 시험·교재 개정 여부를 꼭 확인하세요.'},
+      { t: 'trap', items: [
+        '지정수량 단위: 1~3·5·6류는 <b>kg</b>, <b>4류만 L(리터)</b>.',
+        '4류 수용성 액체는 비수용성의 <b>2배</b>(제1석유류 200→400L, 제2석유류 1,000→2,000L, 제3석유류 2,000→4,000L).',
+        '<span class="mark">“4류니까 무조건 물 엄금”</span> → 수용성(알코올류 등)은 물분무(무상수) 사용 가능.',
+        '<span class="mark">1류=냉각(물), 5류=냉각(물) / 6류=희석·냉각(물)</span>이지만 <b>1류 알칼리금속 과산화물은 물기엄금</b>.'
+      ]}
+    ]
+  },
+  {
+    id: 's1-10', title: '소방원론 기출 함정 총정리 (시험 직전 5분)', star: 3,
+    blocks: [
+      { t: 'cmp', title: '헷갈리는 짝 한눈에 비교', head: ['구분', 'A', 'B'], rows: [
+        ['온도', '인화점 = 순간 인화 (최저)', '발화점 = 점화원 없이 스스로 발화 (가장 높음)'],
+        ['폭발 전파', '폭연 = 아음속', '폭굉 = 초음속(충격파)'],
+        ['실내 폭발', '플래시오버 = 가연물 전면 착화', '백드래프트 = 공기 유입으로 폭발'],
+        ['탱크 폭발', 'BLEVE = 용기 파열 + 증기폭발', '보일오버 = 바닥 수분층 비등 → 유류 넘침'],
+        ['분말 색상', '제1종 백색 · 제2종 담자색', '제3종 담홍색 · 제4종 회색'],
+        ['분해 온도', 'NaHCO₃ 270℃ / KHCO₃ 890℃(K₂O)', 'NH₄H₂PO₄ 190℃→메타인산(HPO₃)'],
+        ['CO₂ 충전비', '고압식 1.5~1.9', '저압식 1.1~1.4'],
+        ['소화 원리', '물=냉각 / 포=질식·냉각', '할론·분말=억제(부촉매)']
+      ]},
+      { t: 'trap', title: '⚠️ 시험에서 자주 틀리는 표현', items: [
+        '연소 4요소는 “산소”가 아니라 <b>산소공급원</b> + <b>연쇄반응</b> 포함.',
+        '발화점은 <b>점화원이 필요 없다</b>. 인화점보다 항상 높다.',
+        '연소범위는 온도·압력↑ → <b>넓어짐</b>, 불활성가스↑ → <b>좁아짐</b>.',
+        '분진폭발 조건 = 가연성 분진·산소·점화원·<b>부유(확산)</b>·<b>밀폐</b>.',
+        '복사는 <b>매질 없이(진공)</b> 전달, 대규모 화재에서 열전달 비중이 가장 크다.',
+        'C급(전기) 화재에 <b>물·포 X</b> → CO₂·분말·할론. D급(금속) 화재에 <b>물 X</b> → 마른모래.',
+        '제3종 분말 = ABC분말, 차고·주차장 분말설비는 제3종 강제.',
+        '제1종 분말 = 비누화 반응(식용유), 제4종 = 소화력 최고·회색.',
+        '할론 1301 화학식 = <b>CBrF₃</b>. 할론은 어디까지나 할론 1301·1211·2402를 말하고, 그 외는 “할로겐화합물”.',
+        '불활성기체 = 헬륨·네온·아르곤·질소. IG-541은 질소 52% + 아르곤 40% + CO₂ 8%.',
+        '위험물 4류만 지정수량 단위가 <b>L</b>, 나머지는 kg. 4류 수용성은 비수용성의 2배.'
+      ]}
+    ]
+  }
+);
+
+window.FM_DATA.push({
+  id: 's2', num: '2과목', name: '소방유체역학',
+  desc: '과락 방지용 <b>공식 치트시트</b>. 단위 환산 1개만 틀려도 계산이 무너지니, 공식·단위·임계값을 “읽고 바로 쓰는” 형태로 정리했습니다. ★★★ 항목은 매년 반복 출제.',
+  note: '계산 비중 최고',
+  sections: [
+    {
+      id: 's2-1', title: '단위 환산 치트시트 (압력 · 동력 · 점도 · 유량)', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>압력 기본</b>: <span class="b">1 atm = 101.325 kPa = 760 mmHg = 10.332 mAq = 1.0332 kgf/cm² = 1.013 bar</span>',
+          '<span class="b">1 kgf/cm² = 98.07 kPa(≈0.098 MPa) = 10 mAq = 735.6 mmHg</span>',
+          '<span class="b">1 MPa = 10³ kPa = 10⁶ Pa = 10.197 kgf/cm² ≈ 102 mAq</span>',
+          '<span class="b">1 mAq = 9.81 kPa ≈ 0.00981 MPa = 1,000 mmAq</span> / 1 mmAq = 9.81 Pa ≈ 9.8 Pa',
+          '1 mmHg = 133.32 Pa(Torr) / 1 Pa = 1 N/m² / 1 bar = 100 kPa',
+          '<b>동력</b>: <span class="b">1 kW = 1,000 W = 1.36 PS</span>, <span class="b">1 PS = 0.7355 kW = 75 kgf·m/s = 735.5 W</span>',
+          '1 kgf·m/s = 9.81 W / 1 hp = 745.7 W = 1.014 PS',
+          '<b>점도</b>: <span class="b">1 Pa·s = 10 P(포아즈) = 1,000 cP</span> / 1 P = 0.1 Pa·s = 1 g/(cm·s)',
+          '<b>동점도</b>: <span class="b">1 m²/s = 10⁴ St = 10⁶ cSt</span> / 1 St = 1 cm²/s = 10⁻⁴ m²/s / 1 cSt = 10⁻⁶ m²/s (물 20℃ ≈ 1 cSt)',
+          '<b>밀도·비중량</b>: 1 g/cm³ = 1,000 kg/m³ / 물 비중량 γ = 1,000 kgf/m³ = 9.81 kN/m³(9,810 N/m³)',
+          '<b>유량</b>: 1 m³/s = 60,000 L/min / 1 m³/min = 1,000 L/min / 1 L/s = 60 L/min = 3.6 m³/h',
+          '<b>열량</b>: 1 kcal = 4,186 J = 3.968 Btu / 1 Btu = 1.055 kJ / 1 kgf·m = 9.81 J'
+        ]},
+        { t: 'fx', title: '계산 전 3초 환산 루틴', items: [
+          'kPa → mAq: <span class="eq">÷ 9.81</span> / mAq → kPa: <span class="eq">× 9.81</span>',
+          'MPa → kgf/cm²: <span class="eq">× 10.197</span> / kgf/cm² → MPa: <span class="eq">× 0.098</span>',
+          'kW → PS: <span class="eq">× 1.36</span> / PS → kW: <span class="eq">× 0.7355</span>',
+          'L/min → m³/s: <span class="eq">÷ 60,000</span> (예: 130 L/min = 0.002167 m³/s)'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">1 atm = 10.33 mAq vs 1 kgf/cm² = 10 mAq</span> — 문제에 “atm인지 kgf/cm²인지”부터 확인.',
+          '<span class="mark">MPa → kgf/cm²는 ×10.197</span> (10으로 나누기 아님).',
+          '<span class="mark">점성계수(Pa·s)와 동점성계수(m²/s)</span>의 단위를 바꿔 놓는 보기 주의.'
+        ]}
+      ]
+    },
+    {
+      id: 's2-2', title: '유체의 성질 (밀도·비중·점성·표면장력·모세관)', star: 2,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>밀도</b> ρ = m/V [kg/m³, kg/L]. 물 4℃에서 1,000 kg/m³. (기체는 이상기체식 ρ = P/(RT))',
+          '<b>비중</b> S = ρ/ρ_w = γ/γ_w (무차원, 물 4℃ 기준)',
+          '<b>비중량</b> γ = W/V = ρg [N/m³, kgf/m³]. 물 γ ≈ 9.81 kN/m³ = 1,000 kgf/m³',
+          '<b>비체적</b> v = V/m = 1/ρ [m³/kg]',
+          '관계: <span class="b">γ = ρg, ρ = S·ρ_w, γ = S·γ_w</span>',
+          '<b>압축성</b>: 압력 변화로 체적이 변하는 성질. <b>체적탄성계수</b> <span class="eq">K = −ΔP/(ΔV/V) = ρ·ΔP/Δρ</span> [Pa]. K가 클수록 압축되기 어려움 — 물 ≈ 2.07×10⁹ Pa(≈2.1 GPa), 공기(등온) ≈ 1.03×10⁵ Pa.',
+          '<b>뉴턴의 점성법칙</b>: <span class="eq">τ = μ·(du/dy)</span> — 전단응력은 속도구배에 비례. μ: 점성계수(Pa·s = N·s/m² = kg/(m·s))',
+          '<b>동점성계수</b> <span class="eq">ν = μ/ρ</span> [m²/s, St] — “동(kinematic)”은 밀도로 나눈 것.',
+          '온도 영향: <b>액체는 온도↑ → 점도↓</b>, <b>기체는 온도↑ → 점도↑</b> (분자운동 활발)',
+          '<b>표면장력</b> σ [N/m]: 액체 표면이 최소 면적이 되려는 인장력. 물 20℃ ≈ 0.073 N/m. 온도↑ → 표면장력↓.',
+          '<b>모세관현상</b>: <span class="eq">h = 4σ·cosθ/(ρgd)</span> (원관, d=관경). 관경↓·표면장력↑·cosθ↑ → 높이↑. 물(친수성)은 오목면·상승, 수은(소수성)은 볼록면·하강.',
+          '<b>증기압</b>: 액체가 증발해 평형에 이른 압력. 온도↑ → 증기압↑. 포화증기압 ≥ 외부압이면 비등 — <b>공동현상(NPSH)</b>과 직결.'
+        ]},
+        { t: 'fx', title: '유체 성질 공식 5줄', items: [
+          '<span class="eq">ρ = m/V</span>, <span class="eq">γ = ρg</span>, <span class="eq">S = ρ/ρ_w</span>',
+          '<span class="eq">K = −ΔP/(ΔV/V)</span> (체적탄성계수)',
+          '<span class="eq">τ = μ(du/dy)</span>, <span class="eq">ν = μ/ρ</span>',
+          '<span class="eq">h = 4σ·cosθ/(ρgd)</span> (모세관 상승 높이)'
+        ]},
+        { t: 'trap', items: [
+          '동점성계수 단위는 <b>m²/s(스토크)</b>, 점성계수는 <b>Pa·s</b>.',
+          '<span class="mark">액체는 온도↑ 점도↓ / 기체는 온도↑ 점도↑</span> — 방향을 바꾼 보기가 단골.',
+          '모세관 높이는 <b>관경 d에 반비례</b>, 관경이 1/2이면 높이는 2배.'
+        ]}
+      ]
+    },
+    {
+      id: 's2-3', title: '정수압 · 파스칼 원리 · 마노미터', star: 2,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>파스칼의 원리</b>: 밀폐된 정지 유체에 가한 압력은 모든 방향으로 동일하게 전달 → <b>유압잭·유압프레스</b> F₁/A₁ = F₂/A₂, F₁·x₁ = F₂·x₂(일의 원리)',
+          '<b>정수압</b> <span class="b">P = P₀ + γh = P₀ + ρgh</span> — 같은 깊이에서는 모든 방향으로 같은 크기, 깊이에 비례.',
+          '<b>절대압 = 계기압 + 대기압</b> / <b>진공압 = 대기압 − 절대압</b> (계기압으로 표시하면 진공은 음수)',
+          '<b>등압면(수압면)</b>: 같은 종류의 정지 유체에서 같은 높이의 압력은 같다 — 마노미터 계산의 기준면.',
+          '<b>U자관 마노미터</b>: 기준면에서 한쪽으로 내려가면 +γh, 올라가면 −γh로 합산. <span class="eq">P_A − P_B = Σ(γ_m − γ_f)h</span> (비중 다른 두 유체)',
+          '<b>경사관 마노미터</b>: 미소 압력을 확대해 읽는 장치 — <span class="eq">ΔP = γ_m·l·sinθ</span>',
+          '<b>압력계 종류</b>: 부르돈관식(가장 보편), 다이아프램식, 벨로즈식, 수두계(마노미터).'
+        ]},
+        { t: 'fx', title: '정수압·마노미터 공식', items: [
+          '정수압: <span class="eq">P = P₀ + ρgh</span>  (ρ[kg/m³]×g[m/s²]×h[m] → Pa)',
+          '수두 → 압력: <span class="eq">P = γH</span>  (H[mAq] × 9.81 = kPa)',
+          '유압: <span class="eq">F₁/A₁ = F₂/A₂ = P</span>'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">절대압과 계기압</span>을 섞으면 진공 문제에서 부호가 틀린다. “계기압으로 몇 kPa?”인지 확인.',
+          '등압면은 <b>같은 유체가 연속으로 이어진 같은 높이에서만</b> 성립한다(비중이 다른 유체 경계면 주의).'
+        ]}
+      ]
+    },
+    {
+      id: 's2-4', title: '평면·곡면 전수압 · 압력중심 · 부력', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>평면 전수압(힘)</b>: <span class="b">F = γ·h_c·A = P_c·A</span> — 압력면 <b>도심</b>까지의 깊이(h_c)에서의 압력 × 면적. (압력이 깊이에 따라 달라져도 결과는 도심 압력으로!)',
+          '<b>압력중심(작용점) 깊이</b>: <span class="b">h_p = h_c + I_c/(h_c·A)</span> → 압력중심은 항상 <b>도심보다 아래(깊은 쪽)</b>에 있다.',
+          '단면2차모멘트 I_c: 직사각형 <span class="eq">bh³/12</span>, 원 <span class="eq">πd⁴/64</span>, 삼각형 <span class="eq">bh³/36</span>',
+          '경사진 평면: <span class="eq">y_p = y_c + I_c/(y_c·A)</span> (y: 경사면을 따라 잰 거리)',
+          '<b>곡면에 작용하는 전수압</b>: 수평성분 = <b>곡면의 연직투영면</b>에 작용하는 전수압 <span class="eq">F_H = γ·h_c·A_v</span> / 연직성분 = <b>곡면 위의 물의 무게</b> <span class="eq">F_V = γ·V</span> / 합력 <span class="eq">F = √(F_H² + F_V²)</span>, 합력의 작용선은 곡률중심을 지난다.',
+          '<b>아르키메데스 원리(부력)</b>: <span class="b">F_B = γ·V</span> — 물체가 잠긴(배제한) 부분의 체적만큼의 유체 무게와 같고 위로 작용.',
+          '<b>부양체의 안정</b>: 무게중심 G, 부력중심 B, <b>메타센터 M</b>. 메타센터 높이 <span class="eq">BM = I/V</span>, <b>GM &gt; 0이면 안정</b>(G가 M보다 아래). GM &lt; 0이면 기울어져 전복.',
+          '<b>부력과 모양</b>: 작은 부양체·경사진 부양체도 부력 F_B = γV(배제 체적)은 동일.'
+        ]},
+        { t: 'fx', title: '전수압·부력 공식 4줄', items: [
+          '평면: <span class="eq">F = γh_cA</span>, <span class="eq">h_p = h_c + I_c/(h_cA)</span>',
+          '곡면: <span class="eq">F_H = γh_cA_v</span>, <span class="eq">F_V = γV</span>',
+          '부력: <span class="eq">F_B = γV</span>',
+          '메타센터: <span class="eq">BM = I/V</span>'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">전수압은 “도심의 압력 × 면적”</span>, 압력중심은 도심보다 <b>아래</b>. “압력중심 = 도심” 보기는 오답.',
+          '곡면 전수압의 <b>연직성분 = 곡면 위 물의 체적</b>(물이 없을 때도 가상 물 체적으로 계산), 수평성분 = 투영면 전수압.'
+        ]}
+      ]
+    },
+    {
+      id: 's2-5', title: '연속방정식 · 베르누이 방정식 · 피토관', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>연속방정식</b>(정상류·비압축성): <span class="b">Q = A₁V₁ = A₂V₂</span> [Q: m³/s, A: m², V: m/s]. 질량보존: ρ₁A₁V₁ = ρ₂A₂V₂',
+          '원관: A = πD²/4 → <b>V ∝ 1/A ∝ 1/D²</b>. 지름이 1/2이 되면 유속은 <b>4배</b>, 동압은 16배.',
+          '<b>베르누이 방정식</b>(이상 유체, 정상류, 비압축성, 마찰 없음): <span class="b">P/γ + V²/2g + z = 일정</span> (수두, m 단위)',
+          '다른 표현: <span class="eq">P₁ + ½ρV₁² + ρgz₁ = 일정</span> (Pa), <span class="eq">P/ρ + V²/2 + gz = 일정</span> (J/kg)',
+          '각 항: <b>정압(압력)수두 P/γ</b>, <b>속도(동압)수두 V²/2g</b>, <b>위치수두 z</b>',
+          '<b>동압</b> = ½ρV² / <b>전압(전수두)</b> = 정압 + 동압. 정지점(피토관 끝)에서 동압이 정압으로 바뀜 → 차압으로 유속 측정.',
+          '<b>피토관</b>: 정압과 전압(또는 동압)의 차이 H로 유속 <span class="b">V = C_v·√(2gH)</span> (C_v ≈ 0.98, 이론식 C_v=1)',
+          '<b>마찰손실이 있는 실제 베르누이</b>: <span class="eq">P₁/γ + V₁²/2g + z₁ = P₂/γ + V₂²/2g + z₂ + h_L</span> (손실수두 h_L을 오른쪽에 더함)',
+          '<b>수두와 압력 환산</b>: H[m] = P/γ, P[kPa] = 9.81 × H[mAq]',
+          '<b>베르누이의 적용 조건</b>: 미압축성·비점성(이상유체)·정상류·유선을 따라 적용. 현실 유체는 손실수두 h_L을 더한다.'
+        ]},
+        { t: 'fx', title: '베르누이·연속방정식', items: [
+          '<span class="eq">Q = AV</span> → <span class="eq">A₁V₁ = A₂V₂</span> → <span class="eq">V₂ = V₁(D₁/D₂)²</span>',
+          '<span class="eq">P/γ + V²/2g + z = H(일정)</span>',
+          '<span class="eq">동압 = ½ρV²</span> / <span class="eq">V = √(2gH)</span>',
+          '실제: <span class="eq">H₁ = H₂ + h_L</span>'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">베르누이 방정식의 “수두” 단위는 m</span> — Pa로 요구되는 문제는 γ(=9.81 kN/m³)을 곱해야 한다.',
+          '관경이 1/2 → 유속 4배, <b>동압은 V²이므로 16배</b>.',
+          '피토관 차압 H는 <b>정압과 전압의 차 = 동압수두</b>다.'
+        ]}
+      ]
+    }
+  ]
+});
+
+window.FM_DATA[1].sections.push(
+  {
+    id: 's2-6', title: '토리첼리 정리 · 벤투리미터 · 오리피스 · 노즐', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>토리첼리 정리</b>: 큰 수조 바닥(또는 측면)의 작은 구멍에서 나오는 <b>이상 유속</b> <span class="b">V = √(2gH)</span> — H는 자유수면에서 구멍 중심까지의 깊이. <em>수조의 크기·구멍 지름·물의 양과 무관</em>.',
+        '실제 유출: <span class="b">V = C_v·√(2gH)</span>, <span class="b">Q = C·A·√(2gH)</span> (C: 유량계수=수축계수×유속계수)',
+        '<b>벤투리미터</b>: 관을 좁혔다가 넓히며 축소부와 목(throat) 사이의 압력차로 유량을 잰다. 목에서 유속↑·정압↓.',
+        '벤투리 이론유량: <span class="b">Q = A₁A₂/√(A₁² − A₂²) · √(2gH)</span>, 실제 <span class="b">Q = C·(같은 식)</span> (C ≈ 0.98)',
+        '벤투리 압력차 H: 마노미터 수두 h로 <span class="eq">H = (γ_m/γ − 1)·h</span> (관 안 유체가 물, 마노미터 액체 비중 γ_m)',
+        '<b>오리피스 유량계</b>: 관에 얇은 구멍판을 설치 — 수축(vena contracta) 때문에 유량계수 <b>C ≈ 0.6</b>. 손실이 크지만 구조가 간단.',
+        '<b>노즐</b>(유출노즐·분사노즐): Q = C·A·√(2gH), C ≈ 0.97 / <b>피토관</b> C_v ≈ 0.98',
+        '<b>분출 반력(추력)</b>: <span class="eq">F = ρQV = ρAV²</span> — 노즐이 물을 밀어낼 때 노즐에 걸리는 힘. (노즐·관로 지지대 설계)',
+        '<b>수두 H가 4배</b>가 되면 유속은 2배, 유량도 2배(√4=2).'
+      ]},
+      { t: 'fx', title: '유량계 공식 비교', items: [
+        '토리첼리: <span class="eq">V = √(2gH)</span> → <span class="eq">Q = CA√(2gH)</span>',
+        '벤투리: <span class="eq">Q = C·A₁A₂/√(A₁²−A₂²)·√(2gH)</span> (C≈0.98)',
+        '오리피스: <span class="eq">Q = C·A₀·√(2gH)</span> (C≈0.6)',
+        '노즐: <span class="eq">Q = C·A·√(2gH)</span> (C≈0.97) / 반력: <span class="eq">F = ρQV</span>'
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">토리첼리 유속은 수두 H만의 함수</span> — 수조 크기·구멍 크기와 무관하다는 점을 자주 묻는다.',
+        '벤투리 목(throat)에서 <b>유속 최대·정압 최소</b>. 수평관이면 위치수두 z는 같다.',
+        '오리피스 유량계수는 0.6 내외로 벤투리(0.98)보다 작다 — <b>손실이 크다</b>.'
+      ]}
+    ]
+  },
+  {
+    id: 's2-7', title: '레이놀즈수 · 층류/난류 · 다르시-바이스바흐 · 하겐-푸아죄유', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>레이놀즈수</b>: <span class="b">Re = V·D/ν = ρVD/μ</span> (무차원) — 관성력/점성력의 비. <b>관 지름 D 기준</b>(원형 아닌 관은 수력지름 <span class="eq">D_h = 4A/P</span>)',
+        '<b>판정(원관)</b>: <span class="b a">Re &lt; 2,300 → 층류</span> / 2,300 ~ 4,000 전이 / <span class="b a">Re ≥ 4,000 → 난류</span> (평판은 5×10⁵ 전후)',
+        '<b>층류 마찰계수</b>: <span class="b">f = 64/Re</span> (다르시-바이스바흐의 f, Fanning f=16/Re와 구분!)',
+        '<b>난류 마찰계수</b>: 매끈한 관은 <b>Blasius 식</b> <span class="eq">f = 0.3164·Re^(−1/4)</span> (Re 4,000~10⁵), 실제는 <b>Moody 선도</b>(Re, 상대조도 ε/D)로 구한다.',
+        '<b>다르시-바이스바흐 식</b>: <span class="b">h_f = f·(L/D)·(V²/2g)</span> [m 수두] / 압력손실 <span class="b">ΔP = f·(L/D)·(ρV²/2) = γh_f</span>',
+        '<b>하겐-푸아죄유 식(층류 전용)</b>: <span class="b">Q = πD⁴ΔP/(128μL)</span> = πγh_fD⁴/(128μL); <span class="eq">h_f = 32μLV/(γD²) = 128νLQ/(πgD⁴)</span>',
+        '층류는 <b>h_f ∝ V¹</b>(유량에 비례), 난류는 <b>h_f ∝ V^1.75~2</b> (거의 V²에 비례).',
+        '<b>마찰손실의 비례 관계</b>: h_f ∝ L·V²/D (난류) → 관경이 2배면 손실은 약 1/32(1/2^5, Q 일정 시), 유속이 2배면 4배.',
+        '관로 전체 손실 = <b>마찰손실(직관, 길이에 비례)</b> + <b>부차적 손실(관 부속·모양 변화)</b>.',
+        '<b>압력손실 계산 예</b>: h_f[mAq] × 9.81 = kPa.'
+      ]},
+      { t: 'fx', title: '레이놀즈·손실 공식', items: [
+        '<span class="eq">Re = ρVD/μ = VD/ν</span> (층류 &lt; 2,300 / 난류 ≥ 4,000)',
+        '<span class="eq">h_f = f·(L/D)·(V²/2g)</span>, <span class="eq">ΔP = f·(L/D)·(ρV²/2)</span>',
+        '층류: <span class="eq">f = 64/Re</span>, <span class="eq">Q = πD⁴ΔP/(128μL)</span>',
+        '난류(매끈관): <span class="eq">f = 0.3164·Re^(−1/4)</span>'
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">f = 64/Re는 층류에서만</span> 성립 — 난류 문제에 쓰면 오답.',
+        'Re 계산의 D는 <b>원관은 지름</b>, 비원형 관은 <b>수력지름 4A/P</b>.',
+        '층류는 <b>유량에 비례(h_f ∝ V)</b>, 난류는 <b>V²에 거의 비례</b>.'
+      ]}
+    ]
+  },
+  {
+    id: 's2-8', title: '부차적 손실 · 등가직관길이 · 직렬/병렬 관로', star: 2,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>부차적 손실(형상 손실)</b>: <span class="b">h_m = K·V²/2g</span> (K: 손실계수). 관 부속·밸브·급확대·급축소·굽힘 등.',
+        '<b>급확대(Borda-Carnot) 손실</b>: <span class="b">h = (V₁ − V₂)²/2g</span>, K = (1 − A₁/A₂)². (확대 전 <b>큰</b> 유속과 확대 후 <b>작은</b> 유속의 차)',
+        '<b>급축소</b>: h = K·V₂²/2g (날카로운 입구 K≈0.5, 종모양 입구 K≈0.05)',
+        '<b>대표 손실계수 K</b>: 관 입구 0.5 / 관 출구 1.0(속도수두 전부 손실) / 90° 엘보우 0.3~1.0 / 밸브 종류에 따라 큼',
+        '<b>등가직관길이(상당길이)</b>: 부차손실을 같은 크기의 마찰손실을 내는 직관 길이로 환산 — <span class="b">L_e = K·D/f</span>',
+        '총 손실: <span class="eq">h = f·(L + ΣL_e)/D·V²/2g</span>',
+        '<b>직렬 관로</b>: 유량 Q 동일, 손실수두는 <b>합</b> (h = h₁+h₂), 전체 양정을 나눠 씀',
+        '<b>병렬 관로</b>: 각 관의 <b>손실수두(압력차) 동일</b>, 전체 유량은 <b>합</b> (Q = Q₁+Q₂)',
+        '<b>사이펀관</b>: 최고점에서 압력이 대기압보다 낮아짐(부압) → <b>공동현상</b>에 주의. 최고점은 수두차 H 이하(진공 한계 = Pa/γ − Pv/γ ≈ 10.33 − 0.24 ≈ 10.1m).',
+        '<b>수력 평균 지름</b>: D_h = 4A/P (P: 물에 젖는 둘레).'
+      ]},
+      { t: 'fx', title: '부차손실·등가길이', items: [
+        '<span class="eq">h_m = K·V²/2g</span>',
+        '급확대: <span class="eq">h = (V₁−V₂)²/2g</span>, K=(1−A₁/A₂)²',
+        '<span class="eq">L_e = K·D/f</span> → <span class="eq">h = f(L+ΣL_e)/D·V²/2g</span>',
+        '출구 K=1.0 (속도수두 100% 손실)'
+      ]},
+      { t: 'trap', items: [
+        '급확대 손실은 <b>(큰 유속 − 작은 유속)²/2g</b> — 두 유속의 합으로 계산하지 않는다.',
+        '병렬 관로는 <span class="mark">“손실수두가 같다”</span>, 직렬 관로는 <span class="mark">“유량이 같다”</span>가 핵심.'
+      ]}
+    ]
+  },
+  {
+    id: 's2-9', title: '펌프 (양정·동력·효율·비속도·상사법칙) 와 공동현상·수격작용', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>펌프 양정</b>: <span class="b">H = H_실 + h_L + V²/2g</span> — 실양정(흡입+토출) + 손실수두 + 속도수두(토출측). 단위 m.',
+        '<b>수동력(물이 받은 유효동력)</b>: <span class="b">P_w = γQH = ρgQH</span> [W]. Q[m³/s], ρ[kg/m³] → ρgQH [W], γQH [N·m/s=W]',
+        '<b>축동력(펌프 소요동력)</b>: <span class="b">P_s = P_w/η = ρgQH/η</span> [W]. (Q가 m³/min이면 ÷60)',
+        '<b>전달동력(모터 출력)</b>: 축동력보다 큼 — 모터 효율·여유율 감안. <b>효율 η = P_w/P_s × 100%</b>',
+        '<b>PS 환산</b>: <span class="eq">PS = ρgQH/(η×735.5)</span> (Q: m³/s, ρ=1,000) / kW = W÷1,000',
+        '<b>비속도</b>: <span class="b">N_s = N·√Q/H^(3/4)</span> (N: rpm, Q: m³/min, H: m — 펌프 1단의 양정). 비속도가 <b>작으면 원심식(고양정·소유량)</b>, <b>크면 사류·축류식(저양정·대유량)</b>.',
+        '<b>상사법칙(같은 펌프, 회전수 N 변화)</b>: <span class="b">Q ∝ N, H ∝ N², P ∝ N³</span>. (임펠러 지름 D까지 변하면 Q∝ND³, H∝N²D², P∝N³D⁵)',
+        '<b>비속도·펌프 형식</b>: 원심식(저비속도) → 사류식 → 축류식(고비속도). 다단 펌프는 양정 크게.',
+        '<b>NPSH(유효흡입수두)</b>: <span class="b">NPSH_av = Pa/γ − Pv/γ − h_s − h_f</span> (개방 수조 기준; 흡입높이 h_s, 흡입손실 h_f). <b>NPSH_av ≥ NPSH_req(펌프 필요 NPSH)</b>여야 공동현상이 안 난다.',
+        '<b>공동현상(캐비테이션)</b>: 흡입측 절대압이 그 온도의 <b>포화증기압 이하</b>가 되어 기포 발생 → 고압부에서 기포 붕괴 → 소음·진동·깃 손상·양정/효율 저하.',
+        '<b>공동현상 방지 대책</b>: 펌프 설치위치 낮춤(흡입양정↓) / 흡입관경 크게·길이 짧게(손실↓) / 수온 낮춤 / 회전수·유량 제한 / NPSH가 큰 펌프 / 토출밸브 조절 / 수조 수위 높임.',
+        '<b>수격작용(워터해머)</b>: 밸브 급폐쇄·펌프 급정지로 유체 운동량이 급변 → 압력파 전파(소음·진동·관 파손).',
+        '<b>수격작용 방지 대책</b>: 밸브를 천천히 개폐 / <b>에어챔버(공기실)·압력조절기</b> 설치 / 플라이휠 부착 / 체크밸브·안전밸브 / 관경 크게·관 길이 짧게 / 펌프의 완만한 기동·정지.',
+        '<b>펌프 직렬·병렬</b>: 직렬 = 양정 합(유량 동일) / 병렬 = 유량 합(양정 동일).'
+      ]},
+      { t: 'fx', title: '펌프 공식 6줄', items: [
+        '<span class="eq">H = H_실 + h_L + V²/2g</span>',
+        '<span class="eq">P_w = ρgQH</span> [W], <span class="eq">P_s = ρgQH/η</span> [W]',
+        '<span class="eq">η = P_w/P_s</span> (축동력 &gt; 수동력)',
+        '<span class="eq">N_s = N√Q/H^(3/4)</span> (Q: m³/min, H: m)',
+        '<span class="eq">Q∝N, H∝N², P∝N³</span>',
+        '<span class="eq">NPSH = Pa/γ − Pv/γ − h_s − h_f ≥ NPSH_req</span>'
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">축동력 = 수동력 ÷ 효율</span> — 효율(η&lt;1)로 나누므로 축동력이 더 크다.',
+        '회전수 2배 → <b>유량 2배, 양정 4배, 동력 8배</b>.',
+        '비속도 공식의 단위는 <b>Q: m³/min, H: m</b> — m³/s 그대로 넣으면 틀린다.',
+        '공동현상 방지 대책에 <span class="mark">“흡입관경을 작게”</span>는 오답(크게 해야 손실↓). 수격작용 대책과 섞어 놓는 보기 주의.'
+      ]}
+    ]
+  },
+  {
+    id: 's2-10', title: '열역학 기초 (이상기체 · 제1·2법칙 · 비열 · 폴리트로픽)', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>이상기체 상태방정식</b>: <span class="b">PV = nRT = GRT</span> 또는 <span class="b">Pv = RT</span>. R = 8.314 kJ/(kmol·K) = 0.08206 atm·L/(mol·K). 공기 R = 287 J/(kg·K).',
+        '표준상태(0℃, 1atm)에서 기체 1kmol = <b>22.4 m³</b> (1mol = 22.4 L).',
+        '<b>보일의 법칙</b>: T 일정 → <b>PV = 일정</b> (P ∝ 1/V)',
+        '<b>샤를의 법칙</b>: P 일정 → <b>V/T = 일정</b> (V ∝ T) / V 일정 → P/T = 일정(게이-뤼삭의 법칙)',
+        '<b>보일-샤를의 법칙</b>: <span class="b">PV/T = 일정, P₁V₁/T₁ = P₂V₂/T₂</span> (T는 반드시 <b>절대온도 K</b> = ℃+273.15)',
+        '<b>열역학 제1법칙(에너지보존)</b>: 밀폐계 <span class="b">ΔU = Q − W</span>, 즉 <b>Q = ΔU + W</b> (유입열 = 내부에너지 증가 + 외부 일). 개방계 정상유동: <span class="eq">Q − W = ΔH + ΔKE + ΔPE</span>.',
+        '<b>열역학 제2법칙</b>: 열은 스스로 저온부에서 고온부로 이동하지 않는다(엔트로피 증가, 비가역). 카르노 효율 <span class="eq">η = 1 − T_L/T_H</span>.',
+        '<b>정적비열 C_v · 정압비열 C_p</b>: <span class="b">C_p − C_v = R</span> (이상기체), <span class="b">비열비 κ = C_p/C_v</span> (공기 κ = 1.4)',
+        '내부에너지 변화 <b>ΔU = m·C_v·ΔT</b>, 엔탈피 변화 <b>ΔH = m·C_p·ΔT</b> (이상기체, 비열 일정 가정)',
+        '<b>엔탈피</b> H = U + PV / <b>엔트로피</b> dS = δQ_rev/T [kJ/(kg·K)]',
+        '<b>폴리트로픽 과정</b>: <span class="b">PV^n = 일정</span>. n = 0 정압 / n = 1 등온 / n = κ 단열 / <b>n = ∞ 정적</b> / 1 &lt; n &lt; κ 실제(비가역)',
+        '폴리트로픽 일: <span class="eq">W = (P₂V₂ − P₁V₁)/(1 − n)</span> (n≠1) / 등온 W = P₁V₁·ln(V₂/V₁) / 정적 W=0',
+        '<b>단열과정</b>: PV^κ = 일정, <span class="eq">T₂/T₁ = (V₁/V₂)^(κ−1) = (P₂/P₁)^((κ−1)/κ)</span> (Q=0, W=−ΔU)',
+        '<b>등온과정</b>: PV = 일정, ΔU = 0 → Q = W = P₁V₁ ln(V₂/V₁)'
+      ]},
+      { t: 'fx', title: '열역학 공식 6줄', items: [
+        '<span class="eq">PV = GRT</span>, <span class="eq">P₁V₁/T₁ = P₂V₂/T₂</span> (T: K)',
+        '<span class="eq">Q = ΔU + W</span> (제1법칙)',
+        '<span class="eq">C_p − C_v = R</span>, <span class="eq">κ = C_p/C_v = 1.4</span>(공기)',
+        '<span class="eq">ΔH = m·C_p·ΔT</span>, <span class="eq">ΔU = m·C_v·ΔT</span>',
+        '<span class="eq">PV^n = C</span> → n=0 정압, 1 등온, κ 단열, ∞ 정적',
+        '<span class="eq">W = (P₂V₂−P₁V₁)/(1−n)</span>'
+      ]},
+      { t: 'trap', items: [
+        '폴리트로픽 지수: <span class="mark">n=0 정압, n=1 등온, n=κ 단열, n=∞ 정적</span> — 가장 자주 바꿔 출제.',
+        '온도는 반드시 <b>K(켈빈)</b>로 대입 — ℃ 그대로 넣으면 전부 오답.',
+        '<span class="mark">정적과정 W=0, 등온과정 ΔU=0</span>. 단열과정은 <b>Q=0</b>이고 W=−ΔU.'
+      ]}
+    ]
+  }
+);
+
+window.FM_DATA.push({
+  id: 's3', num: '3과목', name: '소방관계법규',
+  desc: '법령 이름·주체(누가)·기간(며칠)·숫자(면적·층수·배수)·벌칙을 묶어 암기. <b>2024.1.1 분법</b> 이후 「소방시설법」·「화재예방법」 체계와 <b>2025.12.1 자체점검 개정</b>을 반영했습니다.',
+  note: '2026 현행 법령 기준',
+  sections: [
+    {
+      id: 's3-1', title: '소방 법령 체계와 2024.1.1 분법 (시험 기초)', star: 2,
+      blocks: [
+        { t: 'ul', items: [
+          '현행 소방 5법: <span class="b">소방기본법</span> · <span class="b">화재의 예방 및 안전관리에 관한 법률(화재예방법)</span> · <span class="b">소방시설 설치 및 관리에 관한 법률(소방시설법)</span> · <span class="b">소방시설공사업법</span> · <span class="b">위험물안전관리법</span>',
+          '<b>2024.1.1 분법</b>: 구 「소방시설 설치·유지 및 안전관리에 관한 법률」 → <b>소방시설법</b>(설치·관리·자체점검·소방시설관리업) + <b>화재예방법</b>(소방안전관리자·소방계획서·교육훈련·화재위험평가)으로 분리',
+          '소방청은 <b>행정안전부 소속</b> 외청. 지방 소방기관: <b>소방본부장(시·도)</b> · <b>소방서장(시·군·구)</b>',
+          '시험: 필기 <b>4과목</b>(소방원론 / 소방유체역학 / 소방관계법규 / 소방기계시설의 구조 및 원리), 과목당 <b>20문항·30분</b>, 과목당 <b>40점 이상</b>·평균 <b>60점 이상</b>(100점 만점)',
+          '출제기준: <b>2026.1.1 ~ 2027.12.31</b> Q-Net 출제기준 적용 (2025.06.25 게시)',
+          '소방시설법상 <b>“소방시설”</b>은 소화설비·경보설비·피난구조설비·소화용수설비·<b>소화활동설비</b> 5대 분류(시행령 별표1)'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">2024.1.1 이후에는 “소방시설 설치·유지 및 안전관리에 관한 법률”이라는 법이 없다</span> — 소방시설법 + 화재예방법으로 구분.',
+          '소방안전관리자·소방계획서·소방훈련은 <b>화재예방법</b>, 자체점검·소방시설관리업은 <b>소방시설법</b> 소관.'
+        ]}
+      ]
+    },
+    {
+      id: 's3-2', title: '소방기본법 ① 목적 · 정의(소방대상물 · 관계인 · 관계지역)', star: 2,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>목적(제1조)</b>: 화재의 예방·경계·진압, 화재·재난·재해·위급한 상황에서의 구조·구급 활동을 통해 국민의 생명·신체 및 재산을 보호 → 공공의 안녕·질서 유지와 복리증진',
+          '<b>소방대상물(제2조1호)</b>: 건축물, 차량, <b>선박(항구에 매어둔 선박만)</b>, 선박 건조 구조물, 산림, 그 밖의 인공 구조물 또는 물건',
+          '<b>관계지역(2호)</b>: 소방대상물이 있는 장소 및 그 이웃 지역으로서 화재의 예방·경계·진압, 구조·구급 등에 필요한 지역',
+          '<b>관계인(3호)</b>: 소방대상물의 <b>소유자 · 관리자 · 점유자</b>',
+          '<b>소방본부장(4호)</b>: 특별시·광역시·특별자치시·도·특별자치도에서 화재 예방·경계·진압·조사 및 구조·구급 업무를 담당하는 부서의 장',
+          '<b>소방대(5호)</b>: 화재 진압과 구조·구급 활동을 하기 위해 소방공무원 등으로 구성된 조직체 / <b>소방대장(6호)</b>: 현장에서 소방대를 지휘하는 사람(소방본부장·소방서장 등)',
+          '<b>소방활동</b>: 화재의 예방·경계·진압, 구조·구급, 생활안전활동 등 소방대가 하는 활동',
+          '<b>관계인의 소방활동 등(제20조)</b>: 화재·재난 발생 시 ① 소방대가 현장에 도착할 때까지 <b>경보·대피 유도 등 사람 구출 조치 또는 초기 소화·확산 방지 조치</b>, ② 소방본부·소방서·관계 행정기관에 <b>지체 없이 알려야</b> 한다.',
+          '<b>화재 등의 통지(제19조)</b>: 화재 현장을 발견한 사람은 지체 없이 소방본부·소방서·관계 행정기관에 알려야 함.'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">관계인 = 소유자 + 관리자 + 점유자</span> — “소유자만”이라고 하면 오답.',
+          '소방대상물의 <b>선박은 “항구에 매어둔 선박”만</b> 포함된다(항해 중 선박 제외).',
+          '관계인의 조치는 <b>소방대가 도착할 때까지</b> 수행하는 것(소방대 도착 후는 소방대 활동).'
+        ]}
+      ]
+    },
+    {
+      id: 's3-3', title: '소방기본법 ② 화재경계지구 · 소방활동 · 벌칙', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>화재경계지구 지정권자</b>: <span class="b">시·도지사</span> (화재 발생 우려가 높거나 피해가 클 것으로 예상되는 지역을 지정)',
+          '<b>화재경계지구 8개 지역</b>: ① 시장지역 ② 공장·창고가 밀집한 지역 ③ 목조건물이 밀집한 지역 ④ 위험물의 저장·처리 시설이 밀집한 지역 ⑤ 석유화학제품을 생산하는 공장이 있는 지역 ⑥ 산업단지 ⑦ <b>소방시설·소방용수시설·소방출동로가 없는 지역</b> ⑧ 그 밖에 이에 준하는 지역으로 소방본부장·소방서장이 지정할 필요가 있다고 인정하는 지역',
+          '시·도지사가 지정하지 않으면 <b>소방청장</b>이 시·도지사에게 지정을 요청할 수 있다.',
+          '<b>화재경계지구 안 조치</b>: 소방본부장·소방서장은 소방검사를 실시하고, 필요하면 소방용수시설·소화기구 등 설비 설치 명령, 관계인에게 소방 훈련·교육 실시 가능',
+          '<b>화재에 관한 위험경보(제14조)</b>: 소방본부장·소방서장은 이상기상 예보·특보 시 화재 경보를 발령할 수 있다.',
+          '<b>소방특별조사</b>: 소방본부장·소방서장이 관계인·소방안전관리자 등에게 출입·조사, 자료 제출 요구, 시정명령 등',
+          '<b>화재조사</b>: 소방본부장·소방서장이 화재 원인·피해 정도를 조사(화재조사관)',
+          '<b>소방용수시설</b>: 소화전, 급수탑, 저수조, 비상소화장치 등 화재 진압에 필요한 물을 공급하는 시설'
+        ]},
+        { t: 'cmp', title: '소방기본법 주요 벌칙 (숫자 암기)', head: ['위반 행위', '제재'], rows: [
+          ['출동한 소방대의 화재진압·구조·구급 활동 방해(위력·폭행·협박·장비 파손), 소방자동차 출동 방해, 사람 구출·소화 방해, 소방용수시설 효용 해침', '<b>5년 이하 징역 또는 5천만원 이하 벌금</b> (제50조)'],
+          ['소방특별조사 등 처분 방해·불응(제25조1항)', '3년 이하 징역 또는 3천만원 이하 벌금 (제51조)'],
+          ['제25조2·3항 처분 방해·불응', '300만원 이하 벌금 (제52조)'],
+          ['관계인의 소방활동 조치(제20조1항) 위반, 피난명령(제26조) 위반, 소방대 생활안전활동 방해', '<b>100만원 이하 벌금</b> (제54조)']
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">화재경계지구 지정권자는 시·도지사</span> — 소방본부장·소방서장이라고 하면 오답(이들은 검사·명령·교육을 한다).',
+          '화재경계지구 8개 지역 중 <b>“소방시설·소방용수시설·소방출동로가 없는 지역”</b>과 <b>“산업단지”</b>가 들어간다.',
+          '벌칙 대소: <b>소방활동 방해(5년/5천만원) &gt; 처분 방해(3년/3천만원) &gt; 300만원 &gt; 관계인 조치 위반(100만원)</b>.'
+        ]}
+      ]
+    },
+    {
+      id: 's3-4', title: '소방시설법 ① 소방시설 5대 분류 (시행령 별표1)', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>소방시설</b> = 소화설비 · 경보설비 · <b>피난구조설비</b> · 소화용수설비 · 소화활동설비 (5분류)',
+          '<b>소방시설등</b> = 소방시설 + <b>비상구</b> + 그 밖에 소방 관련 시설로서 대통령령으로 정하는 것',
+          '<b>특정소방대상물</b> = 건축물 등의 규모·용도 및 수용인원 등을 고려해 소방시설을 설치해야 하는 소방대상물(시행령 별표2에서 규정)',
+          '<b>소방용품</b> = 소방시설등을 구성하거나 소방용으로 사용되는 제품·기기(대통령령으로 정하는 것)',
+          '<b>소방시설 설치·관리 의무(제12조)</b>: 특정소방대상물의 관계인은 소방시설을 <b>화재안전기준</b>에 따라 설치·관리해야 한다.',
+          '<b>방염(제20조)</b>: 방염대상물품을 방염성능기준 이상으로 설치해야 하며, 방염성능검사에 합격한 물품만 사용.',
+          '<b>소방시설관리업(제29조)</b>: 자체점검·소방시설 유지관리를 업으로 하려면 <b>시·도지사에게 등록</b>.'
+        ]},
+        { t: 'cmp', title: '소방시설 5대 분류 총정리 (시행령 별표1)', head: ['분류', '세부 소방시설'], rows: [
+          ['<b>소화설비</b>', '① 소화기구(소화기, 간이소화용구-에어로졸식·투척용 등, 자동확산소화기) ② 자동소화장치(주거용·상업용 주방자동소화장치, 캐비닛형·가스자동·분말자동·고체에어로졸자동소화장치) ③ 옥내소화전설비(호스릴 포함) ④ 스프링클러설비등(스프링클러설비, 간이스프링클러설비, 화재조기진압용 스프링클러설비) ⑤ 물분무등소화설비(물분무·미분무·포·이산화탄소·할론·할로겐화합물 및 불활성기체·분말·강화액) ⑥ 옥외소화전설비'],
+          ['<b>경보설비</b>', '단독경보형 감지기, 비상경보설비(비상벨설비·자동식사이렌설비), 시각경보기, 자동화재탐지설비, 비상방송설비, 자동화재속보설비, 통합감시시설, 누전경보기, 가스누설경보기'],
+          ['<b>피난구조설비</b>', '가. 피난기구(피난사다리·구조대·완강기·미끄럼대·피난교·피난용트랩·간이완강기·공기안전매트·다수인피난장비·승강식피난기) 나. 인명구조기구(방열복·방화복(안전헬멧·보호장갑·안전화 포함), 공기호흡기, 인공소생기) 다. 유도등(피난유도선·피난구유도등·통로유도등·객석유도등·유도표지) 라. 비상조명등 및 휴대용비상조명등'],
+          ['<b>소화용수설비</b>', '상수도소화용수설비, 소화수조·저수조, 그 밖의 소화용수설비'],
+          ['<b>소화활동설비</b>', '① 제연설비 ② 연결송수관설비 ③ 연결살수설비 ④ 비상콘센트설비 ⑤ 무선통신보조설비 ⑥ 연소방지설비']
+        ], note: '소화활동설비 6종(제·연송·연살·비콘·무선·연소방지)은 4과목과 함께 자주 출제됩니다.'},
+        { t: 'trap', items: [
+          '비상방송설비·자동화재탐지설비·누전경보기·가스누설경보기 = <b>경보설비</b> (소화설비 아님).',
+          '간이소화용구는 <b>에어로졸식·투척용 소화용구, 소화약제 외의 것</b> — “자동확산소화기”는 소화기구의 별도 항목.',
+          '피난유도선·유도표지·비상조명등은 모두 <b>피난구조설비</b>.'
+        ]}
+      ]
+    },
+    {
+      id: 's3-5', title: '소방시설법 ② 성능위주설계 · 내진설계 · 건축허가 동의', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>성능위주설계 대상</b>(시행령 제9조, <em>신축만 해당</em>): ① 연면적 <span class="b">20만㎡ 이상</span>(아파트 제외) ② <span class="b">50층 이상(지하 제외) 또는 높이 200m 이상</span> 아파트 ③ <span class="b">30층 이상(지하 포함) 또는 높이 120m 이상</span> 특정소방대상물(아파트 제외) ④ 연면적 <span class="b">3만㎡ 이상</span> 철도·도시철도 시설, 공항시설 ⑤ 창고시설 중 연면적 <span class="b">10만㎡ 이상</span> 또는 지하층 2개 층 이상·지하층 바닥면적 합계 3만㎡ 이상 ⑥ 영화상영관 <span class="b">10개 이상</span> ⑦ 지하연계 복합건축물 ⑧ <span class="b">수저터널 또는 길이 5,000m 이상</span> 터널',
+          '<b>성능위주설계</b>는 소방시설을 화재안전기준의 형식보다 <b>성능(화재 시뮬레이션·피난 시뮬레이션 등)</b> 중심으로 설계하는 제도. 성능위주설계평가단의 평가를 거친다.',
+          '<b>내진설계 대상 소방시설</b>(시행령 제8조): <span class="b">옥내소화전설비, 스프링클러설비, 물분무등소화설비</span> — 「지진·화산재해대책법 시행령」 제10조제1항 각 호 시설(건축물)에 설치하는 경우',
+          '<b>건축허가등의 동의 대상</b>(시행령 제7조): 연면적 <span class="b">400㎡ 이상</span>인 건축물·시설(용도별 별도 기준 있음) → 건축허가·사용승인 전에 소방본부장·소방서장의 동의를 받아야 한다.',
+          '<b>소방기술심의위원회</b>: 연면적 10만㎡ 이상 특정소방대상물의 소방시설 설계·시공·감리 하자 유무, 새로운 소방시설·소방용품 도입 등 심의',
+          '<b>소방시설 설치 면제·완화</b>: 시행령 별표4·5 및 조건에 따라 일부 면제 가능. <b>주택용소방시설</b>: 단독주택 등에 소화기·단독경보형 감지기 설치(시행령 제10조).'
+        ]},
+        { t: 'cmp', title: '성능위주설계 대상 숫자 한눈에 표', head: ['구분', '기준'], rows: [
+          ['일반 건축물', '연면적 <b>20만㎡ 이상</b>'],
+          ['아파트', '<b>50층 이상(지하 제외) / 높이 200m 이상</b>'],
+          ['아파트 외 (초고층)', '<b>30층 이상(지하 포함) / 높이 120m 이상</b>'],
+          ['철도·도시철도·공항', '연면적 <b>3만㎡ 이상</b>'],
+          ['창고시설', '연면적 <b>10만㎡ 이상</b> 또는 지하 2개 층 이상·지하 바닥 합계 3만㎡ 이상'],
+          ['영화상영관', '<b>10개 이상</b>'],
+          ['터널', '수저터널 또는 길이 <b>5,000m 이상</b>'],
+          ['내진설계 소방시설', '<b>옥내소화전 · 스프링클러 · 물분무등</b> 3종'],
+          ['건축허가 동의', '연면적 <b>400㎡ 이상</b>']
+        ]},
+        { t: 'trap', items: [
+          '성능위주설계는 <span class="mark">“신축하는 것만”</span> 대상(증축·개축 제외).',
+          '<span class="mark">아파트는 50층/200m, 일반은 30층/120m</span> — 서로 바꿔 놓는 보기 주의.',
+          '내진설계 대상은 소방시설 전부가 아니라 <b>옥내소화전·스프링클러·물분무등소화설비</b> 3종.'
+        ]}
+      ]
+    }
+  ]
+});
+
+window.FM_DATA[2].sections.push(
+  {
+    id: 's3-6', title: '소방시설법 ③ 자체점검 · 보고 · 게시 (2025.12.1 개정 반영)', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>자체점검의 구분</b>(2025.12.1 시행규칙 별표3 개정): <span class="b">작동점검</span>(소방시설을 인위적으로 조작해 정상 작동 여부 점검) / <span class="b">종합점검</span>(작동점검 + 주요 구성부품 구조기준이 화재안전기준·건축법 등에 적합한지 점검 — 최초점검·그 밖의 종합점검) <span class="small">※ 구 명칭: 작동기능점검·종합정밀점검</span>',
+        '<b>작동점검</b>: 특정소방대상물 대상. 단, <em>소방안전관리자를 선임하지 않는 대상, 위험물 제조소등, 특급 소방안전관리대상물</em>은 제외. <b>연 1회 이상</b>',
+        '작동점검 시기: 종합점검 대상은 종합점검을 받은 달부터 <b>6개월이 되는 달</b> / 그 외는 사용승인일이 속하는 달의 말일까지',
+        '<b>종합점검 대상</b>: ① 소방시설이 <b>신설</b>된 경우(최초점검: 건축물을 사용할 수 있게 된 날부터 <b>60일 이내</b>) ② <b>스프링클러설비</b>가 설치된 특정소방대상물 ③ 물분무등소화설비(호스릴 방식만 설치 제외) 설치 <b>연면적 5,000㎡ 이상</b> ④ 다중이용업소(시행령 제2조 제1호나목, 제2호(비디오물소극장업 제외)·제6·7·7의2·7의5) 영업장이 설치된 특정소방대상물 중 <b>연면적 2,000㎡ 이상</b> ⑤ 제연설비가 설치된 <b>터널</b> ⑥ 공공기관 중 <b>연면적 1,000㎡ 이상</b>으로 옥내소화전설비 또는 자동화재탐지설비 설치',
+        '<b>종합점검 횟수</b>: 연 1회 이상, <b>특급 소방안전관리대상물은 반기에 1회 이상</b>. 소방안전관리 우수 대상물은 소방청장 고시에 따라 3년 범위에서 면제 가능',
+        '<b>점검자 자격</b>: 종합점검 = 소방시설관리업자(소방시설관리사), 소방안전관리자로 선임된 소방시설관리사·소방기술사 / 작동점검 = 관계인, 관리업자 기술인력, 소방안전관리자 등',
+        '<b>결과 보고</b>: 관리업자등 → 점검 끝난 날부터 <b>10일 이내</b> 관계인에게 제출 / 관계인 → 점검 끝난 날부터 <b>15일 이내</b> 소방본부장·소방서장에게 보고 (기간 계산 시 공휴일·토요일 제외)',
+        '<b>보고서 보관</b>: 자체점검 실시결과 보고서·점검표를 점검 끝난 날부터 <b>2년간</b> 자체 보관',
+        '<b>점검기록표 게시</b>(제24조): 보고한 날부터 <b>10일 이내</b> 출입자가 쉽게 볼 수 있는 장소에 게시',
+        '<b>이행계획</b>: 수리·정비는 보고일부터 10일 이내, 전부·일부 교체는 20일 이내 완료 → 완료 후 10일 이내 이행완료 보고',
+        '<b>자체점검 면제·연기 신청</b>: 실시 만료일 3일 전까지 신청 → 소방서장이 3일 이내 결정',
+        '<b>위반 제재</b>: 자체점검 미실시 → <b>1년 이하 징역 또는 1천만원 이하 벌금</b>(제58조) / 점검결과 미보고·거짓보고, 점검기록표 미게시, 소방시설 미설치·관리 → <b>300만원 이하 과태료</b>(제61조) / 공동주택 세대 점검 미이행 → 50만원 과태료(2025.12.1~)'
+      ]},
+      { t: 'cmp', title: '자체점검 숫자 요약표', head: ['구분', '기준'], rows: [
+        ['작동점검', '연 1회 이상 · 종합점검 대상은 종합점검 받은 달부터 6개월 되는 달'],
+        ['종합점검 대상', '소방시설 신설 / 스프링클러 설치 / 물분무등 5,000㎡↑ / 다중이용업소 2,000㎡↑ / 터널 제연 / 공공기관 1,000㎡↑'],
+        ['최초점검', '건축물 사용 가능일부터 60일 이내'],
+        ['종합점검 횟수', '연 1회 이상 (특급 소방안전관리대상물 반기 1회 이상)'],
+        ['보고 기한', '관리업자→관계인 10일 / 관계인→소방서 15일'],
+        ['보관·게시', '보고서 2년 보관 / 점검기록표 보고일부터 10일 이내 게시']
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">보고 기한: 관리업자 → 관계인 10일, 관계인 → 소방서 15일</span> (순서를 바꿔 출제).',
+        '<span class="mark">종합점검 대상: 스프링클러는 면적 무관</span>, 물분무등은 5,000㎡, 다중이용업소는 2,000㎡, 공공기관은 1,000㎡.',
+        '2025.12.1 개정으로 용어가 <b>작동점검·종합점검</b>으로 바뀌었다 — 구 교재의 “작동기능점검·종합정밀점검”과 같은 제도.'
+      ]}
+    ]
+  },
+  {
+    id: 's3-7', title: '화재예방법 — 소방안전관리자 등급(특급·1급·2급·3급) · 소방계획서', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>화재의 예방 및 안전관리에 관한 법률(화재예방법)</b>: 2024.1.1 시행. 소방안전관리자, 소방계획서, 소방안전교육·훈련, 화재위험평가, 불꽃놀이·풍등 등의 안전관리 규정.',
+        '<b>소방안전관리대상물</b>: 특정소방대상물 중 전문적인 안전관리가 요구되는 대상물 — 시행령 별표4에서 <b>특급·1급·2급·3급</b>으로 구분',
+        '<b>소방안전관리자</b>: 소방안전관리대상물에 선임해야 하는 사람. <b>소방안전관리보조자</b>: 특급·1급 등 일정 대상물에 추가 선임(별표5)',
+        '<b>소방계획서</b>: 관계인(소방안전관리자)이 화재 예방·피난·초기대응 등을 위해 작성·시행하는 계획서',
+        '<b>소방안전교육·소방훈련</b>: 소방안전관리자 등에 대한 정기 교육, 입주자·근무자 대상 소방훈련 실시',
+        '<b>화재위험평가</b>: 다중이용업소 등의 화재 위험을 평가하는 제도 — 평가 대행업은 등록제',
+        '<b>소방안전관리자 선임 신고</b>: 선임·해임 시 소방본부장 또는 소방서장에게 신고(선임 관련 절차는 화재예방법 시행규칙 기준 확인)',
+        '<b>자격 취득</b>: 등급별 자격증(특급·1급·2급·3급 소방안전관리자 자격증) 또는 상위 등급 자격증 보유자'
+      ]},
+      { t: 'cmp', title: '소방안전관리대상물 등급별 범위 (시행령 별표4)', head: ['등급', '대상 범위(핵심 숫자)', '선임 자격(대표)'], rows: [
+        ['<b>특급</b>', '① 50층 이상(지하 제외) 또는 높이 200m 이상 <b>아파트</b> ② 30층 이상(지하 포함) 또는 높이 120m 이상 특정소방대상물(아파트 제외) ③ ② 외 <b>연면적 10만㎡ 이상</b>(아파트 제외)', '소방기술사·소방시설관리사, 소방설비기사 취득 후 1급 5년 경력, 소방공무원 20년 등'],
+        ['<b>1급</b>', '① 30층 이상(지하 제외) 또는 높이 120m 이상 <b>아파트</b> ② <b>연면적 1만5천㎡ 이상</b>(아파트·연립 제외) ③ <b>지상 11층 이상</b>(아파트 제외) ④ 가연성가스 <b>1천톤 이상</b> 저장·취급', '소방설비기사·소방설비산업기사, 소방공무원 7년, 1급 시험 합격 등'],
+        ['<b>2급</b>', '① 옥내소화전설비·스프링클러설비·물분무등소화설비(호스릴만 제외) 설치 대상 ② 가연성가스 100톤 이상 1천톤 미만 ③ 지하구 ④ 공동주택(옥내소화전·스프링클러 설치) ⑤ 보물·국보 목조건축물', '위험물기능장·위험물산업기사·위험물기능사, 소방공무원 3년, 2급 시험 합격 등'],
+        ['<b>3급</b>', '① 간이스프링클러설비(주택전용 제외) 설치 대상 ② 자동화재탐지설비 설치 대상', '소방공무원 1년, 3급 시험 합격 등']
+      ], note: '특급·1급 대상에서 제외: 동·식물원, 철강 등 불연성 물품 창고, 위험물 제조소등, 지하구.'},
+      { t: 'trap', items: [
+        '<span class="mark">특급 아파트=50층/200m, 일반=30층/120m</span>; <b>1급 아파트=30층/120m</b>.',
+        '<span class="mark">특급=10만㎡, 1급=1만5천㎡·11층</span>, 2급=옥내소화전·스프링클러, 3급=간이스프링클러·자동화재탐지설비.',
+        '소방안전관리자 제도는 <b>소방시설법이 아니라 화재예방법</b> 소관.'
+      ]}
+    ]
+  },
+  {
+    id: 's3-8', title: '소방시설공사업법 — 등록기준 · 착공신고 · 감리 · 하자보수보증기간', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>업종</b>: 소방시설설계업, 소방시설공사업, 소방공사감리업, 방염업 — 각각 <b>전문 / 일반(기계·전기)</b> 구분',
+        '<b>등록권자</b>: <span class="b">시·도지사</span> (등록기준은 시행령 별표1)',
+        '<b>소방시설공사업 등록기준</b>: <b>자본금(개인은 자산평가액) 1억원 이상</b> + 기술인력. 전문 소방시설공사업 = 소방기술사 또는 해당 분야 소방설비기사 1명 이상(주된) + 보조 1명 이상. 일반 소방시설공사업 = 소방기술사 또는 해당 분야 소방설비기사 1명 이상 + 보조 1명 이상, 영업범위 제한(기계분야: 연면적 1만㎡ 미만 특정소방대상물, 위험물 제조소등 등)',
+        '<b>소방시설설계업 등록기준</b>: 전문 = 소방기술사 1명 이상 + 보조 1명 이상 / 일반(기계·전기) = 소방기술사 또는 해당 분야 소방설비기사 1명 이상 + 보조 1명 이상',
+        '<b>소방공사감리업 등록기준</b>: 전문 = 소방기술사 1명 + 특급·고급·중급·초급 감리원 각 1명 등 / 일반(기계·전기) = 해당 분야 특급 감리원 1명 등',
+        '<b>소방시설공사업자는 공사 착공 전에 착공신고서</b>를 소방본부장 또는 소방서장에게 제출(착공신고제도). 중요사항 변경 시 변경신고. 신고서 접수일부터 <b>2일 이내</b> 수리 여부 통지(통지 없으면 처리기간 끝난 날 다음 날 수리된 것으로 봄)',
+        '<b>완공검사(제14조)</b>: 공사업자는 소방시설공사를 완공하면 소방본부장·소방서장의 완공검사를 받는다. 다만 <b>공사감리자가 지정된 경우에는 감리 결과보고서로 완공검사를 갈음</b>. 부분완공검사 가능',
+        '<b>공사감리자 지정 대상</b>(시행령 제10조): <b>옥내소화전설비·스프링클러설비등(캐비닛형 간이 제외)·물분무등소화설비(호스릴 제외)·옥외소화전설비·자동화재탐지설비·화재알림설비·비상방송설비·통합감시시설·소화용수설비·제연설비·연결송수관설비·연결살수설비·비상콘센트설비·무선통신보조설비·연소방지설비</b>를 신설·개설·증설할 때',
+        '<b>감리자 지정 신고</b>: 관계인은 감리자 지정 시 <b>착공신고일까지</b> 소방본부장·소방서장에게 신고',
+        '<b>도급계약서</b>에는 공사 내용, <b>하자보수 대상 소방시설과 보증기간</b>, 하자담보 방법 등을 기재',
+        '<b>하자보수보증기간</b>(시행령 제6조, 2025.1.21 개정): 아래 표 참고 — <b>2년 / 3년</b> 구분',
+        '<b>지위승계·휴업·폐업 신고</b>, 행정처분(등록취소·영업정지 등) 규정'
+      ]},
+      { t: 'cmp', title: '하자보수보증기간 표 (시행령 제6조)', head: ['기간', '소방시설'], rows: [
+        ['<b>2년</b>', '비상경보설비, 비상방송설비, <b>피난기구</b>, <b>유도등</b>, <b>비상조명등</b>, <b>무선통신보조설비</b>'],
+        ['<b>3년</b>', '자동소화장치, 옥내소화전설비, 스프링클러설비등, 물분무등소화설비, 옥외소화전설비, 자동화재탐지설비, 화재알림설비, 소화용수설비, 소화활동설비(무선통신보조설비 제외)']
+      ], note: '암기: “경보(비상경보·비상방송)·피난기구·유도등·비상조명등·무선통신보조 = 2년”, 나머지 소화·탐지·소화용수·소화활동 = 3년. 무선통신보조설비만 2년인 점이 함정!'},
+      { t: 'trap', items: [
+        '<span class="mark">무선통신보조설비는 소화활동설비지만 하자보수 기간은 2년</span> — “소화활동설비=3년”으로 뭉뚱그리면 틀린다.',
+        '소방시설공사업 자본금은 <b>1억원 이상</b> — 설계업·감리업에는 자본금 기준이 없다.',
+        '감리자가 지정된 공사는 <b>감리 결과보고서로 완공검사를 갈음</b>.'
+      ]}
+    ]
+  },
+  {
+    id: 's3-9', title: '위험물안전관리법 ① 위험물 · 지정수량 · 제조소등', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>위험물</b>: 인화성 또는 발화성 등의 성질을 가지는 것으로 대통령령(시행령 별표1)으로 정하는 물품 — 1류~6류',
+        '<b>지정수량</b>: 위험물 종류별 위험성을 고려해 대통령령으로 정하는 수량 → <b>제조소등 설치허가 등의 최저 기준</b>',
+        '<b>제조소</b>: 위험물을 <b>제조</b>할 목적으로 지정수량 이상의 위험물을 취급하기 위해 허가받은 장소',
+        '<b>저장소</b>: 지정수량 이상의 위험물을 <b>저장</b>하기 위한 장소 — 옥내저장소·옥외저장소·옥외탱크저장소·지하탱크저장소·암반탱크저장소·이동탱크저장소',
+        '<b>취급소</b>: 제조 외의 목적으로 지정수량 이상의 위험물을 <b>취급</b>하기 위한 장소 — 일반취급소·주유취급소·판매취급소·이송취급소',
+        '<b>제조소등</b> = 제조소 + 저장소 + 취급소',
+        '<b>지정수량 합산</b>: 둘 이상의 위험물을 같은 장소에서 저장·취급하면 각 위험물 수량을 그 위험물의 지정수량으로 나눈 수의 <b>합계가 1 이상</b>이면 지정수량 이상으로 본다. <span class="eq">Σ(수량 ÷ 지정수량) ≥ 1</span>',
+        '<b>설치허가</b>: 제조소등을 설치하려는 자는 <b>시·도지사</b>의 허가를 받아야 한다(완공검사는 소방본부장·소방서장).',
+        '<b>위험물 안전관리자</b>: 제조소등에는 위험물안전관리자를 선임해야 한다. <b>예방규정</b>·<b>정기점검</b>은 아래 항목 참고.',
+        '<b>운반</b>: 지정수량 이상의 위험물을 운반할 때는 적재방법·운반용기 기준을 지켜야 한다.'
+      ]},
+      { t: 'cmp', title: '위험물 유별 지정수량 총정리 (시행령 별표1, 2024.4.30 개정)', head: ['유별', '품명', '지정수량'], rows: [
+        ['<b>1류</b> 산화성 고체', '아염소산염류·염소산염류·과염소산염류·무기과산화물', '<b>50kg</b>'],
+        ['', '브롬산염류·질산염류·요오드산염류', '300kg'],
+        ['', '과망간산염류·중크롬산염류', '1,000kg'],
+        ['<b>2류</b> 가연성 고체', '황화린·적린·유황', '<b>100kg</b>'],
+        ['', '철분·금속분·마그네슘', '500kg'],
+        ['', '인화성고체', '1,000kg'],
+        ['<b>3류</b> 자연발화성·금수성', '칼륨·나트륨·알킬알루미늄·알킬리튬', '<b>10kg</b>'],
+        ['', '황린', '20kg'],
+        ['', '알칼리금속(칼륨·나트륨 제외)·알칼리토금속·유기금속화합물', '50kg'],
+        ['', '금속의 수소화물·금속의 인화물·칼슘 또는 알루미늄의 탄화물', '300kg'],
+        ['<b>4류</b> 인화성 액체', '특수인화물', '<b>50L</b>'],
+        ['', '제1석유류 (비수용성 / 수용성)', '200L / 400L'],
+        ['', '알코올류', '400L'],
+        ['', '제2석유류 (비수용성 / 수용성)', '1,000L / 2,000L'],
+        ['', '제3석유류 (비수용성 / 수용성)', '2,000L / 4,000L'],
+        ['', '제4석유류', '6,000L'],
+        ['', '동식물유류', '10,000L'],
+        ['<b>5류</b> 자기반응성', '제1종 / 제2종 (2024.4.30 개정)', '<b>10kg / 100kg</b>'],
+        ['<b>6류</b> 산화성 액체', '과염소산, 과산화수소(36중량% 이상), 질산(비중 1.49 이상), 할로겐간화합물', '<b>300kg</b>']
+      ], note: '5류는 개정 전 “유기과산화물·질산에스테르류 10kg, 니트로화합물 등 200kg, 히드록실아민·염류 100kg”으로 배웠습니다. 최신 시행령은 제1종 10kg·제2종 100kg으로 단순화되었으니 교재·시험 기준을 꼭 대조하세요.'},
+      { t: 'trap', items: [
+        '지정수량 단위: <span class="mark">4류만 L(리터), 나머지 1·2·3·5·6류는 kg</span>.',
+        '4류 수용성 액체는 비수용성의 <b>2배</b> — “수용성은 위험성이 낮아 지정수량이 크다”고 암기.',
+        '제조소등 설치허가 = <b>시·도지사</b>, 완공검사·정기점검 제출 = <b>시·도지사/소방서장</b> 구분에 주의.'
+      ]}
+    ]
+  },
+  {
+    id: 's3-10', title: '위험물안전관리법 ② 안전거리 · 보유공지 · 예방규정 · 정기점검·검사', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>안전거리</b>(제조소, 제6류 위험물 제조소 제외): 건축물 외벽으로부터 제조소 외벽까지의 수평거리 — <span class="b">주거용 건축물 10m 이상</span>, <span class="b">학교·병원·극장 등 다수인 수용시설 30m 이상</span>, <span class="b">지정문화재 50m 이상</span>, <span class="b">고압가스·LPG·도시가스 시설 20m 이상</span>',
+        '특고압가공전선: 사용전압 7,000V 초과 ~ 35,000V 이하 <b>3m 이상</b> / 35,000V 초과 <b>5m 이상</b>',
+        '<b>안전거리 단축</b>: 불연재료로 된 방화상 유효한 담·벽을 설치하면 부표 기준으로 단축 — 제조소(취급량 10배 미만/10배 이상) 주거용 <b>6.5m / 7.0m</b>, 학교 등 <b>20m / 22m</b>, 문화재 <b>35m / 38m</b>',
+        '<b>보유공지</b>(제조소 건축물 주위): 취급 위험물 최대수량이 <span class="b">지정수량의 10배 이하 → 3m 이상</span>, <span class="b">10배 초과 → 5m 이상</span>',
+        '보유공지 면제: 방화상 유효한 <b>격벽</b>(방화벽 내화구조, 양단·상단이 외벽·지붕에서 50cm 이상 돌출, 개구부에 60분+ 방화문 등) 설치 시 면제 가능. 제6류 위험물 취급 건물은 방화벽을 불연재료로 가능',
+        '<b>표지·게시판</b>: “위험물 제조소” 표지(가로 0.3m×세로 0.6m 이상 직사각형, 백색 바탕·흑색 문자), 게시판(유별·품명, 저장·취급 최대수량, 지정수량 배수, 안전관리자 성명)',
+        '주의사항 게시판: <b>“물기엄금”</b>(청색 바탕·백색 문자) = 1류 알칼리금속 과산화물 및 이를 함유한 것, 3류 금수성물질 / <b>“화기주의”</b>(적색 바탕·백색) = 2류(인화성고체 제외) / <b>“화기엄금”</b>(적색 바탕·백색) = 2류 인화성고체, 3류 자연발화성물질, 4류, 5류',
+        '<b>예방규정 제출 대상</b>(시행령 제15조①): ① 지정수량 <b>10배 이상</b> 취급 제조소 ② <b>100배 이상</b> 옥외저장소 ③ <b>150배 이상</b> 옥내저장소 ④ <b>200배 이상</b> 옥외탱크저장소 ⑤ 암반탱크저장소 ⑥ 이송취급소 ⑦ 지정수량 <b>10배 이상</b> 일반취급소 → <b>사용을 시작하기 전</b>에 시·도지사(소방서장)에게 제출, 변경 시에도 제출',
+        '예방규정 이행실태 평가: 저장·취급 최대수량 합이 <b>지정수량 3천배 이상</b>인 제조소등이 대상. 최초 제출일부터 3년이 되는 해에 최초평가, 이후 4년마다 정기평가',
+        '<b>정기점검</b>(시행령 제16조 대상): ① 예방규정 대상 제조소등 ② 지하탱크저장소 ③ 이동탱크저장소 ④ 지하 매설 탱크가 있는 제조소·주유취급소·일반취급소 → 관계인이 <b>연 1회 이상</b> 실시(안전관리자·위험물운송자·대행기관 등), 점검기록 <b>3년</b> 보관, 점검한 날부터 <b>30일 이내</b> 시·도지사(소방서)에 제출',
+        '<b>정기검사</b>(시행령 제17조): 액체위험물을 저장·취급하는 <b>50만L 이상 옥외탱크저장소</b> → 중간정기검사 <b>4년마다</b>, 정밀정기검사 <b>11년마다</b>(설치 완공 후 12년 이내 첫 검사). 소방청장이 지정한 기술원이 실시',
+        '<b>벌칙</b>: 정기점검 미실시·점검기록 허위작성, 정기검사 미수검 → <b>1년 이하 징역 또는 1천만원 이하 벌금</b>'
+      ]},
+      { t: 'cmp', title: '안전거리·보유공지·예방규정 숫자 한눈에 표', head: ['구분', '대상', '기준'], rows: [
+        ['안전거리', '주거용 건축물', '<b>10m</b>'],
+        ['', '학교·병원·극장 등 다수인 시설', '<b>30m</b>'],
+        ['', '지정문화재', '<b>50m</b>'],
+        ['', '고압가스·LPG·도시가스 시설', '<b>20m</b>'],
+        ['', '특고압가공전선 (7,000~35,000V / 35,000V 초과)', '3m / 5m'],
+        ['보유공지', '지정수량 10배 이하 / 10배 초과', '<b>3m / 5m</b>'],
+        ['예방규정', '제조소 / 옥외저장소 / 옥내저장소 / 옥외탱크저장소 / 일반취급소', '<b>10배 / 100배 / 150배 / 200배 / 10배</b>'],
+        ['정기점검', '횟수 · 제출 · 보관', '연 1회 · 30일 이내 · 3년'],
+        ['정기검사', '옥외탱크저장소 50만L 이상', '중간 4년 / 정밀 11년']
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">보유공지 3m(10배 이하) vs 5m(10배 초과)</span> — “미만/이상”으로 기억하면 개정 기준과 어긋난다.',
+        '예방규정 배수 순서: <b>제조소 10 → 옥외저장소 100 → 옥내저장소 150 → 옥외탱크저장소 200</b> (숫자가 커지는 순서로 암기).',
+        '정기점검 <b>연 1회</b>, 점검 후 <b>30일 이내</b> 제출, 기록 <b>3년</b> 보관 — 소방시설법 자체점검(보고 15일·보관 2년)과 헷갈리지 않기!'
+      ]}
+    ]
+  },
+  {
+    id: 's3-11', title: '숫자 · 기간 · 벌칙 핵심 암기표 (시험 직전 총정리)', star: 3,
+    blocks: [
+      { t: 'cmp', title: '기간·의무 숫자 총정리', head: ['구분', '내용'], rows: [
+        ['소방시설법 자체점검', '작동점검 연 1회 / 종합점검 연 1회(특급 반기 1회) / 최초점검 사용 가능일부터 60일'],
+        ['자체점검 보고·게시', '관리업자→관계인 10일 / 관계인→소방서 15일 / 보고서 2년 보관 / 기록표 10일 내 게시'],
+        ['자체점검 이행계획', '수리·정비 10일 / 교체 20일 / 완료 후 10일 내 보고'],
+        ['소방시설공사', '착공 전 신고(접수 후 2일 내 통지) / 감리자 지정 시 착공신고일까지 신고 / 완공검사'],
+        ['하자보수보증', '경보·피난기구·유도등·비상조명등·무선통신보조 2년 / 나머지 소화·탐지·소화용수·소화활동 3년'],
+        ['위험물 예방규정', '사용 시작 전 제출 (제조소 10배·옥외저장 100배·옥내 150배·옥외탱크 200배)'],
+        ['위험물 정기점검', '연 1회 이상 · 30일 내 제출 · 기록 3년 보관'],
+        ['위험물 정기검사', '옥외탱크 50만L 이상 · 중간 4년 · 정밀 11년(설치 후 12년 이내 첫 검사)'],
+        ['화재경계지구', '시·도지사 지정 · 8개 지역']
+      ]},
+      { t: 'cmp', title: '벌칙·과태료 숫자 총정리', head: ['법 · 위반', '제재'], rows: [
+        ['소방기본법 — 소방활동 방해(폭행·협박·장비파손·출동방해)', '<b>5년 이하 징역 또는 5천만원 이하 벌금</b>'],
+        ['소방기본법 — 소방특별조사 등 처분 방해(제25조1항)', '3년 이하 징역 또는 3천만원 이하 벌금'],
+        ['소방기본법 — 관계인 소방활동 조치 위반·피난명령 위반', '100만원 이하 벌금'],
+        ['소방시설법 — 자체점검 미실시', '<b>1년 이하 징역 또는 1천만원 이하 벌금</b>'],
+        ['소방시설법 — 점검결과 미보고·거짓보고 / 소방시설 미설치·관리 / 기록표 미게시', '300만원 이하 과태료'],
+        ['소방시설법 — 공동주택 세대 점검 미이행(2025.12.1~)', '50만원 과태료'],
+        ['위험물안전관리법 — 정기점검 미실시·허위기록 / 정기검사 미수검', '<b>1년 이하 징역 또는 1천만원 이하 벌금</b>']
+      ]},
+      { t: 'trap', title: '⚠️ 법규 숫자 함정 Best 8', items: [
+        '화재경계지구 지정은 <b>시·도지사</b>, 화재경계지구 내 검사·명령은 <b>소방본부장·소방서장</b>.',
+        '자체점검 보고 <b>관리업자 10일 → 관계인 15일</b>, 보관 2년, 게시 10일.',
+        '하자보수 <b>무선통신보조설비만 2년</b>(소화활동설비인데도!).',
+        '예방규정 배수 <b>10·100·150·200</b>, 보유공지 <b>3m·5m</b>, 안전거리 <b>10·30·50·20m</b>.',
+        '소방안전관리자 <b>특급=10만㎡·30층/120m(일반), 50층/200m(아파트)</b> / 1급=1만5천㎡·11층.',
+        '성능위주설계 <b>20만㎡ / 30층·120m / 50층·200m(아파트) / 5,000m 터널</b>, 신축만.',
+        '정기점검 <b>연 1회·30일 제출·3년 보관</b> (소방시설법 자체점검과 구분).',
+        '소방활동 방해 <b>5년/5천만원</b>, 자체점검 미실시·위험물 정기점검 위반 <b>1년/1천만원</b>.'
+      ]}
+    ]
+  }
+);
+
+window.FM_DATA.push({
+  id: 's4', num: '4과목', name: '소방기계시설의 구조 및 원리',
+  desc: '소화설비·소화활동설비·제연·피난구조설비의 <b>화재안전기술기준(NFTC)</b> 숫자를 설비별로 정리. 압력·방수량·수원·시간·거리·높이를 <b>표로 비교</b>하며 외웁니다.',
+  note: '숫자·기준 암기 중심',
+  sections: [
+    {
+      id: 's4-1', title: '소화기구 · 간이소화용구 · 자동소화장치 · 자동확산소화기', star: 2,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>소화기구</b>: 소화기, 간이소화용구(에어로졸식 소화용구, 투척용 소화용구, 소화약제 외의 것을 이용한 간이소화용구), 자동확산소화기',
+          '<b>소화기 설치기준</b>(소화기구 및 자동소화장치 화재안전기술기준 NFTC 101): 특정소방대상물의 <b>바닥면적 100㎡마다 1개 이상</b>의 소화기를 설치(용도별 적응성·능력단위 기준에 따름)',
+          '<b>소화기의 적응성</b>: 화재 종류(A·B·C·K급)와 설치 장소에 맞는 소화약제의 소화기를 설치 — 분말(제3종 ABC)·CO₂(전기)·강화액·K급 등',
+          '<b>간이소화용구</b>: 에어로졸식 소화용구, 투척용 소화용구, 팽창질석·팽창진주암 등(소화약제 외의 것)',
+          '<b>자동확산소화기</b>: 화재 발생 시 자동으로 분말·강화액 등 소화약제를 확산 방출하는 기구 (천장·상부에 설치, 별도 기동장치 없이 자동 방출)',
+          '<b>자동소화장치</b>(소화설비 중 별도 분류): ① 주거용 주방자동소화장치 ② 상업용 주방자동소화장치 ③ 캐비닛형 자동소화장치 ④ 가스자동소화장치 ⑤ 분말자동소화장치 ⑥ 고체에어로졸자동소화장치',
+          '소화기의 <b>설치 높이·표지</b>: 바닥면적 100㎡마다 1개, 잘 보이고 손쉽게 꺼낼 수 있는 위치. 소화기구 표지(적색) 설치',
+          '소화기 점검: 지시압력계(축압식)의 녹색 범위, 분말의 고화·습기 여부, 안전핀·호스 상태 등'
+        ]},
+        { t: 'trap', items: [
+          '소화기구 = 소화기 + 간이소화용구 + <b>자동확산소화기</b> / <b>자동소화장치</b>는 소화설비 중 별도 분류(소화기구 아님).',
+          '투척용 소화용구는 <b>간이소화용구</b>다(소화기 아님).',
+          '소화기 개수 기본값: <span class="mark">바닥면적 100㎡마다 1개 이상</span>.'
+        ]}
+      ]
+    },
+    {
+      id: 's4-2', title: '옥내소화전설비 (수원 · 펌프 · 방수압력 · 배관 · 설치기준)', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>수원 저수량</b>: 옥내소화전 설치개수가 가장 많은 층의 설치개수(2개 이상이면 <b>2개</b>) × <span class="b">2.6㎥</span> 이상(호스릴옥내소화전설비 포함)',
+          '<b>옥상수조</b>: 위 저수량 <b>외에 유효수량의 1/3 이상을 옥상</b>에 설치(총 수원 = 4/3 이상). 예외: 지하층만 있는 건물, 고가수조, 수원이 최상층 방수구보다 높은 경우, 건축물 높이 10m 이하, 별도 펌프(비상전원 등), 가압수조 등',
+          '<b>방수압력·방수량</b>: 어느 층에서나 옥내소화전(2개 이상이면 <b>2개 동시</b> 사용) 노즐선단 방수압력 <span class="b">0.17 MPa 이상</span>, 방수량 <span class="b">130 L/min 이상</span>',
+          '방수압력이 <b>0.7 MPa을 초과</b>하면 호스접결구 인입 측에 <b>감압장치</b> 설치',
+          '<b>펌프 토출량</b> = 가장 많은 층의 설치개수(2개 이상이면 2개) × <b>130 L/min</b> 이상',
+          '<b>가압송수장치(펌프) 성능</b>: 체절운전 시 정격토출압력의 <b>140% 초과 X</b>, 정격토출량의 150%로 운전 시 정격토출압력의 <b>65% 이상</b>, 성능시험배관 설치. 주펌프는 전동기 펌프',
+          '<b>충압펌프</b>: 토출압력이 최고위 호스 접결구의 자연압보다 <b>0.2 MPa 이상</b> 크거나 주펌프 정격토출압력과 같게. 기동용수압개폐장치(압력챔버 100L 이상) 사용',
+          '<b>고가수조(자연낙차)</b>: 필요한 낙차수두 <span class="b">H = h₁ + h₂ + 17m</span> (h₁ 호스 마찰손실수두, h₂ 배관 마찰손실수두)',
+          '<b>압력수조</b>: 필요한 압력 <span class="b">P = p₁ + p₂ + p₃ + 0.17 MPa</span> (p₃: 낙차 환산수두압)',
+          '<b>가압수조</b>: 방수압·방수량을 <b>20분 이상</b> 유지, 가압수조·가압원은 방화구획 장소에 설치',
+          '<b>배관</b>: 호스 길이 <b>15m 이상</b>, 전용 배관. 주배관 구경은 설치개수에 따라 40·50·65·80·100mm 이상(표 확인)',
+          '<b>방수구(함) 위치</b>: 특정소방대상물의 각 부분으로부터 하나의 옥내소화전함까지 수평거리 <span class="b">25m 이하</span>가 되도록 각 층에 설치',
+          '<b>호스접결구 높이</b>: 바닥으로부터 <b>1.5m 이하</b>. 함 상부에 적색 표시등, “옥내소화전설비” 표지',
+          '<b>비상전원</b>: 20분 이상 작동 가능. 층수 7층 이상 & 연면적 2,000㎡ 이상 또는 지하층 바닥면적 합계 3,000㎡ 이상에 설치(다른 변전소 수전 시·가압수조방식은 생략 가능)',
+          '<b>동결 방지·가압송수장치 표지</b>, 펌프 흡입측 연성계/진공계, 토출측 압력계(체크밸브 이전)'
+        ]},
+        { t: 'fx', title: '옥내소화전 핵심 숫자', items: [
+          '수원: <span class="eq">최대층 설치개수(최대 2개) × 2.6㎥</span> (+ 옥상 1/3 이상)',
+          '방수: <span class="eq">0.17 MPa · 130 L/min</span> (2개 동시) / 감압장치 0.7 MPa 초과',
+          '낙차: <span class="eq">H = h₁ + h₂ + 17m</span> / 압력수조: <span class="eq">P = p₁+p₂+p₃+0.17MPa</span>',
+          '호스 15m · 방수구 수평거리 25m · 접결구 1.5m 이하'
+        ]},
+        { t: 'trap', items: [
+          '옥내 <b>0.17 MPa·130 L/min·2.6㎥</b> ↔ 옥외 <b>0.25 MPa·350 L/min·7㎥</b> — 바꿔 출제되는 최대 함정.',
+          '수원은 “설치개수 × 2.6㎥”이지만 <b>최대 2개까지만</b> 계산(3개 이상 설치된 층도 2개 기준).',
+          '옥상수조는 “1/3을 옥상에 나눠 둔다”가 아니라 <b>저수량에 추가로</b> 1/3 이상을 옥상에 설치.'
+        ]}
+      ]
+    },
+    {
+      id: 's4-3', title: '옥외소화전설비 (수원 · 방수압력 0.25MPa · 350L/min · 40m)', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>수원</b>: 옥외소화전 설치개수(2개 이상이면 <b>2개</b>) × <span class="b">7㎥</span> 이상 (NFTC 109, 2026.3.1 기준)',
+          '<b>방수압력·방수량</b>: 옥외소화전(2개 이상이면 2개 동시) 노즐선단 방수압력 <span class="b">0.25 MPa 이상</span>, 방수량 <span class="b">350 L/min 이상</span> <span class="small">※ 기존 교재의 260 L/min은 구 기준 — 2026.3.1 기준 확인</span>',
+          '방수압력 <b>0.7 MPa 초과</b> 시 호스접결구 인입 측에 감압장치',
+          '<b>고가수조 낙차</b>: <span class="b">H = h₁ + h₂ + 25m</span> / <b>압력수조</b>: <span class="b">P = p₁+p₂+p₃+0.25 MPa</span>',
+          '<b>설치 위치</b>: 특정소방대상물의 각 부분으로부터 하나의 옥외소화전까지 수평거리 <span class="b">40m 이하</span> (2026.3.1 신설)',
+          '<b>호스접결구 높이</b>: 지면으로부터 <span class="b">0.5m 이상 1m 이하</span>',
+          '공장·창고시설로서 <b>750배 이상 특수가연물</b> 저장·취급: 각 옥외소화전 <b>5m 이내</b>에 방수총 별도 설치(또는 겸용)',
+          '<b>펌프</b>: 전용, 체절 시 정격토출압력 140% 이하, 정격토출량 150%에서 65% 이상, 성능시험배관·순환배관, 충압펌프(0.2 MPa), 물올림장치(수조 100L 이상, 15mm 이상 급수배관)',
+          '<b>기동장치</b>: 기동용수압개폐장치(압력챔버 100L 이상) 또는 동등 이상. 동결 우려 장소는 옥외소화전함 내 기동스위치(보호판) 가능',
+          '<b>수원·펌프 겸용</b>: 옥내소화전·스프링클러 등과 겸용 시 각 저수량(토출량)을 <b>합한 양 이상</b>. 단, 고정식 소화설비가 2 이상이고 방화벽·방화문으로 구획되면 최대의 것 이상 가능',
+          '<b>옥외소화전</b>: 전용수조(겸용 시 조건), 수조 표지 “옥외소화전설비용 수조”, 배관 표지'
+        ]},
+        { t: 'cmp', title: '옥내 vs 옥외 소화전 비교표', head: ['구분', '옥내소화전설비', '옥외소화전설비'], rows: [
+          ['수원', '최대 2개 × <b>2.6㎥</b> (+옥상 1/3)', '최대 2개 × <b>7㎥</b>'],
+          ['방수압력', '<b>0.17 MPa</b> 이상', '<b>0.25 MPa</b> 이상'],
+          ['방수량', '<b>130 L/min</b> 이상', '<b>350 L/min</b> 이상'],
+          ['감압장치', '0.7 MPa 초과 시', '0.7 MPa 초과 시'],
+          ['고가수조 낙차', 'h₁+h₂+<b>17m</b>', 'h₁+h₂+<b>25m</b>'],
+          ['압력수조', '+0.17 MPa', '+0.25 MPa'],
+          ['거리 기준', '각 부분→함 <b>25m 이하</b>', '각 부분→소화전 <b>40m 이하</b>'],
+          ['높이', '접결구 <b>1.5m 이하</b>', '접결구 <b>0.5~1m</b>']
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">옥외소화전 방수량 350 L/min(2026.3.1 기준)</span> — 구 교재 260 L/min과 다르다. 시험 출제 기준을 꼭 확인.',
+          '옥외소화전 <b>수원 7㎥</b>는 “7.6㎥”이 아니다(7.6㎥으로 쓰인 구 자료 있음 — 현행 NFTC 109는 7㎥).',
+          '옥외소화전의 <b>거리 40m</b>, 접결구 높이 <b>0.5~1m</b>는 옥외소화전에서만 나오는 숫자.'
+        ]}
+      ]
+    },
+    {
+      id: 's4-4', title: '스프링클러설비 ① 종류 비교(습식·건식·준비작동식·부압식·일제살수식) · 수원 계산', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>습식 스프링클러설비</b>: 폐쇄형 헤드, 배관에 항상 물이 가압 충전 → 헤드 감열·개방 시 즉시 방수. 구조가 간단·신속하나 <b>동결 우려 장소에는 부적합</b>. 유수검지장치 = 습식.',
+          '<b>건식 스프링클러설비</b>: 폐쇄형 헤드, 평상시 배관에 <b>압축공기(또는 질소)</b> → 헤드 개방 시 공기 방출 후 물 유입(방수 지연). <b>동결 우려 장소</b>(주차장·창고 등)에 사용. 유수검지장치 = 건식.',
+          '<b>준비작동식 스프링클러설비</b>: 폐쇄형 헤드 + <b>2중 밸브(준비작동식 유수검지장치)</b>, 평상시 배관에 가압 공기. <b>화재감지기(또는 수동기동장치)</b>의 신호로 밸브를 먼저 개방 후 헤드 개방 시 방수 → 오작동(물 피해) 방지. 감지기·수동기동장치 필요.',
+          '<b>부압식 스프링클러설비</b>: 준비작동식의 개량형 — 평상시 배관 내를 <b>부압(대기압 이하)</b>으로 유지하고, 헤드 개방 시 내부 압력 상승으로 유수검지장치를 개방.',
+          '<b>일제살수식 스프링클러설비</b>: <b>개방형 헤드</b>, 화재감지기 작동 → 해당 구역 전체에 일제히 방수. 유수검지장치 = 일제살수식. 무대부 등에 적합.',
+          '<b>유수검지장치</b>: 설비 종류에 맞는 것을 설치(습식·건식·준비작동식·일제살수식). 물의 흐름을 검지해 경보를 발하는 장치.',
+          '<b>수원(폐쇄형 헤드)</b>: <span class="b">기준개수 × 1.6㎥</span> 이상. 설치개수가 가장 많은 층(아파트는 세대)의 헤드 수가 기준개수보다 적으면 그 설치개수를 곱한다.',
+          '<b>수원(개방형 헤드)</b>: 최대 방수구역 헤드 수가 <b>30개 이하</b>이면 헤드 수 × 1.6㎥, 30개 초과 시 수리계산.',
+          '<b>수리계산</b>: 가압송수장치 1분당 송수량 × <b>20분</b>(=설계방수시간).',
+          '<b>옥상수조</b>: 유효수량의 <b>1/3 이상</b>을 옥상에 설치(옥내소화전과 동일한 추가 개념). 예외: 지하층만, 고가수조, 수원이 최상층 헤드보다 높은 경우, 건물 높이 10m 이하 등.',
+          '<b>가압송수장치</b>: 방수압력 <b>0.1 MPa</b>, 1분당 송수량은 기준개수 × <b>80 L/min</b> 이상(폐쇄형). 수리계산 시 기준개수×80 L/min 이상 가능. 충압펌프·압력챔버·순환배관 등은 소화전과 유사.',
+          '<b>비상전원</b>: 20분 이상 작동 가능. 상용전원 정전 시 자동 전환.'
+        ]},
+        { t: 'cmp', title: '스프링클러설비 종류 한눈에 비교', head: ['종류', '헤드', '평상시 배관 상태', '밸브 개방 조건', '특징·용도'], rows: [
+          ['<b>습식</b>', '폐쇄형', '가압 상태의 물', '헤드 개방 → 즉시 방수', '가장 신속·간단, 동결 장소 X'],
+          ['<b>건식</b>', '폐쇄형', '압축공기(질소)', '헤드 개방 → 공기 빠진 뒤 물 유입', '동결 우려 장소, 방수 지연'],
+          ['<b>준비작동식</b>', '폐쇄형', '가압 공기 + 2중 밸브', '감지기(수동기동) → 밸브 개방 → 헤드 개방', '오작동 방지, 감지기 필요'],
+          ['<b>부압식</b>', '폐쇄형', '부압(대기압 이하)', '헤드 개방 → 압력 상승 → 밸브 개방', '준비작동식 개량형'],
+          ['<b>일제살수식</b>', '개방형', '배관 내 물 또는 공기(헤드는 개방)', '감지기 작동 → 일제 개방·방수', '무대부 등 구역 전체 살수']
+        ]},
+        { t: 'cmp', title: '헤드 기준개수 · 수원·송수량', head: ['설치장소', '기준개수', '수원(×1.6㎥)', '송수량(×80L/min)'], rows: [
+          ['지하 제외 11층 이상 / 지하가 / 지하역사', '<b>30개</b>', '48㎥', '2,400 L/min'],
+          ['10층 이하 — 공장·창고(특수가연물)', '30개', '48㎥', '2,400 L/min'],
+          ['10층 이하 — 근린생활·판매·운수·판매시설 복합건축물', '30개', '48㎥', '2,400 L/min'],
+          ['10층 이하 — 그 밖의 것 (헤드 부착높이 8m 이상)', '20개', '32㎥', '1,600 L/min'],
+          ['10층 이하 — 그 밖의 것 (헤드 부착높이 8m 미만)', '<b>10개</b>', '16㎥', '800 L/min'],
+          ['아파트', '<b>10개</b>', '16㎥', '800 L/min']
+        ], note: '기준개수 10개 = “10층 이하 + 부착높이 8m 미만”과 “아파트”. 수원은 ×1.6㎥, 방수량은 ×80 L/min로 바로 연결됩니다.'},
+        { t: 'fx', title: '스프링클러 핵심 숫자', items: [
+          '수원: <span class="eq">기준개수 × 1.6㎥</span> (+ 옥상 1/3 이상)',
+          '방수: <span class="eq">0.1 MPa · 80 L/min × 기준개수</span>',
+          '기준개수: 30 / 20 / 10 (아파트·8m 미만 = 10)',
+          '수리계산: <span class="eq">1분당 송수량 × 20분</span>'
+        ]},
+        { t: 'trap', items: [
+          '<span class="mark">기준개수 10개는 “10층 이하 + 헤드 부착높이 8m 미만”과 아파트뿐</span> — 8m 이상은 20개.',
+          '건식·준비작동식·일제살수식은 상향식 헤드 설치(습식·부압식 제외).',
+          '준비작동식은 <b>감지기 → 밸브 개방 → 헤드 개방</b> 순서, 건식은 <b>헤드 개방 → 공기 방출 → 물 유입</b>.'
+        ]}
+      ]
+    },
+    {
+      id: 's4-5', title: '스프링클러설비 ② 헤드 설치기준 · 감열체 온도 · 조기반응형', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>헤드 수평거리(기본)</b>: 천장·반자·덕트·선반 등 각 부분으로부터 하나의 스프링클러헤드까지 <span class="b">2.1m 이하</span>',
+          '<b>무대부·특수가연물 저장·취급 장소</b>: 헤드 수평거리 <span class="b">1.7m 이하</span>',
+          '<b>내화구조로 된 특정소방대상물</b>: 헤드 수평거리 <span class="b">2.3m 이하</span> (전기차 충전구역 제외 — 2026.3.1 시행)',
+          '<b>헤드와 부착면(천장) 거리</b>: <span class="b">30cm 이하</span>',
+          '<b>헤드 주위 공간</b>: 헤드로부터 반경 <b>60cm 이상</b>의 공간 확보 (단, 벽과 헤드 사이는 <b>10cm 이상</b>)',
+          '배관·행거·조명 등 장애물: 헤드와 장애물의 이격거리를 장애물 폭의 <b>3배 이상</b> 확보하면 예외',
+          '<b>조기반응형 헤드 의무 설치 장소</b>: ① 공동주택·노유자시설의 <b>거실</b> ② 오피스텔·숙박시설의 <b>침실</b> ③ 병원·의원의 <b>입원실</b> ④ <b>전기차 충전구역</b> (2025.12.24 신설, 2026.3.1 시행)',
+          '<b>개방형 헤드</b>: 무대부, 연소할 우려가 있는 개구부에 설치',
+          '<b>측벽형 헤드</b>: 긴 변의 한쪽 벽에 일렬 설치, <b>3.6m 이내마다</b> (폭 4.5m 이상 9m 이하 실은 긴 변 양쪽에 일렬, 마주보는 헤드가 나란히꼴)',
+          '<b>연소 우려 개구부</b>: 상하좌우 <b>2.5m 간격</b>(개구부 폭 2.5m 이하이면 중앙), 헤드와 개구부 내측면 직선거리 <b>15cm 이하</b>',
+          '<b>감열체 표시온도</b>: 폐쇄형 헤드는 설치장소의 평상시 최고 주위온도에 따라 적합한 표시온도의 것을 설치 — 대표 표시온도 <b>68℃ · 79℃ · 93℃ · 121℃</b>',
+          '<b>헤드 설치 제외</b>: 화재안전기준이 정한 설치 제외 장소(욕실·화장실, 냉장·냉동실, 계단실·승강로 등 일부)에 해당하면 생략할 수 있다.'
+        ]},
+        { t: 'cmp', title: '헤드 수평거리·높이 숫자 한눈에 표', head: ['구분', '기준'], rows: [
+          ['수평거리 기본', '<b>2.1m 이하</b>'],
+          ['무대부 · 특수가연물 저장·취급 장소', '<b>1.7m 이하</b>'],
+          ['내화구조 특정소방대상물', '<b>2.3m 이하</b> (전기차 충전구역 제외)'],
+          ['헤드 ~ 부착면(천장)', '<b>30cm 이하</b>'],
+          ['헤드 주위 공간 / 벽과의 공간', '반경 <b>60cm 이상</b> / <b>10cm 이상</b>'],
+          ['측벽형 헤드 간격', '<b>3.6m 이내</b>마다'],
+          ['연소 우려 개구부', '상하좌우 <b>2.5m 간격</b>, 내측면 거리 15cm 이하'],
+          ['감열체 표시온도', '68℃ · 79℃ · 93℃ · 121℃']
+        ]},
+        { t: 'trap', items: [
+          '수평거리 <span class="mark">2.1 / 1.7(무대·특수가연물) / 2.3(내화구조)</span> — 세 숫자를 뒤집은 보기가 단골.',
+          '<b>내화구조 2.3m라도 전기차 충전구역은 제외</b>(2.1m 적용) — 2025.12.24 개정.',
+          '헤드 반경 60cm vs 벽과의 공간 10cm, 부착면 30cm를 서로 바꿔 출제.'
+        ]}
+      ]
+    },
+    {
+      id: 's4-6', title: '물분무소화설비 · 미분무소화설비 (단위면적당 방수량 · 20분)', star: 3,
+      blocks: [
+        { t: 'ul', items: [
+          '<b>물분무소화설비</b>: 미세한 물방울(무상수)을 분사해 냉각·질식. 전기·유류 화재에도 사용 가능(전기 비전도성은 아님 — 절연유 변압기 등은 전용 기준).',
+          '<b>수원 산정 면적</b>: 최대 방수구역 바닥면적 기준, <b>50㎡ 이하인 경우 50㎡</b>로 계산',
+          '<b>특수가연물</b>: 바닥면적 1㎡당 <span class="b">10 L/min × 20분</span>',
+          '<b>차고 또는 주차장</b>: 바닥면적 1㎡당 <span class="b">20 L/min × 20분</span>',
+          '<b>절연유 봉입 변압기</b>: 바닥 부분 제외 표면적 합 1㎡당 <span class="b">10 L/min × 20분</span>',
+          '<b>케이블트레이·케이블덕트</b>: 투영된 바닥면적 1㎡당 <span class="b">12 L/min × 20분</span>',
+          '<b>콘베이어 벨트</b>: 벨트 부분 바닥면적 1㎡당 <span class="b">10 L/min × 20분</span>',
+          '<b>펌프 토출량</b> = 단위면적당 방수량 × 최대 방수구역 바닥면적(50㎡ 이하 → 50㎡)',
+          '<b>펌프 양정</b>: <span class="b">H = h₁ + h₂</span> (물분무헤드의 설계압력 환산수두 + 배관 마찰손실수두)',
+          '<b>가압수조</b>: 단위면적당 방수량을 20분 이상 유지, 방화구획 장소 / <b>비상전원</b> 20분 이상 작동',
+          '<b>배수설비</b>: 물분무로 인한 피해(물 넘침)를 막기 위한 배수구 등 설치',
+          '<b>미분무소화설비</b>: 고압으로 미세 물입자를 분무 — 질식·냉각 효과, 물 사용량이 적고 전기·유류에도 적응. 미분무헤드·방호구역·수원 기준은 별도(NFTC 104의 미분무 기준).'
+        ]},
+        { t: 'cmp', title: '물분무소화설비 단위면적당 방수량 · 방수시간', head: ['대상', '방수량 (L/min·㎡)', '방수시간'], rows: [
+          ['특수가연물 저장·취급', '<b>10</b>', '20분'],
+          ['차고 · 주차장', '<b>20</b>', '20분'],
+          ['절연유 봉입 변압기(바닥 제외 표면적)', '<b>10</b>', '20분'],
+          ['케이블트레이 · 케이블덕트(투영 바닥면적)', '<b>12</b>', '20분'],
+          ['콘베이어 벨트(벨트 부분 바닥면적)', '<b>10</b>', '20분']
+        ], note: '암기: 차고·주차장만 20, 케이블 12, 나머지 10 — 방수시간은 모두 20분, 최소 면적은 50㎡.'},
+        { t: 'trap', items: [
+          '<span class="mark">차고·주차장만 20 L/min·㎡</span>, 케이블트레이 12, 나머지는 10.',
+          '최대 방수구역 바닥면적이 50㎡ 이하면 <b>50㎡로 계산</b>.',
+          '물분무 펌프 양정은 <b>h₁+h₂</b>(헤드 설계압력 환산수두+배관 마찰손실), 옥내소화전의 +17m 같은 낙차항이 없다.'
+        ]}
+      ]
+    }
+  ]
+});
+
+window.FM_DATA[3].sections.push(
+  {
+    id: 's4-7', title: '포소화설비 · 이산화탄소소화설비 (방출시간 · 충전비 · 약제량)', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>포소화설비의 종류</b>: 포워터스프링클러설비, 포헤드설비, 고정포방출설비, 압축공기포소화설비, 호스릴포소화설비, 포소화전설비',
+        '<b>적응 설비</b>(특수가연물 공장·창고, 차고·주차장, 항공기 격납고): 포워터스프링클러·포헤드·고정포방출·압축공기포소화설비. 일부 장소(개방 옥상주차장 등)는 호스릴포·포소화전 가능',
+        '<b>포 수원</b>: 포워터스프링클러·포헤드·고정포방출 = 표준방사량으로 <b>10분간</b> 방사할 수 있는 양 / 호스릴포·포소화전 = 방수구가 가장 많은 층의 설치개수(5개 이상이면 <b>5개</b>) × <b>6㎥</b>',
+        '<b>포 소화약제 저장량</b>: 고정포방출 <span class="eq">Q = A × Q₁ × T × S</span> (+ 보조소화전 N×S×8,000L, + 송액관 V×S×1,000) / 호스릴·옥내포소화전 <span class="eq">Q = N(최대 5개) × S × 6,000L</span>',
+        '<b>압축공기포</b>: 설계방출밀도 일반가연물·탄화수소 <b>1.63 L/min·㎡</b> 이상, 특수가연물·알코올·케톤 <b>2.3 L/min·㎡</b> 이상, 최소 10분 방사',
+        '<b>이산화탄소(CO₂)소화설비 방식</b>: 전역방출방식(표면화재·심부화재), 국소방출방식, 호스릴방식',
+        '<b>CO₂ 방출시간</b>: 전역 표면화재(가연성 액체·가스) <span class="b">1분</span> / 전역 심부화재(종이·목재·석탄·섬유·합성수지) <span class="b">7분</span>(설계농도가 2분 이내에 30% 도달) / 국소방출 <span class="b">30초</span>',
+        '<b>CO₂ 저장용기</b>: 방호구역 <b>외</b>의 방화구획된 실, 온도 40℃ 이하, 직사광선·빗물 없는 곳, 용기 간격 <b>3cm 이상</b>',
+        '<b>충전비</b>: 고압식 <span class="b">1.5 이상 1.9 이하</span> / 저압식 <span class="b">1.1 이상 1.4 이하</span>',
+        '<b>내압시험압력</b>: 고압식 <b>25 MPa 이상</b>, 저압식 <b>3.5 MPa 이상</b> / 저압식에는 안전밸브·봉판·액면계·압력계·압력경보장치·자동냉동장치(영하 18℃ 이하, 2.1 MPa 유지)',
+        '<b>CO₂ 분사헤드 방출압력</b>: <b>2.1 MPa 이상</b>(저압식 1.05 MPa 이상)',
+        '<b>CO₂ 국소방출 약제량</b>: 윗면 개방 용기·연소면 한정 = 방호대상물 표면적 1㎡당 <b>13kg</b> / 그 외 = 방호공간(대상물로부터 0.6m 거리) 체적 기준 → 고압식 <b>1.4배</b>, 저압식 <b>1.1배</b>',
+        '<b>CO₂ 개구부 가산</b>: 자동폐쇄장치 없는 개구부 1㎡당 표면화재 <b>5kg</b>, 심부화재 <b>10kg</b> 가산(개구부 면적은 방호구역 전체 표면적의 3% 이하)',
+        '<b>호스릴 CO₂</b>: 하나의 노즐에 <b>90kg 이상</b>, 노즐당 <b>60kg/min 이상</b> 방출, 방호대상물 각 부분으로부터 호스접결구까지 수평거리 <b>15m 이하</b>',
+        '<b>음향경보장치</b>: 방출 개시 후 <b>1분 이상</b> 경보 / 방출지연스위치·과압배출구 설치'
+      ]},
+      { t: 'cmp', title: 'CO₂ 소화설비 방출시간·충전비·약제량 표', head: ['구분', '기준'], rows: [
+        ['전역방출 — 표면화재', '방출시간 <b>1분</b> · 개구부 1㎡당 5kg 가산'],
+        ['전역방출 — 심부화재', '방출시간 <b>7분</b>(2분 이내 30% 도달) · 개구부 1㎡당 10kg 가산'],
+        ['국소방출', '방출시간 <b>30초</b> · 표면적 13kg/㎡ · 보정 1.4(고압)/1.1(저압)'],
+        ['호스릴 CO₂', '노즐당 <b>90kg 이상</b> · 60kg/min 이상 · 거리 15m 이하'],
+        ['충전비', '고압식 <b>1.5~1.9</b> / 저압식 <b>1.1~1.4</b>'],
+        ['분사헤드 방출압력', '<b>2.1 MPa</b>(저압식 1.05 MPa)']
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">CO₂ 방출시간: 표면 1분 / 심부 7분 / 국소 30초</span> — 순서를 바꾼 보기 주의.',
+        '<span class="mark">충전비 고압 1.5~1.9, 저압 1.1~1.4</span>(고압이 더 큼).',
+        '포 소화약제 저장량 공식에서 <b>호스 접결구 개수는 3개(보조소화전)·5개(호스릴)로 제한</b>.'
+      ]}
+    ]
+  },
+  {
+    id: 's4-8', title: '할로겐화합물·불활성기체 · 분말소화설비 (약제량 · 방출시간)', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>할로겐화합물 소화약제</b>: 불소·염소·브롬·요오드 중 하나 이상을 포함한 유기화합물 기본성분 (할론 1301·1211·2402 제외) — HFC-125, HFC-23, HFC-227ea, HFC-236fa 등',
+        '<b>불활성기체 소화약제</b>: 헬륨·네온·아르곤·질소 중 하나 이상 — IG-541(질소 52%+아르곤 40%+CO₂ 8%), IG-01(아르곤), IG-100(질소), IG-55(아르곤 50%+질소 50%)',
+        '<b>방출시간</b>: 할로겐화합물 <span class="b">10초 이내</span> / 불활성기체 <span class="b">A·C급 2분, B급 1분 이내</span> (방호구역 각 부분에 최소설계농도의 95% 이상 방출)',
+        '<b>약제량 공식</b>: 할로겐화합물 <span class="b">W = V/S × C/(100−C)</span> / 불활성기체 <span class="b">X = 2.303(V_s/S) × log₁₀[100/(100−C)]</span> — S = K₁ + K₂·t(선형상수, t: 방호구역 최소예상온도), C: 설계농도(%)',
+        '<b>설계농도</b> = 인증받은 소화농도 × A·B·C급 화재별 안전계수. 상주 장소에서는 <b>최대허용 설계농도</b>를 초과할 수 없다.',
+        '<b>설치 제외</b>: 사람이 상주하는 곳으로 최대허용 설계농도를 초과하는 장소, 위험물 3류·5류 저장·보관·사용 장소(소화성능 인정 위험물 제외)',
+        '<b>기동·부속</b>: 수동식 기동장치(보호장치, <b>50N 이하</b> 힘), 방출지연스위치, 음향경보 1분 이상, 자동폐쇄장치 연동, 분사헤드 높이 <b>0.2m 이상 3.7m 이하</b>, 오리피스 면적 ≤ 배관구경 면적의 70%',
+        '<b>분말소화설비 소화약제</b>: 제1종(탄산수소나트륨)·제2종(탄산수소칼륨)·제3종(제1인산암모늄)·제4종(탄산수소칼륨+요소). <b>차고·주차장에 설치하는 분말소화설비는 제3종</b>',
+        '<b>분말 전역방출 약제량</b>(방호구역 체적 1㎥당): 제1종 <span class="b">0.60kg</span>, 제2종·제3종 <span class="b">0.36kg</span>, 제4종 <span class="b">0.24kg</span>',
+        '<b>분말 개구부 가산량</b>(자동폐쇄장치 없을 때, 개구부 1㎡당): 제1종 <b>4.5kg</b>, 제2·3종 <b>2.7kg</b>, 제4종 <b>1.8kg</b>',
+        '<b>분말 국소방출</b>: 자체 계산식 Q에 <b>1.1배</b> 곱한 양 이상 (방호공간: 대상물로부터 0.6m 둘러싸인 공간)',
+        '<b>분말 호스릴방식</b>: 노즐당 제1종 <b>50kg</b>, 제2·3종 <b>30kg</b>, 제4종 <b>20kg</b> 이상 / 노즐당 분당 방출량 제1종 45kg, 제2·3종 27kg, 제4종 18kg / 수평거리 15m 이하',
+        '<b>분말 방출시간</b>: 전역·국소 모두 <b>30초 이내</b>',
+        '<b>분말 저장용기</b>: 내용적(약제 1kg당) 제1종 0.8L, 제2·3종 1.0L, 제4종 1.25L / 충전비 <b>0.8 이상</b> / 가압식 안전밸브 최고사용압력의 1.8배 이하, 축압식 내압시험압력의 0.8배 이하 / 축압가스 질소 10L/kg 이상(35℃ 1atm 환산) 또는 CO₂ 20g/kg 이상',
+        '<b>분말 기동장치</b>: 조작부 바닥부터 <b>0.8~1.5m</b>, 방출지연스위치, 음향경보 1분 이상, 비상전원 20분 이상'
+      ]},
+      { t: 'cmp', title: '가스계 소화설비 3종 방출시간 비교', head: ['설비', '약제', '방출시간'], rows: [
+        ['<b>이산화탄소</b>', 'CO₂', '표면 1분 / 심부 7분 / 국소 30초'],
+        ['<b>할로겐화합물</b>', 'HFC-125·HFC-23·HFC-227ea 등', '<b>10초 이내</b>'],
+        ['<b>불활성기체</b>', 'IG-541·IG-01·IG-100·IG-55', 'A·C급 <b>2분</b> / B급 <b>1분</b> 이내'],
+        ['<b>분말</b>', '제1~4종 분말', '전역·국소 <b>30초 이내</b>']
+      ]},
+      { t: 'cmp', title: '분말소화설비 약제량·호스릴·저장용기', head: ['구분', '제1종', '제2종·제3종', '제4종'], rows: [
+        ['전역방출 (체적 1㎥당)', '<b>0.60 kg</b>', '<b>0.36 kg</b>', '<b>0.24 kg</b>'],
+        ['개구부 가산 (1㎡당)', '4.5 kg', '2.7 kg', '1.8 kg'],
+        ['호스릴 노즐당 약제량', '50 kg', '30 kg', '20 kg'],
+        ['호스릴 분당 방출량', '45 kg', '27 kg', '18 kg'],
+        ['저장용기 내용적 (약제 1kg당)', '0.8 L', '1.0 L', '1.25 L']
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">분말 전역 약제량 0.60 / 0.36 / 0.24</span> — 약제량은 제1종이 가장 많다(제4종이 가장 적음).',
+        '<span class="mark">불활성기체 A·C급 2분 / B급 1분</span>, 할로겐화합물 10초.',
+        '분말소화설비의 <b>차고·주차장은 제3종 분말</b>로 강제.'
+      ]}
+    ]
+  },
+  {
+    id: 's4-9', title: '소화활동설비 — 연결송수관 · 연결살수 · 비상콘센트 · 무선통신보조 · 연소방지', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>연결송수관설비</b>: 옥외 송수구에 소방차로 가압수를 보내고, 건물 내 방수기구함의 호스를 방수구에 연결해 진압',
+        '송수구: 구경 <span class="b">65mm 쌍구형</span>, 지면부터 <span class="b">0.5m 이상 1m 이하</span>, 수직배관마다 1개 이상, 표지 “연결송수관설비송수구”, 마개, 자동배수밸브·체크밸브(습식: 송수구→자동배수→체크 / 건식: 송수구→자동배수→체크→자동배수)',
+        '<b>습식</b>으로 해야 하는 대상: 지면으로부터 높이 <b>31m 이상</b> 또는 지상 <b>11층 이상</b>',
+        '방수구: 층마다 설치(예외 있음), 호스접결구 높이 <b>0.5~1m</b>, 구경 65mm, <b>11층 이상은 쌍구형</b>(아파트·스프링클러 유효 설치·2개소 이상 등 예외)',
+        '방수구 위치: 아파트·바닥면적 1,000㎡ 미만 층은 계단으로부터 보행거리 <b>5m 이내</b> / 1,000㎡ 이상 층은 각 계단(3개 이상이면 2개 계단)으로부터 5m 이내. 각 부분까지 수평거리 <b>25m</b>(지하가·지하층 바닥 합계 3,000㎡ 이상) / <b>50m</b>(그 외)',
+        '<b>방수기구함</b>: 피난층과 가장 가까운 층 기준 <b>3개층마다</b> 설치, 방수구마다 보행거리 5m 이내. 호스 길이 <b>15m</b>, 방사형 관창 1개(쌍구형은 2개 이상)',
+        '<b>가압송수장치</b>: 지표면에서 최상층 방수구 높이 <b>70m 이상</b>에 설치. 펌프 토출량 <b>2,400 L/min</b> 이상(계단식 아파트 1,200 L/min), 방수구가 3개 초과(5개 이상은 5개) 시 1개마다 800 L/min(계단식 아파트 400) 가산. 수동스위치 송수구 부근(5m 이내, 높이 0.8~1.5m) 포함 2개 이상',
+        '<b>연결살수설비</b>: 송수구 구경 <b>65mm 쌍구형</b>(송수구역 헤드 10개 이하이면 단구형 가능), 지면부터 <b>0.5~1m</b>, 송수구→주배관 연결배관에 <b>개폐밸브 설치 금지</b>(다른 설비와 겸용 시 예외)',
+        '가연성가스 저장·취급시설의 연결살수설비 송수구: 방호대상물로부터 <b>20m 이상</b> 거리 또는 높이 1.5m·폭 2.5m 이상 철근콘크리트 벽으로 가림',
+        '개방형 헤드: 하나의 송수구역에 <b>10개 이하</b> / 전용헤드 수별 배관 구경: 1개 32 / 2개 40 / 3개 50 / 4~5개 65 / 6~10개 80mm',
+        '<b>비상콘센트설비</b>: 지하층 제외 층수 <b>7층 이상 & 연면적 2,000㎡ 이상</b> 또는 지하층 바닥면적 합계 <b>3,000㎡ 이상</b> 대상',
+        '전원회로: 단상교류 <b>220V</b>, 공급용량 <b>1.5kVA 이상</b>, 각 층 <b>2 이상</b>(콘센트 1개 층은 1회로 가능), 1회로에 콘센트 <b>10개 이하</b>. 배선은 내화배선',
+        '설치 높이 <b>0.8~1.5m</b>, 계단 출입구로부터 <b>5m 이내</b>, 각 부분까지 수평거리 <b>25m</b>(지하가·지하층 3,000㎡ 이상) / <b>50m</b>(그 외). 비상전원 <b>20분 이상</b>, 절연저항 20㏁ 이상',
+        '<b>무선통신보조설비</b>: 지하가·지하층·터널 등 대상. 누설동축케이블·옥외안테나·증폭기·분배기·분파기·혼합기로 구성, 임피던스 <b>50Ω</b>, 누설동축케이블 말단에 무반사종단저항, 전원은 전용·상시 충전(축전지·전기저장장치 등)',
+        '<b>연소방지설비</b>: 지하구 등에 설치 — 살수구역·전용헤드·배관으로 연소 확산 방지(살수구역 한쪽 방향 길이 3m 이상, 헤드간 수평거리 전용헤드 2m 이하·개방형 스프링클러헤드 1.5m 이하, 송수구 65mm 쌍구형·높이 0.5~1m)'
+      ]},
+      { t: 'cmp', title: '소화활동설비 숫자 한눈에 비교', head: ['설비', '핵심 숫자'], rows: [
+        ['연결송수관', '송수구 65mm 쌍구 · 0.5~1m / 습식 31m·11층 이상 / 가압송수장치 70m 이상 / 2,400 L/min / 방수기구함 3개층마다 · 호스 15m'],
+        ['연결살수', '송수구 65mm 쌍구 · 0.5~1m / 개방형 헤드 송수구역당 10개 이하 / 가스시설 20m 또는 벽 1.5×2.5m'],
+        ['비상콘센트', '7층 이상·2,000㎡ / 지하 3,000㎡ / 220V·1.5kVA / 높이 0.8~1.5m / 5m 이내 / 25m·50m / 1회로 10개 이하 / 20분'],
+        ['무선통신보조', '지하가·지하층·터널 / 임피던스 50Ω / 누설동축케이블·안테나·증폭기 / 무반사종단저항'],
+        ['연소방지', '지하구 등 / 살수구역 3m 이상 / 헤드간 수평거리 전용 2m 이하·개방형 1.5m 이하 / 송수구 65mm 쌍구형']
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">송수구는 연결송수관·연결살수 모두 65mm 쌍구형·높이 0.5~1m</span>.',
+        '연결송수관 습식 기준은 <b>높이 31m 또는 지상 11층</b>, 가압송수장치는 <b>최상층 방수구 70m 이상</b>.',
+        '비상콘센트 대상: <b>7층 이상 + 연면적 2,000㎡ 이상</b> 또는 <b>지하층 바닥면적 합계 3,000㎡ 이상</b> — “7층·2,000㎡·3,000㎡”를 바꿔 출제.'
+      ]}
+    ]
+  },
+  {
+    id: 's4-10', title: '제연설비 — 거실제연 · 특별피난계단 계단실·부속실 제연', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>거실제연설비(NFTC 501)</b>: 제연구역 면적 <b>1,000㎡ 이내</b>, <b>직경 60m 원 안</b>에 들어가도록 구획',
+        '<b>배출량(바닥면적 400㎡ 미만 예상제연구역)</b>: 바닥면적 1㎡당 <b>1㎥/min 이상</b>, 최소 <b>5,000㎥/h 이상</b>',
+        '<b>배출량(바닥면적 400㎡ 이상)</b>: 예상제연구역이 직경 40m 원 안 → <b>40,000㎥/h 이상</b>. 제연경계로 구획 시 수직거리에 따라 40,000 / 45,000 / 50,000 / 60,000㎥/h 이상(2m 이하 / 2~2.5m / 2.5~3m / 3m 초과)',
+        '바닥면적 50㎡ 미만 예상제연구역은 통로 배출로 갈음 가능(경유거실 제외)',
+        '<b>공기유입구</b>: 400㎡ 미만 거실은 배출구와 직선거리 <b>5m 이상</b> 또는 구획 실 장변의 1/2 이상 / 400㎡ 이상 거실은 바닥으로부터 <b>1.5m 이하</b>',
+        '<b>유입풍속</b>: <b>5m/s 이하</b> (바닥에 설치하는 경우 1m/s 이하). 유입구 면적은 배출량 1㎥/min당 <b>35㎠ 이상</b>',
+        '<b>배출풍도 풍속</b>: 흡입측 <b>15m/s 이하</b>, 배출측 <b>20m/s 이하</b> / 유입풍도 <b>20m/s 이하</b>',
+        '<b>배출기</b>: 배출능력 ≥ 배출량, 배출기와 풍도 접속 캔버스는 내열성, 전동기 부분과 배풍기 부분 분리·내열처리',
+        '<b>특별피난계단 계단실·부속실 제연설비(NFTC 501A)</b> — 제연구역 선정: ① 계단실+부속실 동시 ② 부속실 단독 ③ 계단실 단독',
+        '<b>최소 차압</b>: <span class="b">40Pa 이상</span> (옥내에 스프링클러설비가 설치된 경우 <span class="b">12.5Pa 이상</span>) — 제연구역 기압을 옥내보다 높게 유지',
+        '<b>출입문 개방력</b>: 제연설비 가동 시 출입문 개방에 필요한 힘 <span class="b">110N 이하</span>',
+        '출입문이 일시적으로 개방될 때, 개방되지 않은 제연구역과 옥내와의 차압은 기준 차압의 <b>70% 이상</b> 유지',
+        '계단실과 부속실을 동시 제연 시 부속실 기압은 계단실과 같게 하거나 낮게 → <b>부속실과 계단실의 압력차 5Pa 이하</b>',
+        '<b>방연풍속</b>: 계단실 단독·계단실+부속실 동시 = <span class="b">0.5m/s 이상</span> / 부속실 단독 = <span class="b">0.7m/s 이상</span> (부속실이 면하는 옥내가 방화구조(내화시간 30분 이상) 복도이면 0.5m/s 이상)',
+        '<b>보충량</b>: 부속실 <b>20개 이하 → 1개 층 이상</b>, 20개 초과 → <b>2개 층 이상</b>',
+        '<b>급기송풍기</b>: 송풍능력은 급기량의 <b>1.15배 이상</b>. 풍도 내 풍속은 <b>15m/s 이하</b>, 풍도 누설량은 급기량의 10% 이하',
+        '<b>과압방지조치</b>: 플랩댐퍼 등 설치(과압 발생 우려 없음이 시험·공학적 자료로 입증되면 생략 가능)',
+        '<b>출입문</b>: 언제나 닫힌 상태 유지 또는 자동폐쇄장치, 폐쇄력 충분(기압에도 용이하게 닫힘)'
+      ]},
+      { t: 'cmp', title: '제연설비 숫자 총정리', head: ['구분', '기준'], rows: [
+        ['거실 제연구역', '면적 <b>1,000㎡ 이내</b> · 직경 <b>60m</b> 원 안'],
+        ['거실 배출량 (400㎡ 미만)', '<b>1㎥/min·㎡</b> 이상, 최소 <b>5,000㎥/h</b>'],
+        ['거실 배출량 (400㎡ 이상)', '<b>40,000㎥/h</b> 이상 (제연경계 수직거리별 40,000~60,000)'],
+        ['유입 풍속 / 유입구', '<b>5m/s 이하</b>(바닥 1m/s 이하) / 배출량 1㎥/min당 <b>35㎠</b>'],
+        ['배출풍도 풍속', '흡입측 <b>15m/s 이하</b> / 배출측 <b>20m/s 이하</b>'],
+        ['계단실·부속실 최소 차압', '<b>40Pa</b> (스프링클러 설치 시 <b>12.5Pa</b>)'],
+        ['개방력 / 압력차', '출입문 개방력 <b>110N 이하</b> / 부속실·계단실 압력차 <b>5Pa 이하</b>'],
+        ['방연풍속', '계단실 단독·동시 <b>0.5m/s 이상</b> / 부속실 단독 <b>0.7m/s 이상</b>'],
+        ['보충량', '부속실 <b>20개 이하 1개 층</b> / 20개 초과 <b>2개 층</b> 이상'],
+        ['급기송풍기·풍도', '급기량의 <b>1.15배 이상</b> / 풍도 풍속 <b>15m/s 이하</b>']
+      ]},
+      { t: 'trap', items: [
+        '<span class="mark">차압 40Pa(스프링클러 12.5Pa) · 개방력 110N · 압력차 5Pa · 방연풍속 0.5/0.7m/s</span> — 제연 최다 출제 묶음.',
+        '방연풍속은 <b>부속실 단독 0.7 m/s</b>가 더 크다(계단실은 0.5).',
+        '보충량 <b>20개 이하=1개 층, 20개 초과=2개 층</b>; 급기송풍기 1.15배.'
+      ]}
+    ]
+  },
+  {
+    id: 's4-11', title: '피난구조설비 — 피난기구 · 완강기 · 유도등 · 비상조명등', star: 3,
+    blocks: [
+      { t: 'ul', items: [
+        '<b>피난기구의 종류</b>: 피난사다리, 구조대, <b>완강기</b>, 미끄럼대, 피난교, 피난용트랩, 간이완강기, 공기안전매트, 다수인피난장비, 승강식피난기',
+        '<b>설치 개수</b>(층마다): 숙박시설·노유자시설·의료시설 = 바닥면적 <span class="b">500㎡마다</span> 1개 / 위락·문화집회·운동·판매시설·복합용도 층 = <span class="b">800㎡마다</span> 1개 / 계단실형 아파트 = <b>각 세대마다</b> 1개 / 그 밖의 용도 = <span class="b">1,000㎡마다</span> 1개',
+        '<b>숙박시설 추가</b>: 객실마다 <b>완강기 1개</b> 또는 객실별 수용인원 수 이상의 <b>간이완강기</b> 추가 설치',
+        '<b>노유자시설 장애인 관련 시설(4층 이상, 스스로 피난 불가)</b>: 층마다 <b>구조대 1개 이상</b> 추가',
+        '<b>피난기구 설치 개구부</b>: 가로 <b>0.5m 이상</b>, 세로 <b>1m 이상</b> (하단이 바닥에서 1.2m 이상이면 발판, 밀폐 창문은 파괴장치)',
+        '<b>4층 이상 피난사다리</b>: 금속성 <b>고정사다리</b> 설치 + 쉽게 피난할 수 있는 구조의 <b>노대</b>',
+        '<b>완강기</b>: 로프가 건축물에 접촉·손상되지 않도록, 로프 길이는 부착위치에서 지면·유효 착지면까지',
+        '<b>설치 제외</b>(예): 주요구조부 내화구조 + 2 이상 피난계단·특별피난계단 등 요건을 갖춘 층, 옥상 직하층(옥상면적 1,500㎡ 이상, 폭 6m 도로 면 등), 4층 이하로 소방사다리차 통행 도로에 면한 개구부 2 이상 층 등',
+        '<b>피난기구 설치 감소</b>: 주요구조부 내화구조 + 피난계단·특별피난계단 2개 이상 또는 건널복도 설치 시 일부 감소 가능',
+        '<b>유도등의 종류</b>: 피난구유도등 / 통로유도등(복도·거실·계단) / 객석유도등 / 유도표지(피난구·통로) / 피난유도선',
+        '<b>피난구유도등</b>: 옥내→지상 출입구, 직통계단·계단실·부속실 출입구 등. 바닥으로부터 <b>1.5m 이상</b>, 출입구에 인접. 출입구 인근 천장에 추가 설치(입체형 제외)',
+        '<b>복도통로유도등</b>: 피난구유도등이 설치된 출입구 맞은편 복도에는 <b>입체형 또는 바닥 설치</b>. 구부러진 모퉁이·보행거리 <b>20m마다</b>. 바닥으로부터 <b>1m 이하</b>',
+        '<b>거실통로유도등</b>: 거실 통로에, 구부러진 모퉁이·20m마다, 바닥으로부터 <b>1.5m 이상</b>',
+        '<b>계단통로유도등</b>: 각 층 계단참마다(2개 이상 있는 층은 2개 계단참마다), 바닥으로부터 <b>1m 이하</b>',
+        '<b>유도표지</b>: 보행거리 <b>15m 이하</b>마다, 구부러진 모퉁이 벽. 피난구유도표지는 출입구 상단, 통로유도표지는 바닥으로부터 1m 이하',
+        '<b>피난유도선</b>: 축광식은 높이 50cm 이하·바닥 면, 광원점등식은 1m 이하, 표시부 <b>50cm 이내 간격</b> 연속',
+        '<b>유도등 설치 제외 예</b>: 바닥면적 1,000㎡ 미만 층의 직접 지상 출입구, 대각선 15m 이내 구획 실의 출입구, 보행거리 20m 이하+비상조명등·유도표지 설치 거실 출입구. 길이 30m 미만 직선 복도는 통로유도등 제외 가능',
+        '<b>인명구조기구</b>: 방열복·방화복(안전헬멧·보호장갑·안전화 포함), 공기호흡기, 인공소생기 — 관광호텔 7층 이상, 병원 5층 이상 등',
+        '<b>비상조명등</b>: 정전 시 자동 점등, 20분 이상(휴대용비상조명등 포함)'
+      ]},
+      { t: 'cmp', title: '피난구조설비 숫자 한눈에 표', head: ['구분', '기준'], rows: [
+        ['피난기구 설치 개수', '숙박·노유자·의료 <b>500㎡</b> / 위락·문화집회·운동·판매 <b>800㎡</b> / 그 밖 <b>1,000㎡</b>마다 · 아파트 세대마다'],
+        ['피난기구 개구부', '가로 <b>0.5m</b> 이상 · 세로 <b>1m</b> 이상'],
+        ['숙박시설', '객실마다 완강기 1개 또는 수용인원 수 이상 간이완강기'],
+        ['피난구유도등', '높이 <b>1.5m 이상</b> · 출입구 인접 · 천장 추가'],
+        ['복도통로유도등', '높이 <b>1m 이하</b> · 구부러진 모퉁이·보행거리 <b>20m마다</b>'],
+        ['거실통로유도등 / 계단통로유도등', '거실 <b>1.5m 이상</b> / 계단참마다·높이 <b>1m 이하</b>'],
+        ['유도표지', '보행거리 <b>15m 이하</b>마다 · 통로유도표지 1m 이하'],
+        ['피난유도선', '표시부 <b>50cm 이내 간격</b> · 축광식 50cm 이하'],
+        ['비상조명등', '<b>20분 이상</b> 점등']
+      ]},
+      { t: 'trap', items: [
+        '높이 구분: <span class="mark">피난구·거실 1.5m 이상 / 복도·계단 1m 이하</span> — 서로 바꿔 출제.',
+        '유도등은 <b>20m마다</b>, 유도표지는 <b>15m마다</b>.',
+        '피난기구 개수 <b>500 / 800 / 1,000㎡</b> — 숙박·노유자·의료가 500(가장 촘촘)이다.'
+      ]}
+    ]
+  },
+  {
+    id: 's4-12', title: '4과목 핵심 숫자 총정리 — 한눈에 비교표 (시험 직전 5분)', star: 3,
+    blocks: [
+      { t: 'cmp', title: '설비별 방수압력 · 방수량 · 수원 · 시간 총정리', head: ['설비', '압력', '방수량/방출', '수원·약제량', '시간'], rows: [
+        ['<b>옥내소화전</b>', '<b>0.17 MPa</b>', '<b>130 L/min</b> (2개 동시)', '최대 2개 × <b>2.6㎥</b> (+옥상 1/3)', '가압수조 20분'],
+        ['<b>옥외소화전</b>', '<b>0.25 MPa</b>', '<b>350 L/min</b> (2개 동시)', '최대 2개 × <b>7㎥</b>', '가압수조 20분'],
+        ['<b>스프링클러</b>', '<b>0.1 MPa</b>', '기준개수 × <b>80 L/min</b>', '기준개수 × <b>1.6㎥</b> (+옥상 1/3)', '수리계산 20분'],
+        ['<b>물분무</b>', '설계압력(헤드)', '10 / 12 / <b>20</b> L/min·㎡', '방수량 × 면적(최소 50㎡) × 20분', '<b>20분</b>'],
+        ['<b>이산화탄소</b>', '헤드 2.1 MPa(저압 1.05)', '국소 30초 / 전역 1·7분', '충전비 고압 1.5~1.9·저압 1.1~1.4', '표면 1분·심부 7분·국소 30초'],
+        ['<b>할로겐화합물</b>', '—', 'W = V/S × C/(100−C)', '설계농도 × 안전계수', '<b>10초 이내</b>'],
+        ['<b>불활성기체</b>', '—', 'X = 2.303(Vs/S)·log', '설계농도 × 안전계수', 'A·C급 <b>2분</b> / B급 <b>1분</b>'],
+        ['<b>분말</b>', '—', '0.60 / 0.36 / 0.24 kg·㎥', '호스릴 50/30/20 kg', '<b>30초 이내</b>']
+      ]},
+      { t: 'cmp', title: '거리·높이·압력 숫자 총정리', head: ['설비', '거리 · 높이'], rows: [
+        ['옥내소화전', '함까지 수평거리 <b>25m</b> · 접결구 <b>1.5m 이하</b> · 호스 15m'],
+        ['옥외소화전', '소화전까지 <b>40m 이하</b> · 접결구 <b>0.5~1m</b>'],
+        ['스프링클러 헤드', '수평 <b>2.1m</b> / 무대·특수가연물 <b>1.7m</b> / 내화구조 <b>2.3m</b> · 부착면 30cm · 반경 60cm · 벽 10cm'],
+        ['연결송수관', '송수구·방수구 <b>0.5~1m</b> · 방수구 보행거리 5m 이내 · 수평 25m/50m · 기구함 3개층마다'],
+        ['비상콘센트', '높이 <b>0.8~1.5m</b> · 계단 입구 5m 이내 · 수평 25m/50m'],
+        ['제연(거실)', '제연구역 1,000㎡·직경 60m · 유입풍속 5m/s 이하 · 풍도 15/20m/s'],
+        ['제연(계단·부속실)', '차압 <b>40Pa(12.5Pa)</b> · 개방력 <b>110N</b> · 압력차 5Pa · 방연풍속 <b>0.5/0.7m/s</b>'],
+        ['유도등', '피난구·거실 <b>1.5m 이상</b> / 복도·계단 <b>1m 이하</b> · 20m마다 · 유도표지 15m마다'],
+        ['피난기구', '개구부 <b>0.5×1m</b> 이상 · 500/800/1,000㎡마다 1개']
+      ]},
+      { t: 'trap', title: '⚠️ 4과목 단골 함정 10', items: [
+        '옥내 <b>0.17MPa·130L/min·2.6㎥</b> ↔ 옥외 <b>0.25MPa·350L/min·7㎥</b> (옥외 방수량 350은 2026.3.1 기준).',
+        '수원 계산은 <b>최대 2개</b> 기준 — 옥내 2개×2.6=5.2㎥, 옥외 2개×7=14㎥, 스프링클러 10개×1.6=16㎥.',
+        '옥상수조는 <b>저수량에 추가로</b> 1/3 이상(총 4/3).',
+        '스프링클러 기준개수 <b>10개</b> = 10층 이하·부착높이 8m 미만 + 아파트. 내화구조라도 <b>전기차 충전구역은 2.3m 적용 제외</b>.',
+        '조기반응형 헤드: 공동주택·노유자 거실 / 오피스텔·숙박 침실 / 병원 입원실 / 전기차 충전구역.',
+        '물분무 <b>차고·주차장 20 L/min·㎡</b>, 케이블 12, 나머지 10 — 모두 20분.',
+        'CO₂ 방출시간 <b>표면 1분·심부 7분·국소 30초</b> / 할로겐 10초 / 불활성 A·C 2분·B 1분 / 분말 30초.',
+        '분말 전역 약제량 <b>0.60 / 0.36 / 0.24 kg/㎥</b>(제1·2·3·4종 순), 차고·주차장은 제3종.',
+        '제연: <b>차압 40Pa(스프링클러 12.5Pa)·개방력 110N·압력차 5Pa·방연풍속 0.5/0.7m/s·보충량 20개 기준 1/2개 층</b>.',
+        '유도등 높이: 피난구·거실 <b>1.5m 이상</b>, 복도·계단 <b>1m 이하</b> / 유도등 20m·유도표지 15m.'
+      ]}
+    ]
+  }
+);
+
+</script>
+<script>
+(function(){
+  'use strict';
+  var DATA = window.FM_DATA || [];
+  var LS_KEY = 'fmConceptsLearned_v1';
+  var SUBJECTS = {};
+  DATA.forEach(function(s){ SUBJECTS[s.id] = s; });
+  var learned = {};
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if(raw){ JSON.parse(raw).forEach(function(id){ learned[id] = 1; }); }
+  }catch(e){ learned = {}; }
+
+  var state = { tab: 'all', q: '', hideDone: false };
+  var uid = 0;
+  var allItems = []; // {cid, subject, li, input}
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function norm(s){ return String(s).toLowerCase().replace(/\s+/g,''); }
+
+  function renderBlock(b, subjId, sec){
+    if(b.t === 'ul'){
+      var h = '<ul class="cl">';
+      b.items.forEach(function(html){
+        var cid = subjId + '-' + (++uid);
+        var done = !!learned[cid];
+        h += '<li class="ci'+(done?' done':'')+'" data-cid="'+cid+'">'+
+             '<label><input type="checkbox" data-cid="'+cid+'" data-subj="'+subjId+'"'+(done?' checked':'')+'>'+
+             '<span class="box"></span><span class="txt">'+html+'</span></label></li>';
+      });
+      return h + '</ul>';
+    }
+    if(b.t === 'p'){ return '<p class="blk-p">'+b.html+'</p>'; }
+    if(b.t === 'fx'){
+      var s = '<div class="fx"><div class="fx-t">'+(b.title||'핵심 공식·숫자')+'</div><ul>';
+      b.items.forEach(function(it){ s += '<li>'+it+'</li>'; });
+      return s + '</ul></div>';
+    }
+    if(b.t === 'trap'){
+      var t = '<div class="trap"><div class="trap-t">'+(b.title||'⚠️ 기출문제 자주 나오는 함정')+'</div><ul>';
+      b.items.forEach(function(it){ t += '<li>'+it+'</li>'; });
+      return t + '</ul></div>';
+    }
+    if(b.t === 'table' || b.t === 'cmp'){
+      var cls = b.t === 'cmp' ? 'tblwrap cmp' : 'tblwrap';
+      var title = b.t === 'cmp' ? (b.title || '📊 한눈에 비교표') : (b.title || '표');
+      var icon = b.t === 'cmp' ? '' : '📋 ';
+      var o = '<div class="'+cls+'"><div class="tbl-h">'+(b.t==='cmp'?'':'📋 ')+title+'<span class="tbl-hint">옆으로 밀면 전체 표 →</span></div><div class="tbl-scroll"><table>';
+      if(b.head){
+        o += '<thead><tr>';
+        b.head.forEach(function(c){ o += '<th>'+c+'</th>'; });
+        o += '</tr></thead>';
+      }
+      o += '<tbody>';
+      b.rows.forEach(function(r){
+        o += '<tr>';
+        r.forEach(function(c){ o += '<td>'+c+'</td>'; });
+        o += '</tr>';
+      });
+      o += '</tbody></table></div>';
+      if(b.note){ o += '<div class="tbl-note">'+b.note+'</div>'; }
+      return o + '</div>';
+    }
+    return '';
+  }
+
+  function render(){
+    var app = document.getElementById('app');
+    var html = '';
+    DATA.forEach(function(subj){
+      html += '<section class="intro '+subj.id+'" data-intro="'+subj.id+'" id="intro-'+subj.id+'">'+
+        '<div class="intro-top"><span class="sb">'+subj.num+'</span><h2>'+subj.name+'</h2></div>'+
+        '<p class="desc">'+subj.desc+'</p>'+
+        '<div class="prog big"><div class="prog-fill" data-bar="'+subj.id+'"></div></div>'+
+        '<div class="stat"><span>암기 <b data-cnt="'+subj.id+'">0 / 0</b></span><span>·</span><span>'+subj.sections.length+'개 섹션</span><span>·</span><span>'+subj.note+'</span></div>'+
+        '</section>';
+      subj.sections.forEach(function(sec, i){
+        var cidStart = uid + 1;
+        var body = '';
+        if(sec.lead){ body += '<div class="sec-lead">'+sec.lead+'</div>'; }
+        sec.blocks.forEach(function(b){ body += renderBlock(b, subj.id, sec); });
+        var n = uid - cidStart + 1;
+        var stars = sec.star ? '★'.repeat(sec.star) + '<span style="opacity:.25">' + '★'.repeat(3-sec.star) + '</span>' : '';
+        html += '<article class="sec open" data-subject="'+subj.id+'" data-sec="'+sec.id+'" id="sec-'+sec.id+'">'+
+          '<button class="sec-h" aria-expanded="true" type="button">'+
+            '<span class="sec-num">'+String(i+1).padStart(2,'0')+'</span>'+
+            '<span class="sec-t">'+sec.title+'</span>'+
+            '<span class="stars">'+stars+'</span>'+
+            '<span class="sec-meta"><span class="sec-cnt" data-seccnt="'+sec.id+'">0/'+n+'</span><span class="chev">▾</span></span>'+
+          '</button>'+
+          '<div class="sec-b">'+body+'</div>'+
+        '</article>';
+      });
+    });
+    html += '<div class="empty" id="empty"><span class="big">🔍</span>검색 결과가 없어요. 다른 키워드로 찾아보세요.<br><span class="small">예: 분말 · 레이놀즈 · NPSH · 지정수량 · 스프링클러</span></div>';
+    app.innerHTML = html;
+
+    // collect inputs & cache normalized text
+    document.querySelectorAll('li.ci').forEach(function(li){
+      var inp = li.querySelector('input');
+      allItems.push({ cid: inp.dataset.cid, subj: inp.dataset.subj, li: li, input: inp });
+    });
+    document.querySelectorAll('.sec').forEach(function(card){
+      card.dataset.q = norm(card.textContent);
+      var subj = SUBJECTS[card.dataset.subject];
+      card.dataset.subjName = subj.num + ' ' + subj.name;
+    });
+  }
+
+  function readQuery(){
+    return document.getElementById('q').value.trim();
+  }
+
+  function clearMarks(card){
+    card.querySelectorAll('mark.hl').forEach(function(m){
+      var p = m.parentNode;
+      p.replaceChild(document.createTextNode(m.textContent), m);
+      p.normalize();
+    });
+  }
+
+  function markText(card, qRaw){
+    if(!qRaw) return;
+    var q = qRaw.toLowerCase();
+    var walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(node){
+        if(!node.nodeValue || node.nodeValue.toLowerCase().indexOf(q) === -1) return NodeFilter.FILTER_REJECT;
+        var p = node.parentNode;
+        if(!p || /^(SCRIPT|STYLE|MARK|TEXTAREA)$/.test(p.nodeName)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      var text = node.nodeValue;
+      var low = text.toLowerCase();
+      var frag = document.createDocumentFragment();
+      var pos = 0, idx;
+      while((idx = low.indexOf(q, pos)) !== -1){
+        if(idx > pos) frag.appendChild(document.createTextNode(text.slice(pos, idx)));
+        var mk = document.createElement('mark');
+        mk.className = 'hl';
+        mk.textContent = text.slice(idx, idx + q.length);
+        frag.appendChild(mk);
+        pos = idx + q.length;
+      }
+      if(pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  function applyFilters(){
+    var qRaw = readQuery();
+    var q = norm(qRaw);
+    state.q = qRaw;
+    var cards = document.querySelectorAll('.sec');
+    var intros = document.querySelectorAll('.intro');
+    var visibleSections = 0, visibleItems = 0, matchedItems = 0;
+
+    intros.forEach(function(el){
+      var show = !q && (state.tab === 'all' || state.tab === el.dataset.intro);
+      el.style.display = show ? '' : 'none';
+    });
+
+    cards.forEach(function(card){
+      var okTab = (state.tab === 'all' || card.dataset.subject === state.tab);
+      var okQ = !q || card.dataset.q.indexOf(q) !== -1;
+      var show = okTab && okQ;
+      var itemLis = card.querySelectorAll('li.ci');
+      var anyItemVisible = false;
+
+      itemLis.forEach(function(li){
+        var hiddenByDone = state.hideDone && li.classList.contains('done');
+        li.hidden = hiddenByDone;
+        if(!hiddenByDone && show) anyItemVisible = true;
+      });
+
+      if(itemLis.length > 0 && state.hideDone && !anyItemVisible){ show = false; }
+
+      card.hidden = !show;
+      clearMarks(card);
+
+      if(show){
+        visibleSections++;
+        visibleItems += card.querySelectorAll('li.ci:not([hidden])').length;
+        if(q){
+          itemLis.forEach(function(li){
+            if(!li.hidden && norm(li.textContent).indexOf(q) !== -1) matchedItems++;
+          });
+        }
+        if(q){
+          if(!card.classList.contains('open')){
+            card.dataset.forced = '1';
+            card.classList.add('open');
+            card.querySelector('.sec-h').setAttribute('aria-expanded','true');
+          }
+          markText(card, qRaw);
+        } else if(card.dataset.forced === '1'){
+          card.classList.remove('open');
+          card.querySelector('.sec-h').setAttribute('aria-expanded','false');
+          delete card.dataset.forced;
+        }
+      } else if(card.dataset.forced === '1' && q){
+        card.classList.remove('open');
+        delete card.dataset.forced;
+      }
+    });
+
+    var info = document.getElementById('searchinfo');
+    if(q){
+      info.innerHTML = '<b>'+esc(qRaw)+'</b> 검색 결과 · 섹션 <b>'+visibleSections+'</b>개 · 문장 일치 <b>'+matchedItems+'</b>개 <span class="small">(일치하는 섹션을 펼쳐 노란색으로 표시)</span>';
+    } else if(state.hideDone){
+      info.textContent = '아직 안 외운 항목만 표시 중 · ' + visibleSections + '개 섹션';
+    } else {
+      info.textContent = '';
+    }
+    document.getElementById('empty').classList.toggle('on', q !== '' && visibleSections === 0);
+  }
+
+  function updateProgress(){
+    var totals = {}, dones = {};
+    DATA.forEach(function(s){ totals[s.id] = 0; dones[s.id] = 0; });
+    var totalAll = 0, doneAll = 0;
+
+    allItems.forEach(function(it){
+      totals[it.subj]++;
+      totalAll++;
+      if(it.input.checked){ dones[it.subj]++; doneAll++; }
+    });
+
+    DATA.forEach(function(s){
+      var t = totals[s.id] || 0, d = dones[s.id] || 0;
+      var pct = t ? Math.round(d / t * 100) : 0;
+      document.querySelectorAll('[data-bar="'+s.id+'"]').forEach(function(el){ el.style.width = pct + '%'; });
+      document.querySelectorAll('[data-cnt="'+s.id+'"]').forEach(function(el){ el.textContent = d + ' / ' + t + ' (' + pct + '%)'; });
+    });
+
+    document.querySelectorAll('.sec').forEach(function(card){
+      var lis = card.querySelectorAll('li.ci');
+      var d = 0;
+      lis.forEach(function(li){ if(li.querySelector('input').checked) d++; });
+      var el = card.querySelector('[data-seccnt]');
+      if(el){
+        el.textContent = d + '/' + lis.length;
+        el.classList.toggle('full', lis.length > 0 && d === lis.length);
+      }
+    });
+
+    var allPct = totalAll ? Math.round(doneAll / totalAll * 100) : 0;
+    document.getElementById('overallBar').style.width = allPct + '%';
+    document.getElementById('overallPct').textContent = allPct + '%';
+    document.getElementById('overallCnt').textContent = doneAll + '/' + totalAll + ' 외웠음';
+  }
+
+  function save(){
+    try{
+      var ids = Object.keys(learned).filter(function(k){ return learned[k]; });
+      localStorage.setItem(LS_KEY, JSON.stringify(ids));
+    }catch(e){}
+  }
+
+  function bind(){
+    // accordion
+    document.getElementById('app').addEventListener('click', function(e){
+      var h = e.target.closest('.sec-h');
+      if(!h) return;
+      var card = h.closest('.sec');
+      var open = card.classList.toggle('open');
+      h.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(!open) delete card.dataset.forced;
+    });
+
+    // checkbox
+    document.getElementById('app').addEventListener('change', function(e){
+      var inp = e.target;
+      if(!inp.matches || !inp.matches('input[type=checkbox][data-cid]')) return;
+      var li = inp.closest('li.ci');
+      if(inp.checked){ learned[inp.dataset.cid] = 1; li.classList.add('done'); }
+      else { delete learned[inp.dataset.cid]; li.classList.remove('done'); }
+      save();
+      updateProgress();
+      if(state.hideDone){ applyFilters(); }
+    });
+
+    // search
+    var qi = document.getElementById('q');
+    var xb = document.getElementById('clearQ');
+    qi.addEventListener('input', function(){
+      xb.classList.toggle('on', qi.value.length > 0);
+      applyFilters();
+    });
+    xb.addEventListener('click', function(){
+      qi.value = '';
+      xb.classList.remove('on');
+      applyFilters();
+      qi.focus();
+    });
+
+    // tabs
+    document.getElementById('tabs').addEventListener('click', function(e){
+      var b = e.target.closest('.tab');
+      if(!b) return;
+      state.tab = b.dataset.tab;
+      document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on', t === b); });
+      applyFilters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // controls
+    document.getElementById('expandAll').addEventListener('click', function(){
+      document.querySelectorAll('.sec:not([hidden])').forEach(function(c){
+        c.classList.add('open'); delete c.dataset.forced;
+        c.querySelector('.sec-h').setAttribute('aria-expanded','true');
+      });
+    });
+    document.getElementById('collapseAll').addEventListener('click', function(){
+      document.querySelectorAll('.sec:not([hidden])').forEach(function(c){
+        c.classList.remove('open'); delete c.dataset.forced;
+        c.querySelector('.sec-h').setAttribute('aria-expanded','false');
+      });
+    });
+    document.getElementById('onlyTodo').addEventListener('click', function(){
+      state.hideDone = !state.hideDone;
+      this.classList.toggle('on', state.hideDone);
+      this.setAttribute('aria-pressed', state.hideDone ? 'true' : 'false');
+      applyFilters();
+    });
+    var resetBtn = document.getElementById('resetAll');
+    var resetTimer = null;
+    resetBtn.addEventListener('click', function(){
+      if (!resetBtn.dataset.armed) {
+        resetBtn.dataset.armed = '1';
+        resetBtn.dataset.origLabel = resetBtn.textContent;
+        resetBtn.textContent = '한 번 더 탭하면 초기화';
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function(){
+          delete resetBtn.dataset.armed;
+          resetBtn.textContent = resetBtn.dataset.origLabel || '체크 초기화';
+        }, 4000);
+        return;
+      }
+      clearTimeout(resetTimer);
+      delete resetBtn.dataset.armed;
+      resetBtn.textContent = resetBtn.dataset.origLabel || '체크 초기화';
+      learned = {};
+      allItems.forEach(function(it){ it.input.checked = false; it.li.classList.remove('done'); });
+      save(); updateProgress(); applyFilters();
+    });
+  }
+
+  render();
+  bind();
+  updateProgress();
+  applyFilters();
+
+  // header summary numbers
+  var totalItems = allItems.length;
+  var totalSecs = document.querySelectorAll('.sec').length;
+  var hs = document.getElementById('heroStat');
+  if(hs){ hs.textContent = totalSecs + '개 섹션 · ' + totalItems + '개 암기항목 · 4과목'; }
+})();
+
+</script>
+</body>
+</html>
